@@ -1,0 +1,85 @@
+<div class="header-container">
+  <h5 nz-typography>{{ entities.length }} Berita Acara</h5>
+</div>
+
+<app-pengoperasian-tuks-list-filter [filter]="query" (filterChange)="onFilterChange($event)">
+</app-pengoperasian-tuks-list-filter>
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger nzSize="small"
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '1300px', y: '40vh'}">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="50px"></th>
+      <th nzWidth="180px" nzColumnKey="number" [nzSortFn]="true">Nomor Permohonan</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzWidth="160px" nzColumnKey="lastStatus" nzAlign="center">Status</th>
+      <th nzWidth="230px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td nzAlign="center" nzWidth="50px">
+        <div class="circle" [class]="(entity.submissionDate | layananTaskColorTranslate: LayananType.PengoperasianTuks)?.split(' ')[0]"></div>
+        <div>{{ (entity.submissionDate | layananTaskColorTranslate: LayananType.PengoperasianTuks)?.split(' ').slice(1).join(' ') }}</div>
+      </td>
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{entity.number ? '..' + (entity.number | slice:-11) : '-'}}
+        </nz-tag>
+      </td>
+      <td>{{entity.company.name}}</td>
+      <td>{{entity.submissionDate | date: 'dd MMMM yyyy HH:mm':'':'id'}}</td>
+      <td nzAlign="center">
+        <div class="status" [ngClass]="['status', entity.lastStatus | pengoperasianTuksStatusColor]" (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{entity.lastStatus | pengoperasianTuksStatusTranslate}}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Preview" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="showPreviewModal(entity)">
+            <i nz-icon nzType="monitor" nzTheme="outline"></i>
+          </a>
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          }
+
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Checklist" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="../{{entity.id}}/checklist">
+            <i nz-icon nzType="carry-out" nzTheme="outline">              
+            </i>
+          </a>
+
+          @if (task === PengoperasianTuksTask.EvaluatorApproval) {
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ketentuan Lainnya" nzTooltipPlacement="top"
+              nzShape="circle" nzType="default" (click)="showPermitAdditionalProvisionsModal(entity)">
+              <i nz-icon nzType="bars" nzTheme="outline"></i>
+            </button>
+            }
+
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+            nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px;'"></i>
+          </button>
+
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

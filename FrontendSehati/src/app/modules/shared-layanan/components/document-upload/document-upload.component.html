@@ -1,0 +1,137 @@
+<nz-card [class.card]="size === 'default'" [nzTitle]="title" [nzExtra]="extra" class="custom-card">
+  <ng-template #title>
+    <nz-form-label [nzRequired]="model.isRequired" [ngStyle]="customLabelStyle"
+      [style]="'width: 100%; word-break: normal; white-space: normal;'">
+      {{ model.title }}
+    </nz-form-label>
+  </ng-template>
+  <ng-template #extra>
+    @if (model.canAdd) {
+    <button nz-button nz-tooltip nzTooltipTitle="Tambah" nzTooltipPlacement="top" nzShape="circle" nzType="default"
+      nzSize="small" (click)="addDocument()">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+    </button>
+    } @else if (model.canRemove) {
+    <button nz-button nz-tooltip nzTooltipTitle="Hapus" nzTooltipPlacement="top" nzShape="circle" nzType="default"
+      nzSize="small" nzDanger (click)="removeDocument()">
+      <i nz-icon nzType="minus" nzTheme="outline"></i>
+    </button>
+    }
+  </ng-template>
+
+  <form nz-form [formGroup]="uploadForm" [nzLayout]="'vertical'">
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.Description">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="model.isRequired" nzFor="description">
+            Deskripsi
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="descriptionError">
+            <input nz-input formControlName="description" />
+            <ng-template #descriptionError let-control>
+              <ng-container *ngIf="control.errors.required">Deskripsi diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.Number">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="model.isRequired" nzFor="number">Nomor</nz-form-label>
+          <nz-form-control [nzErrorTip]="numberError">
+            <input nz-input name="number" formControlName="number" />
+            <ng-template #numberError let-control>
+              <ng-container *ngIf="control.errors.required">Nomor diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.Date">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="model.isRequired" nzFor="date">Tanggal</nz-form-label>
+          <nz-form-control [nzErrorTip]="dateError">
+            <nz-date-picker [style]="'width: 100%'" name="date" formControlName="date"
+              nzFormat="dd MMMM yyyy" [nzDisabledDate]="disableAfterNowDate"></nz-date-picker>
+            <ng-template #dateError let-control>
+              <ng-container *ngIf="control.errors.required">Tanggal diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.ExpiredDate">
+        <nz-form-item>
+          <nz-form-label nzFor="expiredDate">Berlaku Sampai</nz-form-label>
+          <nz-form-control [nzErrorTip]="expiredDateError">
+            <nz-date-picker [style]="'width: 100%'" name="expiredDate" formControlName="expiredDate" nzFormat="dd MMMM yyyy"
+              [nzDisabled]="!!f.isLifetime.value" [nzDisabledDate]="disableBeforeNowDate"></nz-date-picker>
+            <ng-template #expiredDateError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Diperlukan jika berlaku selama pelaku usaha menjalankan usaha tidak diisi
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.Issuer">
+        <nz-form-item>
+          <nz-form-label [nzRequired]="model.isRequired" nzFor="issuer">Penerbit</nz-form-label>
+          <nz-form-control [nzErrorTip]="issuerError">
+            <input nz-input name="issuer" formControlName="issuer" />
+            <ng-template #issuerError let-control>
+              <ng-container *ngIf="control.errors.required">Penerbit diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12"
+        *ngIf="model.infoType | hasFlag: DocumentInfoType.ExpiredDate">
+        <nz-form-item>
+          <nz-form-label nzFor="isLifetime">&nbsp;</nz-form-label>
+          <nz-form-control [nzErrorTip]="isLifetimeError">
+            <label nz-checkbox formControlName="isLifetime">
+              Berlaku selama pelaku usaha menjalankan usaha
+            </label>
+            <ng-template #isLifetimeError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Diperlukan jika berlaku sampai tidak diisi
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div *ngIf="model.uploadFn">
+      <ng-container>
+        <nz-upload [nzAccept]="model.accept" [nzCustomRequest]="uploadDocument"
+          [nzBeforeUpload]="beforeUpload" [nzShowUploadList]="true" [(nzFileList)]="fileList">
+          <button nz-button nzType="default" nzBlock>
+            <i nz-icon nzType="upload"></i>
+            Unggah File
+          </button>
+        </nz-upload>
+      </ng-container>
+      <div nz-flex [nzJustify]="'space-between'" *ngIf="f.upload.value" [style]="'margin-top: 1rem'">
+        <a (click)="downloadDocument(f.upload.value)">
+          {{ f.upload.value.name }}
+        </a>
+        <a nz-button nzType="text" (click)="deleteUpload()"><i nz-icon nzType="delete"></i></a>
+      </div>
+    </div>
+  </form>
+
+  <p nz-typography [style]="'margin-top: 16px'">
+    <i nz-icon nzType="info-circle" [style]="'color: blue'"></i>
+    Ukuran Maksimal File Unggah: 
+    <strong>{{ model.size / 1000 }} MB</strong>, Format yang Didukung: <strong>PDF(.pdf)</strong>
+  </p>
+</nz-card>

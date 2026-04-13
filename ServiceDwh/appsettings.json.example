@@ -1,0 +1,47 @@
+{
+    "ConnectionStrings": {
+        "DefaultConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati;User Id=postgres;Password=",
+        "DwhConnection": "Server=database.microvac.co.id;Port=5433;Database=djpl;User Id=postgres;Password="
+    },
+    "BasePath": "/",
+    "Host": "http://localhost:5051",
+    "Oidc": {
+        "Authority": "https://sso.microvac.co.id/auth/realms/djpl",
+        "ClientId": "service-dwh",
+        "ClientSecret": ""
+    },
+    "SertifikatPelaut": {
+        "Host": "apisix-gateway-dev.hubla.dephub.go.id",
+        "ApiKey": ""
+    },
+    "Cors": {
+        "AllowOrigins": []
+    },
+    "Email": {
+        "Provider": "",
+        "Host": "smtp.gmail.com",
+        "Port": "587",
+        "Username": "vidyapati@microvac.co.id",
+        "Password": "",
+        "ApiKey": "",
+        "FromAddress": "vidyapati@microvac.co.id"
+    },
+    "Captcha": {
+        "ServerKey": ""
+    },
+    "Security": {
+        "PublicKey": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBbTN0NDFtV3JYZ3h6SE9ENUV4RlUNCmZvM3g3d09TQWJlUGEwSkl3cXZPeVRSWnVNNXpWK0ZxT3JnazlvWElvcjJ0cGZueXZlZkFmbllaaEN3ZGxuNEwNCjdQZVlxc1FIWjVjamdLVjZselkzNjgyQU5pVGduaDczSHNvYjIwdm82QjRwcVdKQ1Zjc2hxbndPSEVrTFRjczENCmhaUXRKSWJqckJEbU9vZWlYVmk1ejNscXA4ZWFIZHhOSkVPdUdSdUo0ek8wQjF0YWdJSmlrdkttTmpPNHFlOTUNCjBSUGE5ZW9FaHVwZ0xoV01MdHVCdzhvYU11N0dyR0E3WFZpdmNraXBxMmRLa2hjNkljM2xHZHVpalkvMmFDTFANCkxCenRYd0lVdWszbDQ1ajd2cjJRbXkwMDM5UUFnSUtkYU1uNGxnQmpuQnI1cUdoQ2ZpNXFYWHhNdGs3UHFrR2UNCmNRSURBUUFCDQotLS0tLUVORCBQVUJMSUMgS0VZLS0tLS0NCg==",
+        "PrivateKey": "",
+        "ExpiresInHour": 24
+    },
+    "Logs": {
+        "ElasticSearch": {
+            "Host": "http://localhost:9200",
+            "DataSet": "service_dwh",
+            "Authentication": "Basic",
+            "Username": "",
+            "Password": "",
+            "ApiKey": ""
+        }
+    }
+}

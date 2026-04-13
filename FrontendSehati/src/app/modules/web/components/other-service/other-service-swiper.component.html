@@ -1,0 +1,26 @@
+<div class="other-services">
+  <div class="other-services_ornament">
+    <img src="assets/images/component-ornament/circle-dot-ornament.webp" alt="">
+  </div>
+  <div class="container">
+
+    <div class="other-services_header">
+      <h4>Layanan Lainnya</h4>
+      <p>Layanan Lainya dari Direktorat Jenderal Perhubungan Laut</p>
+    </div>
+    <!-- <div class="other-services_list"> -->
+    <swiper-container slides-per-view="4" space-between="16" loop="true" navigation="true" pagination="false"
+        autoplay="true" speed="2000" clickable="true" disable-on-interaction="false">
+      @for (item of externalLinks; track item) {
+        <swiper-slide>
+          <div class="card">
+            <img [src]="servicePortalUrl + '/external-link/image/' + item?.image?.url" alt="logo" [fallback]="'assets/images/no-image/No-Image-general-white.jpg'">
+            <h5>{{item.name}}</h5>
+            <p>{{item.description}}</p>
+            <button class="btn btn-green btn-square">Lihat Lebih Lanjut</button>
+          </div>
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="container-form">
+  <h3 nz-typography>Informasi FAQ</h3>
+  <form nz-form [formGroup]="faqForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="question">Pertanyaan</nz-form-label>
+      <nz-form-control [nzErrorTip]="questionError">
+        <textarea nz-input formControlName="question" rows="3"></textarea>
+        <ng-template #questionError let-control>
+          <ng-container *ngIf="control.errors.required">Pertanyaan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="answer">Jawaban</nz-form-label>
+      <nz-form-control [nzErrorTip]="answerError">
+        <textarea nz-input formControlName="answer" rows="3"></textarea>
+        <ng-template #answerError let-control>
+          <ng-container *ngIf="control.errors.required">Jawaban diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="order">Urutan</nz-form-label>
+      <nz-form-control [nzErrorTip]="orderError">
+        <nz-input-number formControlName="order" [nzMin]="1"></nz-input-number>
+        <ng-template #orderError let-control>
+          <ng-container *ngIf="control.errors.required">Order (Urutkan) diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="isPublished">Status</nz-form-label>
+      <nz-form-control [nzErrorTip]="isPublishedError">
+        <nz-switch formControlName="isPublished"></nz-switch>
+        <ng-template #isPublishedError let-control>
+          <ng-container *ngIf="control.errors.required">Status diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+</div>

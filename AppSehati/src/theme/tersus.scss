@@ -1,0 +1,21 @@
+ion-card {
+	box-shadow: 1px 1px 5px #dbdfe2a1, -1px -1px 5px #ffffff57;
+	border-radius: 15px;
+
+	ion-card-title {
+		font-size: 16px;
+	}
+
+	ion-card-subtitle {
+		color: #000000;
+		font-weight: 600;
+	}
+
+	ion-card-content {
+		hr {
+		height: 1px;
+		background: #dbdfe2a1;
+		margin: 0 0 15px;
+		}
+	}
+}

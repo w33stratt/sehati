@@ -1,0 +1,13 @@
+<form nz-form [formGroup]="seafarerForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="code">Kode Pelaut</nz-form-label>
+    <nz-form-control [nzValidateStatus]="isLoading ? 'validating' : 'success'" nzHasFeedback>
+      <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="code"
+        nzPlaceHolder="Cari Kode Pelaut (min 3 huruf)" (nzOnSearch)="onSearchDjplSeafarer($event)">
+        <nz-option [nzValue]="company.code" [nzLabel]="company.code + ' - ' + company.name"
+          *ngFor="let company of results">
+        </nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+</form>

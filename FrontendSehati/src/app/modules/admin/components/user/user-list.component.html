@@ -1,0 +1,196 @@
+<div class="header-container">
+  <h5 nz-typography>{{ users.length }} Pengguna</h5>
+  <button nz-button nzType="primary" routerLink="create"><i nz-icon nzType="plus" nzTheme="outline"></i> Tambah</button>
+</div>
+
+<app-user-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-user-list-filter>
+
+<nz-table #table [nzData]="users" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="middle"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1500px', y: '40vh' }">
+  <thead>
+    <tr>
+      <th nzColumnKey="userName" [nzSortFn]="true">NIB/NIP/NIK</th>
+      <th nzColumnKey="fullName" [nzSortFn]="true">Nama</th>
+      <th nzColumnKey="email" [nzSortFn]="true">Email</th>
+      <th nzColumnKey="phoneNumber" [nzSortFn]="true">Nomor Telepon</th>
+      <th nzAlign="center" nzWidth="330px">Peran</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of table.data; let i = index">
+      <td>{{user.userName}}</td>
+      <td>{{user.fullName || '-'}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.phoneNumber}}</td>
+      <td nzAlign="center">
+        <ng-container *ngFor="let claim of user.claims">
+          <ng-container *ngIf="claim.type === roleClaimType">
+            <nz-tag [nzColor]="'gold'" *ngIf="claim.value === SehatiRole.Administrator">Super Admin</nz-tag>
+            <nz-tag [nzColor]="'volcano'" *ngIf="claim.value === SehatiRole.PortAuthorityHead">Kepala KSOP</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.NavigationDistrictHead">Kepala
+              Disnav</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.AdministratorPortal">Administrator
+              Portal</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.Company">Perusahaan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KabagHukumHubla">Kabag Hukum Hubla</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SesditHubla">Sesdit Hubla</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.DirjenHubla">Dirjen Hubla</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusPembangunanEvaluator">Evaluator
+              Pembangunan Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusPengembanganEvaluator">Evaluator
+              Pengembangan Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusPengoperasianEvaluator">Evaluator
+              Pengoperasian Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TersusPerpanjanganPengoperasianEvaluator">Evaluator Perpanjangan
+              Pengoperasian Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TersusPerpanjanganPembangunanEvaluator">Evaluator Perpanjangan
+              Pembangunan Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TersusPerpanjanganPengembanganEvaluator">Evaluator Perpanjangan
+              Pengembangan Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusPenyesuaianEvaluator">Evaluator
+              Penyesuaian Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusKasi">Kasi Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusKasubdit">Kasubdit Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TersusDirektur">Direktur Tersus</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksPembangunanEvaluator">Evaluator
+              Pembangunan Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksPengembanganEvaluator">Evaluator
+              Pengembangan Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksPengoperasianEvaluator">Evaluator
+              Pengoperasian Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TuksPerpanjanganPengoperasianEvaluator">Evaluator Perpanjangan
+              Pengoperasian Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TuksPerpanjanganPembangunanEvaluator">Evaluator Perpanjangan Pembangunan
+              Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.TuksPerpanjanganPengembanganEvaluator">Evaluator Perpanjangan
+              Pengembangan Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksPenyesuaianEvaluator">Evaluator
+              Penyesuaian Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksKasi">Kasi Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksKasubdit">Kasubdit Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.TuksDirektur">Direktur Tuks</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SiukakPtsa">PTSA Siukak</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SiukakEvaluator">Auditor Siukak</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SiukakKasi">Kasi Siukak</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SiukakKasubdit">Kasubdit Siukak</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SiukakDirektur">Direktur Siukak</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanGarisPantaiEvaluator">Evaluator
+              Pemanfaatan Garis Pantai</nz-tag>
+            <nz-tag [nzColor]="'magenta'"
+              *ngIf="claim.value === SehatiRole.PemanfaatanGarisPantaiCoordinator">Koordinator Pemanfaatan Garis
+              Pantai</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanGarisPantaiKasubdit">KASUBDIT
+              Pemanfaatan Garis Pantai</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanGarisPantaiDirektur">Direktur
+              Pemanfaatan Garis Pantai</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.RsoEvaluator">Evaluator RSO</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.RsoCoordinator">Koordinator RSO</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.RsoKasubdit">KASUBDIT RSO</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.RsoDirektur">Direktur RSO</nz-tag>
+
+            <!-- izin kerja keruk -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukCoordinator">Koordinator Persetujuan Pekerjaan Pengerukan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukDirektur">Direktur Persetujuan Pekerjaan Pengerukan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukEvaluator">Evaluator Persetujuan Pekerjaan Pengerukan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukKasubdit">KASUBDIT Persetujuan Pekerjaan Pengerukan</nz-tag>
+
+            <!-- izin kerja reklamasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaReklamasiCoordinator">Koordinator Persetujuan Pekerjaan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaReklamasiDirektur">Direktur Persetujuan Pekerjaan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaReklamasiEvaluator">Evaluator Persetujuan Pekerjaan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaReklamasiKasubdit">KASUBDIT Persetujuan Pekerjaan Reklamasi</nz-tag>
+
+            <!-- izin kerja keruk & reklamasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukReklamasiCoordinator">Koordinator Persetujuan Pekerjaan Pengerukan dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukReklamasiDirektur">Direktur Persetujuan Pekerjaan Pengerukan dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukReklamasiEvaluator">Evaluator Persetujuan Pekerjaan Pengerukan dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.KerjaKerukReklamasiKasubdit">KASUBDIT Persetujuan Pekerjaan Pengerukan dan Reklamasi</nz-tag>
+
+            <!-- sertifikat perpanjangan kerja keruk -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukCoordinator">Koordinator Sertifikat Perpanjangan Kerja Keruk</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukDirektur">Direktur Sertifikat Perpanjangan Kerja Keruk</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukEvaluator">Evaluator Sertifikat Perpanjangan Kerja Keruk</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukKasubdit">KASUBDIT Sertifikat Perpanjangan Kerja Keruk</nz-tag>
+
+            <!-- sertifikat perpanjangan kerja reklamasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaReklamasiCoordinator">Koordinator Sertifikat Perpanjangan Kerja Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaReklamasiDirektur">Direktur Sertifikat Perpanjangan Kerja Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaReklamasiEvaluator">Evaluator Sertifikat Perpanjangan Kerja Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaReklamasiKasubdit">KASUBDIT Sertifikat Perpanjangan Kerja Reklamasi</nz-tag>
+
+            <!-- sertifikat perpanjangan kerja keruk & reklamasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukReklamasiCoordinator">Koordinator Sertifikat Perpanjangan Kerja Keruk dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukReklamasiDirektur">Direktur Sertifikat Perpanjangan Kerja Keruk dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukReklamasiEvaluator">Evaluator Sertifikat Perpanjangan Kerja Keruk dan Reklamasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PerpanjanganKerjaKerukReklamasiKasubdit">KASUBDIT Sertifikat Perpanjangan Kerja Keruk dan Reklamasi</nz-tag>
+
+            <!-- sertifikat standar salvage PBA -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SalvageCoordinator">Koordinator Sertifikat Standar Salvage PBA</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SalvageDirektur">Direktur Sertifikat Standar Salvage PBA</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SalvageEvaluator">Evaluator Sertifikat Standar Salvage PBA</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SalvageKasubdit">KASUBDIT Sertifikat Standar Salvage PBA</nz-tag>
+
+            <!-- izin membangun bangunan instalasi di perairan -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembangunanInstalasiPerairanCoordinator">Koordinator Izin Membangun Bangunan Instalasi di Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembangunanInstalasiPerairanDirektur">Direktur Izin Membangun Bangunan Instalasi di Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembangunanInstalasiPerairanEvaluator">Evaluator Izin Membangun Bangunan Instalasi di Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembangunanInstalasiPerairanKasubdit">KASUBDIT Izin Membangun Bangunan Instalasi di Perairan</nz-tag>
+
+            <!-- izin membangun kabel saluran udara atau SUTT atau jembatan diatas perairan -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SuttCoordinator">Koordinator Izin Membangun Kabel Saluran Udara atau SUTT atau Jembatan diatas Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SuttDirektur">Direktur Izin Membangun Kabel Saluran Udara atau SUTT atau Jembatan diatas Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SuttEvaluator">Evaluator Izin Membangun Kabel Saluran Udara atau SUTT atau Jembatan diatas Perairan</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.SuttKasubdit">KASUBDIT Izin Membangun Kabel Saluran Udara atau SUTT atau Jembatan diatas Perairan</nz-tag>
+
+            <!-- izin perpanjangan jangka waktu pemanfaatan bangunan atau instalasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanInstalasiPerairanCoordinator">Koordinator Izin Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanInstalasiPerairanDirektur">Direktur Izin Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanInstalasiPerairanEvaluator">Evaluator Izin Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PemanfaatanInstalasiPerairanKasubdit">KASUBDIT Izin Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi</nz-tag>
+
+            <!-- izin membongkar bangunan dan atau instalasi -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembongkaranInstalasiPerairanCoordinator">Koordinator Izin Membongkar Bangunan dan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembongkaranInstalasiPerairanDirektur">Direktur Izin Membongkar Bangunan dan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembongkaranInstalasiPerairanEvaluator">Evaluator Izin Membongkar Bangunan dan atau Instalasi</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.PembongkaranInstalasiPerairanKasubdit">KASUBDIT Izin Membongkar Bangunan dan atau Instalasi</nz-tag>
+
+            <!-- E-Blanko -->
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.EblankoOperator">E-Blanko Operator</nz-tag>
+            <nz-tag [nzColor]="'magenta'" *ngIf="claim.value === SehatiRole.EblankoTreasurer">E-Blanko Bendahara</nz-tag>
+          </ng-container>
+        </ng-container>
+      </td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="{{user.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          @if (user.isActive) {
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Non-aktifkan"
+            nzShape="circle" nzType="primary" nzTooltipPlacement="top" (click)="confirmToggle(user)">
+            <i nz-icon nzType="close" nzTheme="outline"></i>
+          </button>
+          } @else {
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nz nzTooltipTitle="Aktifkan" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmToggle(user)">
+            <i nz-icon nzType="check-circle" nzTheme="outline"></i>
+          </button>
+          }
+
+          <!-- <nz-switch [(ngModel)]="user.isActive" [nzCheckedChildren]="checkedTemplate" [nzUnCheckedChildren]="unCheckedTemplate"></nz-switch>
+          <ng-template #checkedTemplate><span nz-icon nzType="check"></span></ng-template>
+          <ng-template #unCheckedTemplate><span nz-icon nzType="close"></span></ng-template> -->
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

@@ -1,0 +1,56 @@
+<app-swiper></app-swiper>
+<div class="section-container">
+  <div class="container-ornament-integrated">
+    <div class="container">
+      <div class="integrated-company">
+        <div class="integrated-company_title">
+          <h2>Maritimhub Terhubung dengan Berbagai Lembaga Pemerintah</h2>
+          <p>Aplikasi Maritimhub menjalin kerja sama strategis untuk memastikan keamanan data dan meningkatkan kemudahan dalam layanan kemaritiman.</p>
+        </div>
+        <div class="integrated-company_logo">
+          @for (item of integration; track $index) {
+          <img [src]="item.url" [alt]="item.name" width="180" height="101">
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-container bg-services">
+  <div class="container-ornament">
+    <div class="container">
+      <div class="services">
+        <div class="services_btn_title">
+          <div>
+            <h2>Layanan DJPL</h2>
+            <p>Kategori layanan DJPL, dan jumlah pelayanan di setiap Kategori</p>
+          </div>
+          <button class="btn btn-square btn-green up-1" routerLink="/services">Semua Layanan</button>
+        </div>
+        <div class="card-container">
+        <ng-container *ngIf="!isLoading">
+            <app-card *ngFor="let item of serviceCategories; let i = index" title="{{item.name}}"
+              [backImg]="serverUrl + '/service-category/image/' + item?.icon?.url || fallbackImage"
+              description="{{item.description}}" (click)="handleCategorySelectByCategoryId(item.id)" 
+              [templateType]="'default'">
+            </app-card>
+        </ng-container>
+        <ng-container *ngIf="isLoading">
+          <nz-skeleton 
+            *ngFor="let skeleton of skeletonArray"
+            [style]="'width: 100%; height: auto;'"
+            [nzActive]="true"
+            [nzAvatar]="{ size: 'large' }"
+            [nzParagraph]="{ rows: 3 }"
+          ></nz-skeleton>
+        </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-call-to-action></app-call-to-action>
+
+<!-- <app-other-service-swiper></app-other-service-swiper> -->

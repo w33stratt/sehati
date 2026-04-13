@@ -1,0 +1,70 @@
+<form nz-form [formGroup]="conclusionForm" nzLayout="vertical">
+  @for(config of documentConfigs; track config.id) {
+  <nz-form-item class="flex-item">
+    <nz-form-control>
+      <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"></app-document-upload>
+    </nz-form-control>
+  </nz-form-item>
+  }
+  <nz-alert *ngIf="(f.documents.touched && f.documents.errors?.required)" nzType="error"
+    [nzMessage]="'Dokumen diperlukan'" nzShowIcon>
+  </nz-alert>
+
+  <div class="section-form-margin">
+    <h4 nz-typography>Dokumen NC</h4>
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+      nzLayout="vertical">
+      @for(config of ncDocuments; track config.title) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title" [hidden]="config.data === null">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload)" [hidden]="config.data === null">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </div>
+
+  <nz-form-item>
+    <nz-form-control>
+      <app-string-data-list [rows]="3" [data]="f.conclusions.value" [isRequired]="false" [title]="'Hasil Peninjauan'"
+        (dataChange)="onConclusionsChange($event)"></app-string-data-list>
+      <nz-alert *ngIf="f.conclusions.touched && f.conclusions.errors?.minLength" nzType="error"
+        nzMessage="Hasil Peninjauan diperlukan" nzShowIcon>
+      </nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-card nzTitle="NC (Non Confirmity)" class="custom-card">
+    <div [style]="'margin-bottom:6px;'">
+      <nz-alert nzType="warning" [nzMessage]="f.isNc.value ? 'Permohonan akan dikembalikan ke Pemohon apabila kolom NC checklist (Tidak Sesuai)' : 'Permohonan akan dilanjutkan ke proses berikutnya (Sesuai)'"></nz-alert>
+    </div>
+    <nz-form-item>
+      <nz-form-control>
+        <nz-radio-group formControlName="isNc">
+          <label nz-radio [nzValue]="false">Sesuai</label>
+          <br />
+          <label nz-radio [nzValue]="true">Tidak Sesuai</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" nz-popconfirm
+      [nzPopconfirmTitle]="f.isNc.value ? 'Tandai sebagai tidak sesuai?' : 'Tandai sebagai sesuai'"
+      nzPopconfirmPlacement="bottom"
+      (nzOnConfirm)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

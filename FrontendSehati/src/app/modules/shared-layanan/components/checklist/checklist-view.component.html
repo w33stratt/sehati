@@ -1,0 +1,17 @@
+<div class="bg-grey">
+  <ng-container *ngFor="let checklist of checklists; let i = index">
+    <nz-form-item [style]="'border-bottom: 1px solid #f0f0f0'">
+      <div nz-flex nzJustify="space-between" [style]="'width: 100%'">
+        <div>
+          <p>{{ layananChecklists[i].label }}</p>
+        </div>
+        <div>
+          <nz-switch nzSize="small" [(ngModel)]="checklist.isValid" [nzDisabled]="true"></nz-switch>
+        </div>
+      </div>
+      <nz-form-control>
+        <textarea nz-input formControlName="note" nzAutosize [value]="checklist.note" readonly></textarea>
+      </nz-form-control>
+    </nz-form-item>
+  </ng-container>
+</div>

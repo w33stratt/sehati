@@ -1,0 +1,21 @@
+<div *ngIf="carousels.length">
+  <swiper-container loop="true" navigation="true" [pagination]="{ clickable: true }" autoplay="true" [speed]="3000">
+    @for (item of carousels; track item.id) {
+    <!-- <swiper-slide>
+      <div class="swiper-container">
+        <img class="swiper-image" src="assets/images/carousel/slider-0.jpg">
+        <div class="cta">
+          <div class="title">Maritimhub</div>
+          <div class="subtitle">Aplikasi Maritimhub merupakan jembatan untuk Perizinan Terminal Khusus (Tersus), Terminal Untuk Kepentingan Sendiri (TUKS), dan layanan lainya berbasis online</div>
+          <button nz-button nzType="primary" nzSize="large" nzShape="round">Lihat Semua Layanan</button>
+        </div>
+      </div>
+    </swiper-slide> -->
+    <swiper-slide>
+      <div class="swiper-container">
+        <img fetchpriority="high" class="swiper-image" [src]="servicePortalUrl + '/carousel/image/' + item?.image?.url || fallbackImage" alt="" [fallback]="'assets/images/no-image/feedback-swiper.jpg'">
+      </div>
+    </swiper-slide>
+    }
+  </swiper-container>
+</div>

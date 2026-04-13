@@ -1,0 +1,65 @@
+<div class="header-container">
+  <h5 nz-typography>{{services.length}} Layanan</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<app-service-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-service-list-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="services" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th nzColumnKey="name" [nzSortFn]="true">Nama</th>
+      <th nzColumnKey="icon" [nzSortFn]="true">Icon</th>
+      <th nzColumnKey="url" [nzSortFn]="true">URL Aplikasi</th>
+      <th nzColumnKey="satuanKerja" [nzSortFn]="true">Satuan Kerja</th>
+      <th nzColumnKey="serviceCategory" [nzSortFn]="true">Kategori</th>
+      <th nzAlign="center" nzColumnKey="isPublished" [nzSortFn]="true">Status</th>
+      <th nzAlign="center" nzColumnKey="order" [nzSortFn]="true">Urutan</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let service of table.data; let i = index">
+      <td>{{ service.name }}</td>
+      <td>
+        <div>
+          <img *ngIf="service?.icon" [style]="'width: 100%; max-width: 64px; height: auto;'"
+            [src]="serverUrl + '/service-category/image/' + service?.icon?.url || fallbackImage"
+            (error)="handleImageError($event)" alt="thumbnail">
+        </div>
+      </td>
+      <td>
+        <a [href]="service?.url | safe: 'url'">{{ service?.url}}</a>
+      </td>
+      <td>{{ service.satuanKerja.name }}</td>
+      <td>{{ service.serviceCategory.name }}</td>
+      <td nzAlign="center">
+        <span *ngIf="service.isPublished" nz-icon [nzType]="'check-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"></span>
+        <span *ngIf="!service.isPublished" nz-icon [nzType]="'close-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#eb2f96'"></span>
+      </td>
+      <td nzAlign="center">{{ service.order }}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat Dokumen" nzTooltipPlacement="top"
+            nzShape="circle" routerLink="/admin/service/{{ service.id }}/documents">
+            <i nz-icon nzType="file-text" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/service/{{ service.id }}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(service)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

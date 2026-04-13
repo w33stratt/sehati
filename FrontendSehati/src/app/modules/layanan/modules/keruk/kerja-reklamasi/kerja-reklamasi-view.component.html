@@ -1,0 +1,188 @@
+<nz-space nzDirection="vertical" [style]="'width: 100%'">
+  <nz-card nzTitle="Permohonan" class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Nomor Permohonan">
+        {{ detailData?.number }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Permohonan">
+        {{ detailData?.submissionDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id' }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Data Perusahaan" class="custom-card">
+    <!-- <app-company-description [company]="detailData?.company"></app-company-description> -->
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" nzBordered>
+      <nz-descriptions-item [nzSpan]="2" nzTitle="NIB">
+        {{ detailData?.company?.nib }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Status NIB">
+        {{ detailData?.company?.nibStatus }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Terbit NIB">
+        {{ detailData?.company?.nibDate | date: 'dd MMMM yyyy' : '' : 'id' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Perubahan NIB">
+        {{ detailData?.company?.nibDate | date: 'dd MMMM yyyy' : '' : 'id' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Perseroan">
+        {{ detailData?.company?.name }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="NPWP Perseroan">
+        {{ detailData?.company?.npwp }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jenis Perseroan">
+        {{ detailData?.company?.businessType }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="ID Daerah Perseroan">
+        {{ detailData?.company?.region?.id }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Status Badan Hukum">-</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Alamat">
+        {{ detailData?.company?.address }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="RT/RW">-</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kelurahan">
+        {{ detailData?.company?.region | getRegionName: 4 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kode Pos">-</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Penanggung Jawab (Nama Jabatan)">
+        {{ detailData?.personInCharge ?? '-' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Bidang Usaha">
+        {{ detailData?.businessType }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Data OSS" class="custom-card">
+    <app-oss-description [entity]="detailData"></app-oss-description>
+  </nz-card>
+
+  <!-- <nz-card nzTitle="Legalitas" class="custom-card">
+    <nz-descriptions [nzColumn]="2" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="No. Akta Lama">{{ detailData?.oldDeedNumber }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="No. Akta Pengesahan">{{ detailData?.deedApprovalNumber }}</nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card> -->
+
+  <!-- <nz-card nzTitle="Modal Perusahaan" class="custom-card">
+    <nz-descriptions [nzColumn]="2" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Status Penanaman Modal">{{ detailData?.investmentStatus | translateKerjaReklamasiInvestmentStatus }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Total Modal Dasar">{{ detailData?.totalIssuedCapital }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Total Modal Ditempatkan">{{ detailData?.totalAuthorizedCapital }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Modal Dalam Bentuk Uang">{{ detailData?.cashCapital }}</nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card> -->
+
+  <nz-card nzTitle="Informasi Reklamasi" class="custom-card">
+    <nz-descriptions [nzColumn]="2" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Status Kepelabuhanan Lokasi Reklamasi">
+        {{ detailData?.portType | translateKerjaReklamasiLocationPortType }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jenis Izin">
+        {{ detailData?.permitType | translateKerjaKerukPermitType }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Luas Reklamasi (Ha)">
+        {{ detailData?.reclamationArea }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Jumlah Material Reklamasi (m3)">
+        {{ detailData?.reclamationMaterialArea }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Informasi Lokasi Reklamasi" class="custom-card">
+    <nz-form-label nzLabelAlign="left">Daftar Lokasi</nz-form-label>
+    <nz-table
+      #tableRegions
+      [nzData]="detailData?.regions"
+      [nzShowPagination]="true"
+      [nzBordered]="true"
+      [nzSize]="'small'">
+      <thead>
+        <tr>
+          <th>Provinsi</th>
+          <th>Kabupaten/Kota</th>
+          <th>Kecamatan</th>
+          <th>Kelurahan/Desa</th>
+          <th>Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of tableRegions.data; let i = index">
+          <td>{{ item.region | getRegionName: 1 }}</td>
+          <td>{{ item.region | getRegionName: 2 }}</td>
+          <td>{{ item.region | getRegionName: 3 }}</td>
+          <td>{{ item.region | getRegionName: 4 }}</td>
+          <td>{{ item.description }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <nz-form-label nzLabelAlign="left">Titik Koordinat Lokasi</nz-form-label>
+    <app-kepelabuhanan-dredge-location-list
+      [viewOnly]="true"
+      [data]="detailData?.locations ?? []"
+      title="Titik Koordinat Lokasi" />
+
+    <nz-form-label nzLabelAlign="left">Peralatan Reklamasi yang Digunakan</nz-form-label>
+    <app-kepelabuhanan-dredge-tool-list
+      [isReclamation]="true"
+      [actions]="[]"
+      [data]="detailData?.equipments ?? []" />
+  </nz-card>
+
+  <nz-card nzTitle="Pengawasan Pekerjaan Reklamasi" class="custom-card">
+    <nz-table
+      #table
+      [nzData]="detailData?.auditors"
+      [nzShowPagination]="true"
+      [nzBordered]="true"
+      [nzSize]="'small'">
+      <thead>
+        <tr>
+          <th>Petugas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let datum of table.data; let i = index">
+          <td>{{ datum?.auditor?.name ?? '-' }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+
+  <nz-card nzTitle="Pelaksana Kegiatan" class="custom-card">
+    <nz-descriptions [nzColumn]="2" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="SK Izin Usaha Pengerukan dan Reklamasi">
+        {{ detailData?.activityDocNumber }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal SK">
+        {{ detailData?.activityDocDate | date: 'dd MMMM yyyy' : '' : 'id' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nama Perusahaan">
+        {{ detailData?.activityIssuer }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card
+    nzTitle="Peta laut yang menggambarkan lokasi kegiatan kerja reklamasi yang telah mendapatkan persetujuan dari Penyelenggara Pelabuhan yang dilengkapi dengan titik koordinat geografis"
+    class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Nomor Peta Laut">
+        {{ detailData?.nauticalChartNumber }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Keterangan Lainnya">
+        <ul [style]="'padding-left: 1rem'">
+          @for (item of detailData?.otherTechnicalData | getOtherTechnicalData; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <app-kerja-reklamasi-view-documents [data]="detailData" [withGenerated]="true" />
+</nz-space>

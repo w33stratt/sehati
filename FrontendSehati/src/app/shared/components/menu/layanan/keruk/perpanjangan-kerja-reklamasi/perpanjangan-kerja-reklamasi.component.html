@@ -1,0 +1,141 @@
+<div nz-submenu [nzTitle]="perpanjanganKerjaReklamasiTitleTpl" [nzOpen]="openMenu().perpanjanganKerjaReklamasi"
+(nzOpenChange)="onOpenChange('perpanjanganKerjaReklamasi', $event)">
+  <ng-template #perpanjanganKerjaReklamasiTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Sertifikat Perpanjangan Kerja Reklamasi</span>
+      @if (taskTypeDict[LayananType.PerpanjanganKerjaReklamasi]) {
+        <nz-badge *nzSpaceItem nzSize="small" nzStandalone [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskTypeDict[LayananType.PerpanjanganKerjaReklamasi]">
+        </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi">
+      <span>Daftar</span>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PerpanjanganKerjaReklamasiEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Peninjauan</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.AssignAuditDate]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.AssignAuditDate]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PerpanjanganKerjaReklamasiEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/evaluator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Evaluator</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.EvaluatorApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.EvaluatorApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PerpanjanganKerjaReklamasiCoordinator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/coordinator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Koordinator</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.CoordinatorApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.CoordinatorApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PerpanjanganKerjaReklamasiKasubdit, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kepala Sub Direktorat</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.KasubditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.KasubditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PerpanjanganKerjaReklamasiDirektur, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.DirekturApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.DirekturApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.KabagHukumApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.KabagHukumApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SesditHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/sesdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Sekretaris Direktorat</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.SesditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.SesditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/keruk/perpanjangan-kerja-reklamasi/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[PerpanjanganKerjaReklamasiTask.DirjenApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PerpanjanganKerjaReklamasiTask.DirjenApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+</div>

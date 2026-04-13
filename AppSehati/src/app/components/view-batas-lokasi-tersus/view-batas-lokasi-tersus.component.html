@@ -1,0 +1,41 @@
+<ion-accordion value="view-batas-lokasi-tersus">
+
+  <!-- Accordion header -->
+  <ion-item slot="header" color="light">
+    <ion-label class="accordion-title">Batas-batas Terminal Khusus</ion-label>
+  </ion-item>
+
+  <!-- Accordion collapsible content -->
+
+  <ion-list slot="content">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-label>Jarak Ke Pelabuhan Umum (km)</ion-label>
+          <div><strong>{{ tersus?.distanceToPort }}</strong></div>
+        </ion-col>
+        <ion-col size="6">
+          <ion-label>Batas Tersus Sebelah Utara</ion-label>
+          <div><strong>{{ tersus?.northBorder }}</strong></div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-label>Batas Tersus Sebelah Barat</ion-label>
+          <div><strong>{{ tersus?.westBorder }}</strong></div>
+        </ion-col>
+        <ion-col size="6">
+          <ion-label>Batas Tersus Sebelah Selatan</ion-label>
+          <div><strong>{{ tersus?.southBorder }}</strong></div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <ion-label>Batas Tersus Sebelah Timur</ion-label>
+          <div><strong>{{ tersus?.eastBorder }}</strong></div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-list>
+
+</ion-accordion>

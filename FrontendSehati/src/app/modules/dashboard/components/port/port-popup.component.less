@@ -1,0 +1,114 @@
+@import "src/styles/variables.less";
+
+:host {
+  width: 250px;
+  height: 500px;
+}
+
+::ng-deep.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: @grey-200;
+}
+
+::ng-deep .leaflet-popup-content {
+  margin: 27px -2px 0px -1px;
+}
+
+.pop-container {
+  .content {
+    &-header {
+      .flex-container(row; flex-start; center; 6px; nowrap;);
+      margin-bottom: @space-xxs;
+      background-color: @primary-200;
+
+      .list-space();
+
+      &_text {
+        .title {
+          .heading-font(@fs-xs, @fw-bold, 0px);
+        }
+
+        .type {
+          .heading-font(@fs-xs, @fw-regular, 0px);
+        }
+      }
+    }
+
+    &-body {
+      .list-space();
+      margin-bottom: @space-xs;
+
+      &_item {
+        border-bottom: 1px solid #C0C7CD;
+        padding: @space-xxxs 0px;
+
+        .label {
+          margin-bottom: 2px;
+          font-size: @fs-xs;
+          font-weight: @fw-regular;
+          color: #666;
+        }
+
+        .value {
+          font-weight: @fw-semi-bold;
+          font-size: @fs-xs;
+        }
+
+      }
+    }
+
+    &-action {
+      .list-space();
+    }
+    &-info {
+      .list-space();
+    }
+  }
+}
+
+.content-action {
+  margin: 0px 0px 6px 0px;
+
+  .button-cst {
+    width: 100%;
+    padding: 6px;
+    color: #1890FF;
+    border: 2px solid #1890FF;
+    border-radius: 6px;
+    font-size: @fs-sm;
+    background-color: transparent;
+
+    &:hover {
+      background-color: #1890FF;
+      color: white;
+      cursor: pointer;
+    }
+  }
+}
+
+.list-space(
+  @top-bottom: 4px,
+  @left-right: 4px) {
+  padding: @top-bottom @left-right;
+}
+
+.flex {
+  .flex-container(@direction: row,
+    @justify: flex-start, @align: center,
+    @gap: 24px)
+}
+
+.loading-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content-info {
+  font-size: @fs-xs;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}

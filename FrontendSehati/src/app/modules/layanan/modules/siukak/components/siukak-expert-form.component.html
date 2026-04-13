@@ -1,0 +1,99 @@
+<form nz-form [formGroup]="expertForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="name">Tipe</nz-form-label>
+    <nz-form-control [nzErrorTip]="'Tipe Tenaga Ahli Diperlukan'">
+      <nz-select (ngModelChange)="onTypeChange()" formControlName="type" nzPlaceHolder="Pilih Tipe">
+        <nz-option [nzValue]="SiukakExpertTypes.Pelaut" nzLabel="Pelaut"></nz-option>
+        <nz-option [nzValue]="SiukakExpertTypes.NonPelaut" nzLabel="Non-Pelaut"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <div *ngIf="f.type.value === SiukakExpertTypes.Pelaut">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="lastCertificateNumber">Nomor Sertifikat</nz-form-label>
+      <nz-form-control>
+        <app-djpl-seafarer-search-by-certificate [showLabel]="false" (seafarerSelected)="onSeafarerSelected($event)"
+          [selectedCertificateNumber]="expert?.lastCertificateNumber"></app-djpl-seafarer-search-by-certificate>
+        <span *ngIf="f.lastCertificateNumber.touched && f.lastCertificateNumber.errors?.required" nz-typography
+          nzType="danger">Nomor Sertifikat Diperlukan</span>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="code">Kode Pelaut</nz-form-label>
+      <nz-form-control [nzErrorTip]="positionError">
+        <input type="text" nz-input formControlName="code" />
+        <ng-template #positionError let-control>
+          <ng-container *ngIf="control.errors.required">Kode Pelaut diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+  <div *ngIf="f.type.value === SiukakExpertTypes.NonPelaut">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="lastCertificateNumber">Nomor Sertifikat</nz-form-label>
+      <nz-form-control [nzErrorTip]="lastCertificateNumberError">
+        <input type="text" nz-input formControlName="lastCertificateNumber" />
+        <ng-template #lastCertificateNumberError let-control>
+          <ng-container *ngIf="control.errors.required">Nomor Sertifikat diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="name">Nama</nz-form-label>
+    <nz-form-control [nzErrorTip]="nameError">
+      <input type="text" nz-input formControlName="name" />
+      <ng-template #nameError let-control>
+        <ng-container *ngIf="control.errors.required">Nama diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item *ngIf="f.type.value === SiukakExpertTypes.Pelaut">
+    <nz-form-label nzRequired nzFor="certificateName">Jenis Sertifikat</nz-form-label>
+    <nz-form-control [nzErrorTip]="certificateNameError">
+      <input type="text" nz-input formControlName="certificateName" />
+      <ng-template #certificateNameError let-control>
+        <ng-container *ngIf="control.errors.required">Jenis Sertifikat diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="document">
+      Dokumen Tenaga Ahli</nz-form-label>
+    <nz-form-control>
+      <ng-container>
+        <nz-upload [nzAccept]="'.pdf'" [nzFileType]="'application/pdf'" [nzCustomRequest]="uploadDocument"
+          [nzShowUploadList]="true" [(nzFileList)]="fileList">
+          <button nz-button nzType="default" nzBlock>
+            <i nz-icon nzType="upload"></i>
+            Unggah Dokumen
+          </button>
+        </nz-upload>
+      </ng-container>
+      <div [style]="'margin-top: 1rem'">
+        <a *ngIf="f.document.value" (click)="downloadDocument(f.document.value)">
+          {{ f.document.value.name }}
+        </a>
+      </div>
+    </nz-form-control>
+
+    <nz-alert [style]="'width: 100%'" *ngIf="f.document.touched && f.document.errors?.required" nzType="error"
+      nzMessage="Dokumen Tenaga Ahli Diperlukan" />
+  </nz-form-item>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+        Batal
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+        Simpan
+      </button>
+    </nz-space>
+  </div>
+</form>

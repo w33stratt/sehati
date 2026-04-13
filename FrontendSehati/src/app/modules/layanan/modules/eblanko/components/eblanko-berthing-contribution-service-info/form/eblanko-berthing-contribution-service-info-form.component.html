@@ -1,0 +1,155 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="vesselName">Nama Kapal Pandu/Tunda</nz-form-label>
+                <nz-form-control nzErrorTip="Nama Kapal Pandu/Tunda Diperlukan">
+                    <input nz-input formControlName="vesselName" id="vesselName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="shipName">Nama Kapal</nz-form-label>
+                <nz-form-control nzErrorTip="Nama Kapal Diperlukan">
+                    <input nz-input formControlName="shipName" id="shipName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="noInvoice">No Invoice</nz-form-label>
+                <nz-form-control nzErrorTip="No Invoice Diperlukan">
+                    <input nz-input formControlName="noInvoice" id="noInvoice" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="noPKK">No PKK</nz-form-label>
+                <nz-form-control nzErrorTip="No PKK Diperlukan">
+                    <input nz-input formControlName="noPKK" id="noPKK" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="entryTime">Waktu Masuk</nz-form-label>
+                <nz-form-control nzErrorTip="Waktu Masuk Diperlukan">
+                    <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="entryTime" id="entryTime" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="exitTime">Waktu Keluar</nz-form-label>
+                <nz-form-control nzErrorTip="Waktu Keluar Diperlukan">
+                    <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="exitTime" id="exitTime" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+    
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="totalManeuver">Jumlah Olah Gerak</nz-form-label>
+                <nz-form-control nzErrorTip="Jumlah Olah Gerak Diperlukan">
+                    <input nz-input formControlName="totalManeuver" id="totalManeuver" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="agent">Agen</nz-form-label>
+                <nz-form-control nzErrorTip="Agen Diperlukan">
+                    <input nz-input formControlName="agent" id="agent" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="lengthOverall">LOA</nz-form-label>
+                <nz-form-control nzErrorTip="LOA Diperlukan">
+                    <input nz-input formControlName="lengthOverall" id="lengthOverall" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="grossTonnage">GT</nz-form-label>
+                <nz-form-control nzErrorTip="Jumlah GT Diperlukan">
+                    <input nz-input formControlName="grossTonnage" id="grossTonnage" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+        
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="country">Negara</nz-form-label>
+                <nz-form-control nzErrorTip="Negara Diperlukan">
+                    <input nz-input formControlName="country" id="country" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="destinationType">Domestic/Export</nz-form-label>
+                <nz-form-control>
+                    <nz-select formControlName="destinationType" id="destinationType" nzPlaceHolder="Pilih Domestic/Export">
+                        <nz-option [nzValue]="EblankoBerthingContributionDestinationType.Domestic" nzLabel="Domestic"></nz-option>
+                        <nz-option [nzValue]="EblankoBerthingContributionDestinationType.Export" nzLabel="Export"></nz-option>
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+        
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="fee">Biaya</nz-form-label>
+                <nz-form-control nzErrorTip="Biaya Diperlukan">
+                    <input nz-input formControlName="fee" id="fee" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="fivePercentFee">5% Biaya</nz-form-label>
+                <nz-form-control nzErrorTip="5% Biaya Diperlukan">
+                    <input nz-input formControlName="fivePercentFee" id="fivePercentFee" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

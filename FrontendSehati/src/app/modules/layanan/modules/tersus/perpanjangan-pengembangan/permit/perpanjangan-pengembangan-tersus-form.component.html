@@ -1,0 +1,37 @@
+<div class="container-form">
+  <form nz-form [formGroup]="permitForm" nzLayout="vertical">
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <app-company-description [company]="permit?.company"></app-company-description>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data OSS</h3>
+      <app-oss-description [entity]="permit"></app-oss-description>
+    </div>
+
+    <div class="section-form-margin">      
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkBeritaAcaraId">Data Berita Acara</nz-form-label>
+        <nz-form-control [nzErrorTip]="fkBeritaAcaraIdError">
+          <nz-select nzShowSearch nzAllowClear formControlName="fkBeritaAcaraId" nzPlaceHolder="Pilih Berita Acara">
+            <nz-option *ngFor="let beritaAcara of feasibleBeritaAcaras" [nzValue]="beritaAcara.id"
+              [nzLabel]="beritaAcara.permitNumber" nzCustomContent>
+              <div>{{beritaAcara.permitNumber}}</div>
+            </nz-option>
+          </nz-select>
+          <ng-template #fkBeritaAcaraIdError let-control>
+            <ng-container *ngIf="control.errors.required">Berita acara diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <app-tersus-view [tersus]="tersusForView" *ngIf="tersusForView"></app-tersus-view>
+
+    <nz-divider></nz-divider>
+
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+</div>

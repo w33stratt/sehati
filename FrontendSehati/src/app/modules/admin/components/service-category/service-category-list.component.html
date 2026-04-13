@@ -1,0 +1,59 @@
+<div class="header-container">
+  <h5 nz-typography>{{serviceCategories.length}} Kategori Layanan</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<app-service-category-list-filter [filter]="query"
+  (filterChange)="onFilterChange($event)">
+</app-service-category-list-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="serviceCategories" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th nzColumnKey="name" [nzSortFn]="true">Nama</th>
+      <th nzColumnKey="icon">Gambar Latar Belakang</th>
+      <th nzAlign="center" nzColumnKey="order" [nzSortFn]="true">Urutan</th>
+      <th nzAlign="center" nzColumnKey="isPublished" [nzSortFn]="true">Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let serviceCategory of table.data; let i = index">
+      <td>{{ serviceCategory.name }}</td>
+      <td>
+        <div>
+          <img *ngIf="serviceCategory.icon" [style]="'width: 100%; height: auto;'"
+            [src]="serverUrl + '/service-category/image/' + serviceCategory.icon.url || fallbackImage"
+            (error)="handleImageError($event)" alt="thumbnail">
+        </div>
+      </td>
+      <td nzAlign="center">{{ serviceCategory.order }}</td>
+      <td nzAlign="center">
+        <nz-tag nzColor="success" *ngIf="serviceCategory.isPublished">
+          <span nz-icon nzType="check-circle"></span>
+          <span>Aktif</span>
+        </nz-tag>
+        <nz-tag nzColor="error" *ngIf="!serviceCategory.isPublished">
+          <span nz-icon nzType="close-circle"></span>
+          <span>Tidak Aktif</span>
+        </nz-tag>
+      </td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top"
+            routerLink="/admin/service-category/{{ serviceCategory.id }}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+            nzTooltipPlacement="top" (click)="confirmDelete(serviceCategory)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

@@ -1,0 +1,94 @@
+{
+    "id_proyek": "R-202001080037530729663",
+    "nomor_proyek": "202001-0800-3753-0729-663",
+    "uraian_usaha": "pengangkutan barang dengan menggunakan kendaraan bermotor untuk barang yang secara khusus mengangkut satu jenis barang, seperti angkutan bahan bakar minyak (BBM), angkutan barang berbahaya dan angkutan barang alat-alat berat.",
+    "jumlah_tki_l": 29,
+    "jumlah_tki_p": 6,
+    "jumlah_tka_l": 0,
+    "jumlah_tka_p": 0,
+    "kbli": "46610",
+    "sektor": "020",
+    "memiliki_menguasai": "Y",
+    "jenis_lokasi": "N",
+    "status_tanah": "03",
+    "luas_tanah": "553.0000",
+    "satuan_luas_tanah": "01",
+    "pembelian_pematang_tanah": "0",
+    "bangunan_gedung": "5016668800",
+    "mesin_peralatan": "69923939800",
+    "mesin_peralatan_usd": "0",
+    "investasi_lain": "100000000",
+    "sub_jumlah": "75040608600",
+    "modal_kerja": "646928980",
+    "jumlah_investasi": "75687537580",
+    "tanggal_kurs": null,
+    "nilai_kurs": 0,
+    "kd_kawasan": 0,
+    "jawab_lokasi_b": "N",
+    "jawab_lokasi_c": "N",
+    "jawab_lokasi_d": "N",
+    "jawab_lokasi_e": "N",
+    "jawab_lokasi_f": "N",
+    "jawab_lokasi_g": "N",
+    "flag_perluasan": "N",
+    "flag_cabang": "N",
+    "npwp_cabang": "-",
+    "nama_cabang": "Depot Pengisian Pesawat Udara (DPPU)",
+    "jenis_identitas_pj": "-",
+    "no_identitas_pj": "-",
+    "nama_pj": "-",
+    "status_proyek": "01",
+    "jenis_proyek": "01",
+    "nama_kegiatan": "-",
+    "flag_merger": "N",
+    "npwp_perseroan_merger": "-",
+    "nama_perseroan_merger": "-",
+    "skala_usaha": "04",
+    "skala_resiko": "T",
+    "deskripsi_kegiatan": "-",
+    "data_lokasi_proyek": [
+        {
+            "id_proyek_lokasi": "L-202001080037530779565",
+            "proyek_daerah_id": "1571111001",
+            "kd_kawasan": "-",
+            "alamat_usaha": "Bandar Udara Sultan Thaha",
+            "id_kegiatan": "-",
+            "response_kegiatan": "-",
+            "jenis_kawasan": "-",
+            "jenis_lokasi": "01",
+            "status_lokasi": "01",
+            "data_lokasi_proyek": [
+                {
+                    "serial": 1,
+                    "lat_lng": "-"
+                }
+            ],
+            "data_posisi_proyek": [
+                {
+                    "id_proyek_posisi": "LP-202205231358487876052",
+                    "id_proyek_lokasi": "L-202001080037530779565",
+                    "posisi_lokasi": "01"
+                }
+            ]
+        }
+    ],
+    "data_proyek_produk": [
+        {
+            "id_produk": "O-202205231359540891434",
+            "id_proyek": "R-202001080037530729663",
+            "kbli": "46610",
+            "id_bidang_usaha": 1228,
+            "jenis_produksi": "Depot Pengisian Pesawat Udara",
+            "kapasitas": "10000000000.00",
+            "satuan": "-",
+            "merk_dagang": "-",
+            "pemegang_haki": "-",
+            "pemegang_paten": "-",
+            "pi_nomor": "-",
+            "pi_tanggal": "-",
+            "pi_npwp": "-",
+            "id_kbli_ta": "-",
+            "tkdn": 0
+        }
+    ]
+}

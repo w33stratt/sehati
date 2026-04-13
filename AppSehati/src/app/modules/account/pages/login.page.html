@@ -1,0 +1,18 @@
+<ion-content [fullscreen]="true">
+  <div id="root" *ngIf="{user: user$ | async} as data">
+    <div id="container" *ngIf="!data.user">
+      <div class="div-parent-logo">
+        <div class="div-logo">
+          <ion-img class="img-hubla" src="/assets/hubla.svg" alt="hubla"></ion-img>
+        </div>
+        <p class="txt-sehati">Hub-Maritime</p>
+        <p class="txt-hubla">Sistem Elektronik<br />Hubla Terintegrasi</p>
+      </div>
+    </div>
+
+    <div class="div-bottom">
+      <ion-button (click)="login()" [disabled]="user$ | async" expand="block" class="btn-login">Login</ion-button>
+      <ion-button expand="block" class="btn-contact">Kontak Admin</ion-button>
+    </div>
+  </div>
+</ion-content>

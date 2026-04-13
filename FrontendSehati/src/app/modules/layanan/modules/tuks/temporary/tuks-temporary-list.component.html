@@ -1,0 +1,76 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} Tuks Sementara</h5>
+  <button nz-button nzType="primary" routerLink="create"><i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah</button>
+</div>
+
+<app-tuks-temporary-list-filter [filter]="query" (filterChange)="onFilterChange($event)" />
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  nzSize="small" nzSize="middle" (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th>Tipe Layanan</th>
+      <th>Perusahaan</th>
+      <th>Nomor Izin</th>
+      <th>Tanggal Permohonan</th>
+      <th>Tanggal Disetujui</th>
+      <th nzAlign="center">Status</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data">
+      <td>{{entity.layananType | translateLayananType}}</td>
+      <td>{{entity.company.name}}</td>
+      <td>{{tuksData.get(entity.id).permitNumber}}</td>
+      <td>{{entity.submissionDate | date: 'dd MMMM yyyy':'':'id'}}</td>
+      <td>{{entity.approvedDate | date: 'dd MMMM yyyy':'':'id'}}</td>
+      @if (entity.approvedDate !== null) {
+      <td nzAlign="center">
+        <div class="status darkgreen"><span>Disetujui</span></div>
+      </td>
+      } @else if (entity.submissionDate !== null) {
+      <td nzAlign="center">
+        <div class="status blue"><span>Diajukan</span></div>
+      </td>
+      } @else if (entity.submissionDate === null) {
+        <td nzAlign="center">
+          <div class="status gray"><span>Draft</span></div>
+        </td>
+      }
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+              nzType="default" (click)="view(entity)">
+              <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+          
+          @if (entity.approvedDate === null) {
+            <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+              <ng-container *ngIf="!(entity.submissionDate)">
+                <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+                  nzType="default" routerLink="{{entity.id}}">
+                  <i nz-icon nzType="edit" nzTheme="outline"></i>
+                </button>
+                <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+                  nzType="default" [disabled]="isSubmitting" (click)="onSubmit(entity.id)">
+                  <i nz-icon nzType="send" nzTheme="outline"></i>
+                </button>
+              </ng-container>
+            </ng-container>
+            <ng-container *hasRole="[SehatiRole.Administrator]">
+              <ng-container *ngIf="(entity.submissionDate)">
+              <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Approve" nzTooltipPlacement="top" nzShape="circle"
+                nzType="primary" (click)="showApprovalModal(entity)">
+                <i nz-icon nzType="check" nzTheme="outline"></i>
+              </button>
+            </ng-container>
+          </ng-container>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

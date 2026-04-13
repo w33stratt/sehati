@@ -1,0 +1,295 @@
+<div class="container-form">
+  <h3 nz-typography>Informasi Pengguna</h3>
+  <form nz-form [formGroup]="userForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="userName">NIB/NIP/NIK</nz-form-label>
+      <nz-form-control [nzErrorTip]="userNameError">
+        <input type="text" nz-input formControlName="userName" [readonly]="!f.userName.enabled" />
+        <ng-template #userNameError let-control>
+          <ng-container *ngIf="control.errors.required">NIB/NIP/NIK diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="email">Email</nz-form-label>
+          <nz-form-control [nzErrorTip]="emailError">
+            <input type="text" nz-input formControlName="email" />
+            <ng-template #emailError let-control>
+              <ng-container *ngIf="control.errors.required">Email diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzFor="phoneNumber">Nomor Telepon</nz-form-label>
+          <nz-form-control [nzErrorTip]="phoneNumberError">
+            <input type="text" nz-input formControlName="phoneNumber" />
+            <ng-template #phoneNumberError let-control>
+              <ng-container *ngIf="control.errors.required">Nomor telepon diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+    <nz-form-label nzLabelAlign="left" nzRequired nzFor="general">Umum</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of generalClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-label nzLabelAlign="left" nzFor="Terminal Khusus">Terminal Khusus</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of tersusClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-label nzLabelAlign="left" nzFor="TUKS">TUKS</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of tuksClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-label nzLabelAlign="left" nzFor="Keruk" [style]="'display: block;'">Keruk</nz-form-label>
+    <nz-form-label nzLabelAlign="left" nzFor="Persetujuan Pekerjaan Pengerukan">Persetujuan Pekerjaan Pengerukan</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukKerjaClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Persetujuan Pekerjaan Reklamasi">Persetujuan Pekerjaan Reklamasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukReklamasiClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Persetujuan Pekerjaan Pengerukan dan Reklamasi">Persetujuan Pekerjaan Pengerukan dan Reklamasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukKerjaDanReklamasiClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Sertifikat Perpanjangan Kerja Keruk">Sertifikat Perpanjangan Kerja
+      Keruk</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukPerpanjanganKerjaClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Sertifikat Perpanjangan Kerja Reklamasi">Sertifikat Perpanjangan Kerja
+      Reklamasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukPerpanjanganReklamasiClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Sertifikat Perpanjangan Kerja Keruk dan Reklamasi">Sertifikat Perpanjangan
+      Kerja Keruk dan Reklamasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of kerukPerpanjanganKerjaDanReklamasiClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-divider></nz-divider>
+    <nz-form-label nzLabelAlign="left" nzFor="PBA" [style]="'display: block;'">PBA</nz-form-label>
+    <nz-form-label nzLabelAlign="left" nzFor="Sertifikat Standar Salvage PBA">Sertifikat Standar Salvage
+      PBA</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of pbaSalvageClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Izin Membangun Bangunan Instalasi di Perairan">Izin Membangun Bangunan
+      Instalasi di Perairan</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of pbaMembangunClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left"
+      nzFor="Izin Membangun Kabel Saluran Udara atau SUTT atau Jembatan diatas Perairan">Izin Membangun Kabel Saluran
+      Udara atau SUTT atau Jembatan diatas Perairan</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of pbaSuttClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Izin Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi">Izin
+      Perpanjangan Jangka Waktu Pemanfaatan Bangunan atau Instalasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of pbaPemanfaatanClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="Izin Membongkar Bangunan dan atau Instalasi">Izin Membongkar Bangunan dan
+      atau Instalasi</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of pbaMembongkarClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-label nzLabelAlign="left" nzFor="SIUKAK">SIUKAK</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of siukakClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-label nzLabelAlign="left" nzFor="pgp">Pemanfaatan Garis Pantai</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of garisPantaiClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-label nzLabelAlign="left" nzFor="pgp">RSO</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of rsoClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-label nzLabelAlign="left" nzFor="pgp">E-Blanko</nz-form-label>
+    <nz-form-item>
+      <nz-form-control>
+        <div *ngFor="let claim of eBlankoClaims; let i = index;">
+          <label nz-checkbox [nzValue]="{'type': claim.type, 'value': claim.value}"
+            [ngModelOptions]="{standalone: true}" [ngModel]="findClaimIndex(claim) !== -1"
+            (ngModelChange)="onClaimChange(claim, $event)">
+            {{claim.label}}
+          </label>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <div class="flex-hero-right">
+          <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="back()">Kembali</button>
+            <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting"
+              (click)="onSubmit()">Simpan</button>
+          </nz-space>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

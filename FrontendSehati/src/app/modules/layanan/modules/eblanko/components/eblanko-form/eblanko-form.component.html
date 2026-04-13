@@ -1,0 +1,252 @@
+<div class="container-form">
+  <form nz-form [formGroup]="eblankoForm" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Informasi Umum</h3>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="categories">Kategori</nz-form-label>
+            <nz-form-control nzErrorTip="Kategori wajib di isi">
+              <nz-select formControlName="categories" nzMode="multiple" nzPlaceHolder="Pilih Kategori">
+                @for (item of categories; track item.value) {
+                <nz-option [nzValue]="item.value" [nzLabel]="item.value | eblankoCategoryTranslate"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzMd="24" *ngIf="(f.category.value | hasFlag: hasSubmissionDate) && !isRoleCompany">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="submissionDate">
+              Tanggal Permohonan
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="submissionDateError">
+              <nz-date-picker [style]="'width: 100%'" formControlName="submissionDate"
+                nzFormat="dd MMMM yyyy"></nz-date-picker>
+              <ng-template #submissionDateError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Tanggal Permohonan diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="fkSatuanKerjaId">Satuan Kerja / UPT</nz-form-label>
+            <nz-form-control *hasRole="[SehatiRole.Company, SehatiRole.Administrator]"
+              nzErrorTip="Satuan Kerja wajib di isi">
+              <nz-select nzShowSearch nzServerSearch formControlName="fkSatuanKerjaId" nzAllowClear
+                nzPlaceHolder="Cari Satuan Kerja (min 3 huruf)" (nzOnSearch)="onSearchPortAuthority($event)">
+                <nz-option [nzValue]="satuanKerja.id" [nzLabel]="satuanKerja.name"
+                  *ngFor="let satuanKerja of portAuthorities">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+            <nz-form-control *hasRole="[SehatiRole.EblankoOperator, SehatiRole.EblankoTreasurer]">
+              @if(currentUserSatkerLoading){
+              <nz-spin></nz-spin>
+              }
+              @else {
+              <b>{{ currentUserSatker?.name }}</b>
+              }
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzMd="24">
+          <app-eblanko-pup-service-form [eblankoForm]="eblankoForm"
+            [hidden]="!(f.category.value | hasFlag: hasPupService)" />
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <nz-radio-group *ngIf="!isRoleCompany" formControlName="companyType" [style]="'margin-bottom: 10px;'">
+        <label nz-radio [nzValue]="EblankoCompanyType.User">Terdaftar</label>
+        <label nz-radio [nzValue]="EblankoCompanyType.NonUser">Tidak Terdaftar</label>
+      </nz-radio-group>
+      <ng-container *ngIf="eblankoForm.get('companyType').value === EblankoCompanyType.User">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="fkCompanyId">Perusahaan</nz-form-label>
+          <nz-form-control nzErrorTip="Perusahaan wajib di isi">
+            <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+              nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+              <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+              </nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+        <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+      </ng-container>
+      <ng-container *ngIf="eblankoForm.get('companyType').value === EblankoCompanyType.NonUser">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="businessSubject">Pelaku Usaha</nz-form-label>
+          <nz-form-control nzErrorTip="Pelaku Usaha wajib di isi">
+            <input nz-input formControlName="businessSubject" placeholder="Pelaku Usaha" />
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="businessSubjectNpwp">NPWP Pelaku Usaha (16 Digit)</nz-form-label>
+          <nz-form-control nzErrorTip="NPWP Pelaku Usaha wajib di isi dan harus 16 digit">
+            <input nz-input maxlength="16" (keypress)="allowNumbersOnly($event)" formControlName="businessSubjectNpwp"
+              placeholder="NPWP Pelaku Usaha" />
+          </nz-form-control>
+        </nz-form-item>
+      </ng-container>
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasVessel)" class="section-form-margin">
+      <h3 nz-typography>Informasi Kapal</h3>
+      <app-eblanko-vessel-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasCargoService)" class="section-form-margin">
+      <h3 nz-typography>Informasi Kargo</h3>
+      <app-eblanko-cargo-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasBerthingContributionService)" class="section-form-margin">
+      <h3 nz-typography>Informasi Kontribusi Berlabuh</h3>
+      <app-eblanko-berthing-contribution-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasConcessionService)" class="section-form-margin">
+      <h3 nz-typography>Informasi BUP</h3>
+      <app-eblanko-concession-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasMasterCableService)" class="section-form-margin">
+      <h3 nz-typography>Informasi Berita</h3>
+      <app-eblanko-master-cable-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasGlobalService)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Wajib Bayar</h3>
+      <app-eblanko-global-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasPort)" class="section-form-margin">
+      <h3 nz-typography>Informasi Pelabuhan</h3>
+      <app-eblanko-port-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasCargoServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Muatan</h3>
+      <app-eblanko-cargo-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasVesselServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Kapal</h3>
+      <app-eblanko-vessel-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasSbnpServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan SBNP</h3>
+      <app-eblanko-sbnp-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+
+    <div [hidden]="!(f.category.value | hasFlag: hasVesselTrafficServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Lalu Lintas Kapal</h3>
+      <app-eblanko-vessel-traffic-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasEquipmentServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Peralatan</h3>
+      <app-eblanko-equipment-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasPortOtherServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Pelabuhan Lainnya</h3>
+      <app-eblanko-port-other-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasWaterwayUsageServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Penggunaan Perairan</h3>
+      <app-eblanko-waterway-usage-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasConcessionServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Konsesi</h3>
+      <app-eblanko-concession-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasPupServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Pengguna Jasa</h3>
+      <app-eblanko-pup-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasBerthingContributionServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Kontribusi Berlabuh</h3>
+      <app-eblanko-berthing-contribution-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasStevedoringService)" class="section-form-margin">
+      <h3 nz-typography>Informasi Bongkar Muat</h3>
+      <app-eblanko-stevedoring-service-form [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasStevedoringServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Barang yang Dibongkar dan Dimuat</h3>
+      <app-eblanko-stevedoring-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <div [hidden]="!(f.category.value | hasFlag: hasGlobalServiceInfo)" class="section-form-margin">
+      <h3 nz-typography>Informasi Layanan Jasa Parkir</h3>
+      <app-eblanko-global-service-info-list [eblankoForm]="eblankoForm" />
+    </div>
+
+    <ng-container>
+      <div class="section-form-margin">
+        <h3 nz-typography [hidden]="uploadConfigurations.length < 1">Dokumen</h3>
+        <div nz-row nzGutter="24">
+          @for(config of uploadConfigurations; track config.title) {
+          <div nz-col nzXs="24" [nzMd]="24">
+            <nz-form-item class="flex-item">
+              <nz-form-control>
+                <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"
+                  (documentUploadRemove)="onDocumentUploadRemove($event)">
+                </app-document-upload>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          }
+        </div>
+        <nz-alert *ngIf="f.documents.touched && f.documents.errors?.missing" nzType="error"
+          [nzDescription]="descTemplate" nzMessage="Harap lengkapi dokumen" nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documents.errors.missing.types">{{type | getDocumentTitle:uploadConfigurations}}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </div>
+    </ng-container>
+
+    <ng-container *hasRole="[SehatiRole.EblankoOperator, SehatiRole.EblankoTreasurer, SehatiRole.Administrator]">
+      <div class="section-form-margin">
+        <h3 nz-typography>Informasi PNBP</h3>
+        <app-eblanko-pnbp-list [eblankoForm]="eblankoForm" [paymentDetails]="f.paymentDetails.value"
+          (paymentDetailsChange)="onPaymentDetailChange($event)" />
+        <nz-alert *ngIf="f.payment.touched && f.payment.errors?.required" nzType="error" nzMessage="Harap lengkapi PNBP"
+          nzShowIcon>
+        </nz-alert>
+      </div>
+    </ng-container>
+
+    <div nz-col nzXs="24" nzMd="24" *ngIf="!isRoleCompany">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="note">Catatan</nz-form-label>
+        <nz-form-control nzErrorTip="Catatan wajib di isi">
+          <input nz-input formControlName="note" placeholder="Catatan" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+</div>

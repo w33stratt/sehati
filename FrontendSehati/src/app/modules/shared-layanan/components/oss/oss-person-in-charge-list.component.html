@@ -1,0 +1,20 @@
+<nz-table #table [nzData]="personsInCharge" [nzShowPagination]="false" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Nama</th>
+      <th>Nomor Identitas</th>
+      <th>Posisi</th>
+      <th>Nomor Telepon</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let personInCharge of table.data; let i = index;">
+      <td>{{personInCharge.name}}</td>
+      <td>{{personInCharge.identityNumber}}</td>
+      <td>{{personInCharge.position}}</td>
+      <td>{{personInCharge.telephoneNumber}}</td>
+      <td>{{personInCharge.email}}</td>
+    </tr>
+  </tbody>
+</nz-table>

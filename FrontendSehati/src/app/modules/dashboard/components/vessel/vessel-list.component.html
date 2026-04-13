@@ -1,0 +1,73 @@
+<!-- <div class="header-detail-container">
+    <div class="header-detail-container-item">
+        <span nz-icon nzType="arrow-left" nzTheme="outline" [style]="'cursor: pointer; margin-right: 4px;'"(click)="back()"></span>
+        <img src="assets/images/Bendera-Indonesia.png" alt="port-pic" width="32" height="auto">
+        <h3 class="header-detail-container-item_title">List Kapal</h3>
+    </div>
+</div> -->
+
+<nz-page-header class="site-page-header" (nzBack)="back()" nzBackIcon nzTitle="Daftar Kapal" nzSubtitle="">
+</nz-page-header>
+
+<!-- <div class="container"> -->
+<section class="desc-feature st-section inner-content">
+  <div nz-row nzGutter="16">
+    <div nz-col nzSpan="24">
+      <div class="col-container">
+        <nz-card class="rounded-card">
+          <div class="container-content-heading">
+            <h4 nz-typography>1020 kapal</h4>
+          </div>
+          <form nz-form nzLayout="vertical">
+            <div nz-row [nzGutter]="{ xs: 2, sm: 2, md: 12, lg: 12 }" nzAlign="bottom">
+              <div nz-col class="gutter-row" nzXs="24" nzSm="12" nzMd="10" nzLg="8" nzXl="8">
+                <nz-form-item>
+                  <nz-input-group [nzSuffix]="suffixIconSearch">
+                    <input type="text" nz-input placeholder="Cari..." formControlName="keywords" />
+                  </nz-input-group>
+                  <ng-template #suffixIconSearch>
+                    <span nz-icon nzType="search"></span>
+                  </ng-template>
+                </nz-form-item>
+              </div>
+            </div>
+          </form>
+          <nz-table #filterTable [nzData]="listOfVessel" nzShowPagination="false" nzSize="middle">
+            <thead>
+              <tr>
+                @for (column of listOfColumns; track column) {
+                <th [nzSortOrder]="column.sortOrder" [nzSortFn]="column.sortFn"
+                  [nzSortDirections]="column.sortDirections" [nzFilterMultiple]="column.filterMultiple"
+                  [nzFilters]="column.listOfFilter" [nzFilterFn]="column.filterFn">
+                  {{ column.name }}
+                </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of filterTable.data; track data) {
+              <tr>
+                <td nzAlign="center">
+                  <img [src]="data.country" alt="flag" width="30" height="20" />
+                </td>
+                <td>{{ data.NameVessel }}</td>
+                <td>{{ data.DeparturePort }}</td>
+                <td>{{ data.DestinationPort}}</td>
+                <td>{{ data.ReportedETA}}</td>
+                <td>{{ data.CurrentPort }}</td>
+                <td>{{ data.TimeofLatestPosition }}</td>
+                <td>{{ data.Latitude}}</td>
+                <td>{{ data.Longitude}}</td>
+              </tr>
+              }
+            </tbody>
+          </nz-table>
+        </nz-card>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- </div> -->

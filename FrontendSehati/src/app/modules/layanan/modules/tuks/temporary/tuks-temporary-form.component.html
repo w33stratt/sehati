@@ -1,0 +1,54 @@
+<div class="container-form">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <h3 nz-typography>Tipe Layanan</h3>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="layananType">Tipe Layanan</nz-form-label>
+      <nz-form-control [nzErrorTip]="layananTypeError">
+        <nz-select formControlName="layananType" nzPlaceHolder="Pilih Tipe Layanan">
+          <nz-option [nzValue]="LayananType.PembangunanTuks" nzLabel="Pembangunan Tuks"></nz-option>
+          <nz-option [nzValue]="LayananType.PengembanganTuks" nzLabel="Pengembangan Tuks"></nz-option>
+          <nz-option [nzValue]="LayananType.PengoperasianTuks" nzLabel="Pengoperasian Tuks"></nz-option>
+        </nz-select>
+        <ng-template #layananTypeError let-control>
+          <ng-container *ngIf="control.errors.required">Tipe Layanan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <ng-container *hasRole="[SehatiRole.Administrator]">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkCompanyId">
+          Perusahaan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="fkCompanyIdError">
+          <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+            nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+            <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+            </nz-option>
+          </nz-select>
+          <ng-template #fkCompanyIdError let-control>
+            <ng-container *ngIf="control.errors.required">Perusahaan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+      </nz-form-item>
+    </ng-container>
+
+    <app-tuks-form [tuksForm]="tuksForm" [tuksEnabledProperty]="tuksEnabledProperty" [documentTypes]="tuksDocumentTypes"
+      [update$]="updateTuks$">
+    </app-tuks-form>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+</div>

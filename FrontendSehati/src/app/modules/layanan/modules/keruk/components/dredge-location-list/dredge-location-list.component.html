@@ -1,0 +1,192 @@
+@if (!viewOnly) {
+  <div class="button-table">
+    <button nz-button nzType="primary" (click)="toggleModal(true)">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Tambah
+    </button>
+  </div>
+}
+
+<nz-table #table [nzData]="data" [nzShowPagination]="true" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th rowspan="3">Lokasi</th>
+      <th rowspan="3">Area</th>
+      <th colspan="6">Koordinat</th>
+      <th rowspan="3" nzAlign="right">Aksi</th>
+    </tr>
+    <tr>
+      <th nzAlign="center" colspan="3">Garis Lintang</th>
+      <th nzAlign="center" colspan="3">Garis Bujur</th>
+    </tr>
+    <tr>
+      <th>Derajat(°)</th>
+      <th>Menit(')</th>
+      <th>Detik(")</th>
+      <th>Derajat(°)</th>
+      <th>Menit(')</th>
+      <th>Detik(")</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (location of table.data; track location; let indexLocation = $index) {
+      @for (area of location.areas; track area; let indexArea = $index) {
+        @for (coordinate of area.coordinates; track coordinate; let indexCoordinate = $index) {
+          <tr>
+            @if (indexArea < 1 && indexCoordinate < 1) {
+              <td [attr.rowspan]="getRowLocationSpan(location)" [style]="'vertical-align: baseline'">
+                {{ location.description }}
+              </td>
+            }
+            @if (indexCoordinate < 1) {
+              <td [attr.rowspan]="area.coordinates.length" [style]="'vertical-align: baseline'">
+                {{ area.description }}
+              </td>
+            }
+            <td>{{ coordinate.latitudeDegree }}</td>
+            <td>{{ coordinate.latitudeMinute }}</td>
+            <td>{{ coordinate.latitudeSecond }}</td>
+            <td>{{ coordinate.longitudeDegree }}</td>
+            <td>{{ coordinate.longitudeMinute }}</td>
+            <td>{{ coordinate.longitudeSecond }}</td>
+            @if (indexArea < 1 && indexCoordinate < 1) {
+              <td
+                nzAlign="right"
+                [attr.rowspan]="getRowLocationSpan(location)"
+                [style]="'vertical-align: baseline'">
+                <nz-space>
+                  @if (!viewOnly) {
+                    <button
+                      *nzSpaceItem
+                      nz-button
+                      nz-tooltip
+                      nzType="default"
+                      nzTooltipTitle="Ubah"
+                      nzShape="circle"
+                      nzTooltipPlacement="top"
+                      (click)="editAt(indexLocation)">
+                      <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button
+                      *nzSpaceItem
+                      nz-button
+                      nz-tooltip
+                      nzType="default"
+                      nzDanger
+                      nzTooltipTitle="Hapus"
+                      nzShape="circle"
+                      nzTooltipPlacement="top"
+                      (click)="deleteAt(indexLocation)">
+                      <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                  }
+                  @if (viewOnly) {
+                    <button
+                      *nzSpaceItem
+                      nz-button
+                      nz-tooltip
+                      nzType="default"
+                      nzTooltipTitle="Lihat"
+                      nzShape="circle"
+                      nzTooltipPlacement="top"
+                      (click)="editAt(indexLocation)">
+                      <i nz-icon nzType="eye" nzTheme="outline"></i>
+                    </button>
+                  }
+                </nz-space>
+              </td>
+            }
+          </tr>
+        }
+      }
+    }
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="handleCancelForm()">
+  <ng-template #modalTitle>{{ !viewOnly ? 'Form Lokasi' : 'Lokasi' }}</ng-template>
+  <ng-template #modalContent>
+    @if (!viewOnly) {
+      <form nzLayout="vertical" [formGroup]="formLocation">
+        <div nz-row [nzGutter]="24">
+          <div nz-col nzSpan="24">
+            <nz-form-item [style]="'display: block'">
+              <nz-form-label nzLabelAlign="left" nzRequired nzFor="description">
+                Keterangan Lokasi
+              </nz-form-label>
+              <nz-form-control [nzErrorTip]="descriptionError">
+                <input nz-input formControlName="description" type="text" />
+                <ng-template #descriptionError let-control>
+                  <ng-container *ngIf="control.errors.required">
+                    Keterangan Lokasi diperlukan
+                  </ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzSpan="24">
+            <nz-form-item [style]="'display: block'">
+              <nz-form-label nzLabelAlign="left" nzRequired>Area</nz-form-label>
+              <app-kepelabuhanan-dredge-area-list
+                [data]="getFormLocation.areas.value"
+                (onChange)="onChangeArea($event)" />
+              <nz-alert
+                *ngIf="
+                  getFormLocation.areas.touched &&
+                  (getFormLocation.areas.errors?.required ||
+                    getFormLocation.areas.errors?.minLength)
+                "
+                nzType="error"
+                [nzMessage]="missingAreaMessage"
+                nzShowIcon>
+                <ng-template #missingAreaMessage>Harap lengkapi Titik Koordinat Area</ng-template>
+              </nz-alert>
+            </nz-form-item>
+          </div>
+        </div>
+        <nz-divider />
+        <div class="flex-hero-right">
+          <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+              Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">
+              Simpan
+            </button>
+          </nz-space>
+        </div>
+      </form>
+    }
+    @if (viewOnly) {
+      <div nz-row [nzGutter]="[24, 24]">
+        <div nz-col nzSpan="24">
+          <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+            <nz-descriptions-item nzTitle="Keterangan Lokasi">
+              {{ getFormLocation.description.value ?? '-' }}
+            </nz-descriptions-item>
+          </nz-descriptions>
+        </div>
+        <div nz-col nzSpan="24">
+          <nz-form-label nzLabelAlign="left">Area</nz-form-label>
+          <app-kepelabuhanan-dredge-area-list
+            [viewOnly]="viewOnly"
+            [data]="getFormLocation.areas.value"
+            (onChange)="onChangeArea($event)" />
+        </div>
+      </div>
+      <nz-divider />
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Tutup
+          </button>
+        </nz-space>
+      </div>
+    }
+  </ng-template>
+</nz-modal>

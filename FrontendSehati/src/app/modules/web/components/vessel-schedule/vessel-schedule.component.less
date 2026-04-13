@@ -1,0 +1,80 @@
+@import "src/styles/variables.less";
+
+:host {
+  background-color: #E7F8FF;
+  display: block;
+}
+
+nz-select {
+  width: 100%;
+
+  @media (min-width: 768px) {
+    width: 100%;
+    // min-width: 300px;
+  }
+}
+
+
+.search-section {
+  &__grid {
+    margin-bottom: @space-lg;
+  }
+
+  &__grid-item--filter {
+    .flex-container-center();
+  }
+
+  &__grid-item--port {
+    .flex-container-center();
+  }
+
+  &__grid-item--search-date {
+    .flex-container-center();
+  }
+
+  &__grid-item--search {
+    .flex-container-center();
+
+    > div {
+      width: 100%;
+    }
+  }
+}
+
+.flex-container-center {
+  display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+}
+
+
+.vessel-schedule {
+  margin-block: @space-xxxxl;
+}
+
+
+.container-empty {
+  background-color: white;
+  padding: @space-xl;
+  border-radius: @space-md;
+
+  .flex-container-center ();
+}
+
+.load-card {
+    background-color: @white;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: @space-lg;
+    margin: @space-md 0;
+}
+
+.responsive {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}

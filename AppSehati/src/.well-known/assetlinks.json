@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.go.dephub.hubla.sehati",
+      "sha256_cert_fingerprints": ["8B:6A:9A:A9:BA:97:B4:D0:73:20:05:A4:58:61:90:54:4C:BA:9D:B4:13:62:9D:DA:F8:66:8A:23:CF:2F:19:C4"]
+    }
+  }
+]

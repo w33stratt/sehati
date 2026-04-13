@@ -1,0 +1,18 @@
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+using Model.Common;
+using Model.Interfaces;
+
+namespace Model.Layanan.PemanfaatanInstalasiPerairan;
+
+public class PemanfaatanInstalasiPerairanEsignLog : BaseEntity<long>, IEsignLog<PemanfaatanInstalasiPerairan, long>
+{
+    public DateTime? LogDate { get; set; }
+    public string Signer { get; set; }
+    public bool Succeed { get; set; }
+    public string Message { get; set; }
+
+    [ForeignKey(nameof(FkEntityId))]
+    public PemanfaatanInstalasiPerairan Entity { get; set; }
+    public long FkEntityId { get; set; }
+}

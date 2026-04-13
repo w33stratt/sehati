@@ -1,0 +1,150 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lihat Siukak</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lihat Siukak</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+
+  <div id="container">
+    <ion-accordion-group [multiple]="true" value="permohonan">
+      <ion-accordion value="permohonan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <dasar-peninjauan [noPermohonan]="permit?.number"
+            [waktuPermohonan]="permit?.submissionDate"></dasar-peninjauan>
+        </div>
+      </ion-accordion>
+      <ion-accordion value="data-perusahaan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Perusahaan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <data-perusahaan [namaPerusahaan]="permit?.company?.name" [nib]="permit?.company?.nib"
+            [provinsi]="permit?.company?.region | getRegionName:1"
+            [kabupaten]="permit?.company?.region | getRegionName:2"
+            [kecamatan]="permit?.company?.region | getRegionName:3"
+            [kelurahan]="permit?.company?.region | getRegionName:4"></data-perusahaan>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-oss">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data OSS</ion-label>
+        </ion-item>
+        <div slot="content">
+          <app-oss-legal-data [entity]="ossData"></app-oss-legal-data>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-person-in-charge">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Penanggung Jawab</ion-label>
+        </ion-item>
+        <div slot="content">
+          <app-oss-person-in-charge [personsInCharge]="ossData?.personsInCharge"></app-oss-person-in-charge>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-shareholder">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Pemegang Saham</ion-label>
+        </ion-item>
+        <div slot="content">
+          <app-oss-shareholder [shareholders]="ossData?.shareholders"></app-oss-shareholder>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-expert">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Daftar Tenaga Ahli</ion-label>
+        </ion-item>
+        <div slot="content">
+          <app-siukak-expert [experts]="permit?.experts"></app-siukak-expert>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-dokumen">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dokumen Siukak</ion-label>
+        </ion-item>
+        <div slot="content">
+          <ng-container *ngFor="let config of documentsInfos;">
+            <div class="section-form-margin">
+
+              <ion-list class="ion-no-padding" lines="full" [inset]="true">
+                <ion-row>
+                  <ion-col size="12" class="header-row">
+                    <strong>
+                      <h5>{{ config.title }}</h5>
+                    </strong>
+                  </ion-col>
+                </ion-row>
+
+
+                <ion-item-divider color="light">
+                  <div>Unduh {{ config.title }}</div>
+                </ion-item-divider>
+                <div>
+                  <ion-button fill="clear" (click)="downloadFile(config.data?.upload)" color="primary">
+                    <ion-icon slot="start" name="download-outline"></ion-icon>
+                    Unduh
+                  </ion-button>
+                  <ion-button fill="clear" *ngIf="config.data" color="secondary">
+                    <ion-icon slot="start" name="eye-outline"></ion-icon>
+                    Lihat
+                  </ion-button>
+                </div>
+
+                <ion-item-divider color="light">
+                  <div>Nomor</div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{ config.data?.number || "-" }}</strong>
+                </div>
+                <ion-item-divider color="light">
+                  <div> Tanggal
+                  </div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{ config.data?.date | date: 'dd MMMM yyyy' || "-" }}</strong>
+                </div>
+
+              </ion-list>
+            </div>
+          </ng-container>
+
+          <ion-list *ngFor="let config of documents;">
+
+            <ion-item-divider color="light" size="12">
+              <div>
+                <h6>{{ config.title }}</h6>
+              </div>
+            </ion-item-divider>
+            <div class="ion-padding">
+                <ion-button item-end fill="clear" (click)="downloadFile(config.data?.upload)" *ngIf="config.data"
+                  color="primary">
+                  <ion-icon slot="start" name="download-outline"></ion-icon>
+                  Unduh
+                </ion-button>
+                <ion-button item-end fill="clear" *ngIf="config.data" color="secondary">
+                  <ion-icon slot="start" name="eye-outline"></ion-icon>
+                  Lihat
+                </ion-button>
+            </div>
+
+          </ion-list>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+</ion-content>

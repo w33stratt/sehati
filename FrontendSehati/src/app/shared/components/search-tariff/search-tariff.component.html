@@ -1,0 +1,7 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-select nzShowSearch nzServerSearch nzAllowClear nzPlaceHolder="Cari Tarif (min 3 huruf)"
+        (nzOnSearch)="onSearchTariff($event)" formControlName="selectedTariffId">
+        <nz-option [nzValue]="tarif.id" [nzLabel]="formatLabel(tarif)" *ngFor="let tarif of results">
+        </nz-option>
+    </nz-select>
+</form>

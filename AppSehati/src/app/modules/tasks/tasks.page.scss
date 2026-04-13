@@ -1,0 +1,152 @@
+.container {
+  background-color: #D4F1FD;
+}
+
+.container-list {
+  background-color: #D4F1FD;
+  padding: 16px;
+}
+
+.header-content {
+  padding: 16px;
+}
+
+.welcome-title{
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.card {
+  width: 100%;
+  border-radius: 10px;
+  padding: 2rem;
+  background: linear-gradient(rgba(224, 247, 250, 0.8), rgba(224, 247, 250, 0.8)), url('/assets/image/bg-blue.png') center/cover no-repeat;
+}
+
+.card__content {
+  .card__profile {
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #10B1F5;
+    }
+  }
+}
+
+.card__content_wrapper_name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #001E2B;
+}
+
+.card__content_wrapper_email {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+}
+
+.card__content_wrapper_phone {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+}
+
+.card__content_wrapper_position {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+}
+
+.card__content_wrapper_department {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+  text-transform: uppercase;
+}
+
+.card__content_wrapper_duty {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+  color: #495057;
+}
+
+.card__content_wrapper_number {
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+.card__content_wrapper_request {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+  font-size: 0.875rem;
+}
+
+.card__content_wrapper_number_md {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  height: 100%;
+}
+
+.border {
+  border: 2px solid #10B1F5;
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  background-color: #F8F9FA;
+  z-index: 1;
+}
+
+.text-big {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #001E2B;
+}
+
+.text-small {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #001E2B;
+}
+
+.layanan-type-container {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.layanan-card {
+  width: 30%;
+  max-width: 262px;
+  height: 135px;
+  box-sizing: border-box;
+
+  .card-in {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+
+    .text-label {
+      max-width: 100%;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      position: relative;
+    }
+
+    b {
+      margin-left: 5px;
+    }
+  }
+}
+
+.circle-sm {
+  height: 10px;
+  width: 10px;
+  background-color: green;
+  border-radius: 50%;
+  display: inline-block;
+}

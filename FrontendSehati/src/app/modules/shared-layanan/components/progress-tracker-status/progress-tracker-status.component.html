@@ -1,0 +1,8 @@
+
+  <nz-steps [nzCurrent]="currentStep" nzSize="small" [nzDirection]="directionType">
+    <nz-step
+      *ngFor="let step of steps;"
+      [nzTitle]="step.label"
+      [nzStatus]="getStepStatus(step.label, step.value)">
+    </nz-step>
+  </nz-steps>

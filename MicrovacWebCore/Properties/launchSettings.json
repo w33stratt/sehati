@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "MicrovacWebCore": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:4987;http://localhost:4988"
+    }
+  }
+}

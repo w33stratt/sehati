@@ -1,0 +1,162 @@
+<ul nz-submenu [nzTitle]="baPerpanjanganPengoperasianTuksTitleTpl" [nzOpen]="openMenu().layanan && openMenu().baPerpanjanganPengoperasianTuks"
+  (nzOpenChange)="onOpenChange('baPerpanjanganPengoperasianTuks', $event)"
+  *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.PortAuthorityHead, SehatiRole.NavigationDistrictHead]">
+  <ng-template #baPerpanjanganPengoperasianTuksTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Berita Acara Perpanjangan Pengoperasian Tuks</span>
+      @if (taskTypeDict[LayananType.BaPerpanjanganPengoperasianTuks]) {
+      <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+        [nzCount]="taskTypeDict[LayananType.BaPerpanjanganPengoperasianTuks]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/berita-acara">
+      <span>Daftar</span>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/berita-acara/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Peninjauan</span>
+        @if (taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.AssignAuditDate]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.AssignAuditDate]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/berita-acara/port-authority-verification">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Penyelenggara Pelabuhan</span>
+        @if (taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/berita-acara/port-authority-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Final</span>
+        @if (taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>
+
+<li nz-submenu [nzTitle]="perpanjanganPengoperasianTuksTitleTpl" [nzOpen]="openMenu().layanan && openMenu().perpanjanganPengoperasianTuks"
+  (nzOpenChange)="onOpenChange('perpanjanganPengoperasianTuks', $event)"
+  *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.TuksPerpanjanganEvaluator, SehatiRole.TuksKasi, SehatiRole.TuksKasubdit, SehatiRole.TuksDirektur, SehatiRole.KabagHukumHubla, SehatiRole.SesditHubla, SehatiRole.DirjenHubla]">
+  <ng-template #perpanjanganPengoperasianTuksTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Perpanjangan Pengoperasian Tuks</span>
+      @if (taskTypeDict[LayananType.PerpanjanganPengoperasianTuks]) {
+      <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+        [nzCount]="taskTypeDict[LayananType.PerpanjanganPengoperasianTuks]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+  <ul>
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit">
+        <span>Daftar</span>
+      </a>
+    </li>
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TuksPerpanjanganEvaluator, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit/evaluator-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Evaluator</span>
+          @if (taskDetailDict[PerpanjanganPengoperasianTuksTask.EvaluatorApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PerpanjanganPengoperasianTuksTask.EvaluatorApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TuksKasi, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit/coordinator-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Koordinator</span>
+          @if (taskDetailDict[PerpanjanganPengoperasianTuksTask.CoordinatorApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PerpanjanganPengoperasianTuksTask.CoordinatorApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TuksKasubdit, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit/kasubdit-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Kepala Sub Direktorat</span>
+          @if (taskDetailDict[PerpanjanganPengoperasianTuksTask.KasubditApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PerpanjanganPengoperasianTuksTask.KasubditApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit/kabag-hukum-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+          @if (taskDetailDict[PerpanjanganPengoperasianTuksTask.KabagHukumApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PerpanjanganPengoperasianTuksTask.KabagHukumApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TuksDirektur, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tuks/perpanjangan/pengoperasian/permit/direktur-approval">
+        <nz-space>
+          <span *nzSpaceItem>Persetujuan Direktur</span>
+          @if (taskDetailDict[PerpanjanganPengoperasianTuksTask.DirekturApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PerpanjanganPengoperasianTuksTask.DirekturApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+  </ul>
+</li>

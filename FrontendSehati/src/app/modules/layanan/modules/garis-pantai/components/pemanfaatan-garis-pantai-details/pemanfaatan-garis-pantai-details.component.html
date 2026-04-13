@@ -1,0 +1,20 @@
+<nz-descriptions nzSize="middle" nzBordered nzLayout="vertical">
+  <nz-descriptions-item nzTitle="Kategori">{{
+    entity?.category | pemanfaatanGarisPantaiCategoryTranslate
+    }}</nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Jenis Usaha">{{
+    entity?.businessType
+    }}</nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Lokasi">{{
+    entity?.projectRegion?.name
+    }}</nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Alamat">{{
+    entity?.projectAddress
+    }}</nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Penyelenggara">{{
+    entity?.portAuthority?.name
+    }}</nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Penanggung Jawab">{{
+    entity?.personInCharge
+    }}</nz-descriptions-item>
+</nz-descriptions>

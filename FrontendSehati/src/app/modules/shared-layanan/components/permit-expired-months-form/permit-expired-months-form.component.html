@@ -1,0 +1,53 @@
+<form nz-form [formGroup]="form" class="expired-months">
+  <div nz-row nzAlign="middle" [nzGutter]="8">
+    <div nz-col [nzSpan]="12">
+      <nz-form-item>
+        <nz-form-control [nzXs]="24" nzErrorTip="Silahkan Pilih Tahun">
+          <div nz-row nzAlign="middle">
+            <div nz-col [nzSpan]="18">
+              <nz-select [nzDisabled]="isSubmitting" formControlName="permitExpiredYear">
+                <nz-option [nzValue]="null" [nzLabel]="'- Pilih Tahun -'"></nz-option>
+                <nz-option *ngFor="let year of years" [nzValue]="year" [nzLabel]="year"></nz-option>
+              </nz-select>
+            </div>
+            <div class="label" nz-col [nzSpan]="6">
+              Tahun
+            </div>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div nz-col [nzSpan]="12">
+      <nz-form-item>
+        <nz-form-control [nzXs]="24" nzErrorTip="Silahkan Pilih Bulan">
+          <div nz-row nzAlign="middle">
+            <div nz-col [nzSpan]="18">
+              <nz-select [nzDisabled]="isSubmitting" formControlName="permitExpiredMonth">
+                <nz-option [nzValue]="null" [nzLabel]="'- Pilih Bulan -'"></nz-option>
+                <nz-option *ngFor="let month of months" [nzValue]="month" [nzLabel]="month"></nz-option>
+              </nz-select>
+            </div>
+            <div class="label" nz-col [nzSpan]="6">
+              Bulan
+            </div>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+</form>
+
+<nz-divider></nz-divider>
+
+<div class="flex-hero-right">
+  <nz-space>
+    <button *nzSpaceItem nz-button [disabled]="isSubmitting" nzType="default" (click)="onCancel()">Kembali</button>
+    <button *nzSpaceItem nz-button [disabled]="isSubmitting" nzType="primary" (click)="onSave()">
+      @if(isSubmitting){
+      <i nz-icon nzType="loading" nzTheme="outline"></i>
+      } @else {
+      Simpan
+      }
+    </button>
+  </nz-space>
+</div>

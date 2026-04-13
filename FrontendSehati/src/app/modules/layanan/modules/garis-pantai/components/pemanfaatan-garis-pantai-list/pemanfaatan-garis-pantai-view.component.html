@@ -1,0 +1,146 @@
+<h4 nz-typography>Permohonan</h4>
+<div class="header-view">
+  <span class="header-view-title">Nomor Permohonan</span>
+  <h3 nz-typography>{{ permit?.number || "-" }}</h3>
+  <div class="flex-hero-between">
+    <div class="header-item">
+      <span class="header-item-title">Waktu Permohonan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">
+        {{
+        permit?.submissionDate
+        ? (permit?.submissionDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+        : "-"
+        }}
+      </h5>
+    </div>
+  </div>
+</div>
+<nz-divider></nz-divider>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Umum</h4>
+  <app-pemanfaatan-garis-pantai-details [entity]="permit"></app-pemanfaatan-garis-pantai-details>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description [company]="permit?.company"></app-company-description>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Personil Perusahaan yang Melakukan Peninjauan</h4>
+  <nz-descriptions [nzColumn]="1" [nzSize]="'middle'" nzBordered nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Nama">
+      <nz-space nzDirection="vertical" nzAlign="start">
+        @for(person of permit?.companyRepresentatives; track person) {
+        <span *nzSpaceItem><strong>{{ person }}</strong></span>
+        }
+      </nz-space>
+    </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Dermaga</h4>
+  @for(dock of permit?.docks; track dock.id) {
+  <nz-card [nzTitle]="dock?.dock?.name" class="custom-card" [style]="'margin-bottom: 10px'">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="24">
+        <nz-descriptions [nzColumn]="3" nzBordered [nzSize]="'middle'" nzLayout="vertical">
+          <nz-descriptions-item nzTitle="Nama Dermaga"><strong>{{ dock?.dock?.name }}</strong></nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Tipe Dermaga"><strong>{{ dock?.dock?.type?.name
+              }}</strong></nz-descriptions-item>
+          @for(info of dock?.dock?.infos; track info.id) {
+          <nz-descriptions-item nzTitle="{{ dockInfoDict[info.key]?.label }}">
+            <strong>{{ info.stringValue || info.numberValue }}</strong>
+          </nz-descriptions-item>
+          }
+        </nz-descriptions>
+
+        <div [style]="'margin-top: 20px'">
+          <h5 nz-typography>Titik Koordinat Dermaga</h5>
+          <app-coordinate-list [coordinates]="dock?.dock?.dockCoordinates" [showAction]="false">
+          </app-coordinate-list>
+        </div>
+      </div>
+    </div>
+  </nz-card>
+  }
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Dokumen Pemanfaatan Garis Pantai</h4>
+  @for(config of documentsInfos; track config.title) {
+  <div class="section-form-margin">
+    <h5 nz-typography>{{ config.title }}</h5>
+    <nz-descriptions [nzColumn]="{ xxl: 3, xl: 3, lg: 3, md: 2, sm: 2, xs: 2 }" nzBordered nzSize="middle"
+      nzLayout="vertical">
+      <nz-descriptions-item [nzTitle]="'Unduh ' + config?.title">
+        <ng-container *ngIf="config?.data?.upload; else noData">
+          <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        </ng-container>
+        <ng-template #noData>
+          <strong>Dokumen belum diunggah</strong>
+        </ng-template>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Nomor" [nzSpan]="2">
+        <strong>{{ config.data?.number || "-" }}</strong>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal">
+        <strong>{{
+          config.data?.date ? (config.data?.date | date : "dd MMMM yyyy") : "-"
+          }}</strong>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Berlaku Sampai">
+        <strong *ngIf="config.data?.expiredDate">
+          {{
+          config.data?.expiredDate
+          ? (config.data?.expiredDate | date : "dd MMMM yyyy")
+          : "-"
+          }}
+        </strong>
+        <strong *ngIf="config.data?.isLifetime">
+          Selama Pelaku Usaha Menjalankan Usaha
+        </strong>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Penerbit">
+        <strong>{{ config.data?.issuer || "-" }}</strong>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Deskripsi">
+        <strong>{{ config.data?.description || "-" }}</strong>
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </div>
+  }
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    @for(config of documents; track config.title) {
+    <nz-descriptions-item nzTitle="{{ config?.title }}">
+      <ng-container *ngIf="config?.data?.upload; else noData">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload)">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </ng-container>
+      <ng-template #noData>
+        <strong>Dokumen belum diunggah</strong>
+      </ng-template>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</div>

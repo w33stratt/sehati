@@ -1,0 +1,23 @@
+.content {
+    padding: 16px;
+    overflow-y: scroll; /* Enable vertical scrolling */
+
+    margin-bottom: 400px;
+}
+
+.right-align {
+    display: flex;
+    justify-content: flex-end; /* Aligns content to the right */
+    align-items: center;       /* Aligns items vertically */
+  }
+
+
+  .button-footer {
+    position: fixed;
+    bottom: 0;
+    margin-left: -16px;
+    width: 100%;
+    background-color: white; /* Optional: Adds background color */
+    padding: 10px; /* Optional: Adds padding */
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }

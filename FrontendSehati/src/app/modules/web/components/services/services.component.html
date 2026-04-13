@@ -1,0 +1,41 @@
+<app-header title="Layanan DJPL" img="assets/images/background/BG_service.webp"></app-header>
+<div class="ornament">
+    <div class="ornament_item">
+        <div class="container">
+            <div class="services">
+                <!-- <div class="services-header">
+                <div class="services-header_title">
+                    <h3>Jelajahi dan Temukan Semua Layanan DJPL</h3>
+                </div>
+            </div> -->
+                <app-services-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-services-filter>
+                <ng-container *ngIf="isLoading">
+                    <div class="card-container">
+                        <nz-skeleton 
+                            *ngFor="let skeleton of skeletonArray"
+                            [style]="'width: 100%; height: auto;'"
+                            [nzActive]="true"
+                            [nzAvatar]="{ size: 'large' }"
+                            [nzParagraph]="{ rows: 3 }"
+                        ></nz-skeleton>
+                    </div>
+                </ng-container>
+                <div class="card-container" *ngIf="!isLoading">
+                    @for (item of services; track $index) {
+                    <app-card title="{{item.name}}" description="{{item.satuanKerja?.name}}"
+                        serviceCategoryName="{{item.serviceCategory?.name}}"
+                        [iconTopLeft]="serverUrl + '/service/image/' + item?.icon?.url || fallbackImage"
+                        [routerLink]="item.id.toString()" [templateType]="'template1'"
+                        category="{{item.serviceCategory.name}}"
+                        categoryColor="{{getColorByCategoryId(item.fkServiceCategoryId)}}">
+                    </app-card>
+                    }
+                    @empty {
+                    <nz-empty class="empty" [nzNotFoundContent]="'Data tidak ditemukan'"></nz-empty>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-call-to-action></app-call-to-action>

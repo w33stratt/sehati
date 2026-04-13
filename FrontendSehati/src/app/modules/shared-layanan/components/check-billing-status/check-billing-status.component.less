@@ -1,0 +1,60 @@
+@import "src/styles/variables.less";
+
+.container {
+  height: 100%;
+}
+
+.content {
+  height: 100%;
+}
+
+.loading-container {
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 1rem;
+
+  .loading-text {
+    margin-top: 35px;
+  }
+}
+
+.alert-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 20px 0;
+  text-align: justify;
+}
+
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  margin-bottom: 10px;
+  gap: 16px;
+}
+
+.result-container {
+  max-width: 950px;
+  width: 100%;
+}
+
+::ng-deep .custom-result .ant-result-title {
+  font-size: @fs-xxxl;
+  font-weight: bold;
+  // color: #4caf50;
+}
+
+::ng-deep .custom-result-error .ant-result-title {
+  font-size: @fs-xxxxl;
+  font-weight: bold;
+  // color: #ff4d4f;
+}
+
+.ant-result-content {
+  margin-top: 16px;
+  padding: 16px 30px;
+  background-color: #ffffff;
+}

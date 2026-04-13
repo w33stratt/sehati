@@ -1,0 +1,163 @@
+<ul nz-submenu [nzTitle]="baPengoperasianTersusTitleTpl"
+  [nzOpen]="openMenu().layanan && openMenu().baPengoperasianTersus" 
+  (nzOpenChange)="onOpenChange('baPengoperasianTersus', $event)"
+  *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.PortAuthorityHead, SehatiRole.NavigationDistrictHead]">
+  <ng-template #baPengoperasianTersusTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Berita Acara Pengoperasian Tersus</span>
+      @if (taskTypeDict[LayananType.BaPengoperasianTersus]) {
+      <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+        [nzCount]="taskTypeDict[LayananType.BaPengoperasianTersus]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tersus/pengoperasian/berita-acara">
+      <span>Daftar</span>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tersus/pengoperasian/berita-acara/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Peninjauan</span>
+        @if (taskDetailDict[BeritaAcaraPengoperasianTersusTask.AssignAuditDate]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPengoperasianTersusTask.AssignAuditDate]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tersus/pengoperasian/berita-acara/port-authority-verification">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Penyelenggara Pelabuhan</span>
+        @if (taskDetailDict[BeritaAcaraPengoperasianTersusTask.PortAuthorityVerification]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPengoperasianTersusTask.PortAuthorityVerification]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tersus/pengoperasian/berita-acara/port-authority-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Final</span>
+        @if (taskDetailDict[BeritaAcaraPengoperasianTersusTask.PortAuthorityApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[BeritaAcaraPengoperasianTersusTask.PortAuthorityApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>
+
+<li nz-submenu [nzTitle]="pengoperasianTersusTitleTpl" [nzOpen]="openMenu().layanan && openMenu().pengoperasianTersus"
+  (nzOpenChange)="onOpenChange('pengoperasianTersus', $event)"
+  *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.TersusPengoperasianEvaluator, SehatiRole.TersusKasi, SehatiRole.TersusKasubdit, SehatiRole.TersusDirektur, SehatiRole.KabagHukumHubla, SehatiRole.SesditHubla, SehatiRole.DirjenHubla]">
+  <ng-template #pengoperasianTersusTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Pengoperasian Tersus</span>
+      @if (taskTypeDict[LayananType.PengoperasianTersus]) {
+      <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+        [nzCount]="taskTypeDict[LayananType.PengoperasianTersus]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+  <ul>
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit">
+        <span>Daftar</span>
+      </a>
+    </li>
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TersusPengoperasianEvaluator, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit/evaluator-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Evaluator</span>
+          @if (taskDetailDict[PengoperasianTersusTask.EvaluatorApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PengoperasianTersusTask.EvaluatorApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TersusKasi, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit/coordinator-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Koordinator</span>
+          @if (taskDetailDict[PengoperasianTersusTask.CoordinatorApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PengoperasianTersusTask.CoordinatorApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TersusKasubdit, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit/kasubdit-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Kepala Sub Direktorat</span>
+          @if (taskDetailDict[PengoperasianTersusTask.KasubditApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PengoperasianTersusTask.KasubditApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit/kabag-hukum-approval">
+        <nz-space>
+          <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+          @if (taskDetailDict[PengoperasianTersusTask.KabagHukumApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PengoperasianTersusTask.KabagHukumApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+
+    <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+      *hasRole="[SehatiRole.TersusDirektur, SehatiRole.Administrator]"
+      [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+      <a routerLink="/layanan/tersus/pengoperasian/permit/direktur-approval">
+        <nz-space>
+          <span *nzSpaceItem>Persetujuan Direktur</span>
+          @if (taskDetailDict[PengoperasianTersusTask.DirekturApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PengoperasianTersusTask.DirekturApproval]">
+          </nz-badge>
+          }
+        </nz-space>
+      </a>
+    </li>
+  </ul>
+</li>

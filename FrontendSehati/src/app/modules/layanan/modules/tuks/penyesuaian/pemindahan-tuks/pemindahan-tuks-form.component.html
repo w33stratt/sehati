@@ -1,0 +1,42 @@
+<form nz-form [formGroup]="pemindahanTuksForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="fkTuksId">Terminal Untuk Kepentingan Sendiri</nz-form-label>
+    <nz-form-control [nzErrorTip]="fkTuksIdError">
+      <nz-select nzShowSearch nzAllowClear formControlName="fkTuksId" nzPlaceHolder="Pilih Terminal Untuk Kepentingan Sendiri">
+        <nz-option *ngFor="let tuks of feasibleTukses" [nzValue]="tuks.id"
+          nzLabel="TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}"
+          nzCustomContent>
+          <div>TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}</div>
+        </nz-option>
+      </nz-select>
+      <ng-template #fkTuksIdError let-control>
+        <ng-container *ngIf="control.errors.required">Terminal untuk kepentingan sendiri diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="fkCompanyId">
+      Perusahaan Tujuan
+    </nz-form-label>
+    <nz-form-control [nzErrorTip]="fkCompanyIdError">
+      <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+        nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+        <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+        </nz-option>
+      </nz-select>
+      <ng-template #fkCompanyIdError let-control>
+        <ng-container *ngIf="control.errors.required">Perusahaan diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

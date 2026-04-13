@@ -1,0 +1,103 @@
+<div class="container-form">
+  <h3 nz-typography>Form Cek Billing</h3>
+  <form [formGroup]="form" nz-form nzLayout="vertical" (submit)="submit()">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="24" nzXl="24">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="layananType">Layanan</nz-form-label>
+          <nz-form-control nzErrorTip="Kategori Layanan wajib di isi">
+            <nz-select formControlName="layananType" nzPlaceHolder="Pilih Kategori Layanan" [nzShowSearch]="true">
+              @for (item of layananTypes; track $index) {
+              <nz-option [nzLabel]="item.value | camelCaseToTitle" [nzValue]="item.key"></nz-option>
+              }
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="24" nzXl="24">
+        <nz-form-item>
+          <nz-form-label nzFor="layananTariffType">Layanan Tarif</nz-form-label>
+          <nz-form-control nzErrorTip="Kategori Layanan Tarif wajib di isi">
+            <nz-select formControlName="layananTariffType" nzPlaceHolder="Pilih Kategori Layanan Tarif"
+              [nzShowSearch]="true">
+              @for (item of layananTariffTypes; track $index) {
+              <nz-option [nzLabel]="item.value | camelCaseToTitle" [nzValue]="item.key"></nz-option>
+              }
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="id">ID</nz-form-label>
+          <nz-form-control nzErrorTip="Kategori Layanan wajib di isi">
+            <input nz-input formControlName="id" id="id" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="simponiBillingCode">Kode Billing Simponi</nz-form-label>
+          <nz-form-control nzErrorTip="Kode Billing Simponi Wajib di isi">
+            <input nz-input formControlName="simponiBillingCode" id="simponiBillingCode" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+    <div nz-flex [nzJustify]="'end'">
+      <button nz-button nzType="primary" type="submit" [nzLoading]="isLoading">
+        <span *ngIf="!isLoading">Cek Billing</span>
+        <span *ngIf="isLoading">Memuat</span>
+      </button>
+    </div>
+  </form>
+
+  <nz-modal [(nzVisible)]="isModalStatusBillingVisible" nzTitle="Billing Status" [nzContent]="modalContent"
+    [nzFooter]="null" (nzOnCancel)="handleCancel()">
+  </nz-modal>
+
+  <ng-template #modalContent>
+    <div *ngIf="errorMessages.length < 1 && !isLoading">
+      <nz-row [nzGutter]="16">
+        <nz-col nzSpan="12">
+          <nz-card class="transparent-card">
+            <i nz-icon [nzType]="isSimponiPaid ? 'check-circle' : 'close-circle'"
+              [ngClass]="{'paid-icon': isSimponiPaid, 'unpaid-icon': !isSimponiPaid}" nzTheme="outline">
+            </i>
+            <div>
+              <ng-container *ngIf="isSimponiPaid; else notPaidSimponi">
+                Telah Terbayar pada
+                <nz-tag nzColor="green" class="multi-line-text">Sistem Simponi</nz-tag>
+              </ng-container>
+              <ng-template #notPaidSimponi>
+                Belum Terbayar pada
+                <nz-tag nzColor="red" class="multi-line-text">Sistem Simponi</nz-tag>
+              </ng-template>
+            </div>
+          </nz-card>
+        </nz-col>
+        <nz-col nzSpan="12">
+          <nz-card class="transparent-card">
+            <i nz-icon [nzType]="isSystemPaid ? 'check-circle' : 'close-circle'"
+              [ngClass]="{'paid-icon': isSystemPaid, 'unpaid-icon': !isSystemPaid}" nzTheme="outline">
+            </i>
+            <div>
+              <ng-container *ngIf="isSystemPaid; else notPaidSystem">
+                Terbayar pada
+                <nz-tag nzColor="green" class="multi-line-text">Sistem Sehati</nz-tag>
+              </ng-container>
+              <ng-template #notPaidSystem>
+                Belum Terbayar pada
+                <nz-tag nzColor="red" class="multi-line-text">Sistem Sehati</nz-tag>
+              </ng-template>
+            </div>
+          </nz-card>
+        </nz-col>
+      </nz-row>
+    </div>
+    <div *ngIf="isLoading">Loading...</div>
+    <div *ngIf="errorMessages.length > 0">
+      <nz-alert *ngFor="let error of errorMessages" nzType="error" [nzMessage]="error"></nz-alert>
+    </div>
+  </ng-template>
+</div>

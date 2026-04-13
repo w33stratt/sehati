@@ -1,0 +1,72 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+  <div nz-row [nzGutter]="16">
+    <div nz-col nzXs="24" nzMd="24">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkPortId">Pelabuhan</nz-form-label>
+        <nz-form-control [nzErrorTip]="fkPortIdError">
+          <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortId"
+            nzPlaceHolder="Cari Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchPort($event)">
+            <nz-option *ngFor="let port of ports" [nzValue]="port.id"
+              [nzLabel]="port.code == '000' ? port.name : port.name + ' (' + port.code + ') ' + ' - ' + port.region.name + ' - ' + port.region.parent?.name"></nz-option>
+          </nz-select>
+          <ng-template #fkPortIdError let-control>
+            <ng-container *ngIf="control.errors.required">Pelabuhan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzMd="12">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="estimatedDepartureDate">
+          Estimasi Waktu Keberangkatan
+        </nz-form-label>
+        <nz-form-control nzErrorTip="Estimasi Waktu Keberangkatan wajib di isi">
+          <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input
+            formControlName="estimatedDepartureDate" id="estimatedDepartureDate" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzMd="12">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="estimatedArrivalDate">
+          Estimasi Waktu Kedatangan
+        </nz-form-label>
+        <nz-form-control nzErrorTip="Estimasi Waktu Kedatangan wajib di isi">
+          <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input
+            formControlName="estimatedArrivalDate" id="estimatedArrivalDate" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzMd="12">
+      <nz-form-item>
+        <nz-form-label nzFor="actualDepartureDate">Waktu Keberangkatan</nz-form-label>
+        <nz-form-control>
+          <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input
+            formControlName="actualDepartureDate" id="actualDepartureDate" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzMd="12">
+      <nz-form-item>
+        <nz-form-label nzFor="actualArrivalDate">Waktu Kedatangan</nz-form-label>
+        <nz-form-control>
+          <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input
+            formControlName="actualArrivalDate" id="actualArrivalDate" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">Simpan</button>
+    </nz-space>
+  </div>
+</form>
+
+<ng-template #currencyTemplate>
+  {{ f.tariff.value?.currencyCode | currencyCode }}
+</ng-template>
+
+<ng-template #rupiahTemplate>Rp</ng-template>

@@ -1,0 +1,385 @@
+<ul
+  nz-submenu
+  [nzTitle]="siukakTitleTpl"
+  [nzOpen]="openMenu().layanan && openMenu().siukak"
+  (nzOpenChange)="onOpenChange('siukak', $event)"
+  *hasRole="[
+    SehatiRole.Company,
+    SehatiRole.Administrator,
+    SehatiRole.SiukakPtsa,
+    SehatiRole.SiukakKasi,
+    SehatiRole.SiukakEvaluator,
+    SehatiRole.SiukakKasubdit,
+    SehatiRole.SiukakDirektur,
+    SehatiRole.KabagHukumHubla,
+    SehatiRole.DirjenHubla
+  ]"
+>
+  <ng-template #siukakTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>SIUKAK</span>
+      @if (taskTypeDict[LayananType.Siukak]) {
+      <nz-badge
+        *nzSpaceItem
+        nzSize="small"
+        nzStandalone
+        [nzStyle]="{ backgroundColor: '#fa541c' }"
+        [nzCount]="taskTypeDict[LayananType.Siukak]"
+      >
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit">
+      <span>Daftar</span>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakPtsa, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/ptsa-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi PTSA</span>
+        @if (taskDetailDict[SiukakTask.PtsaApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.PtsaApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakKasi, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/assign-evaluator">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Auditor</span>
+        @if (taskDetailDict[SiukakTask.AssignEvaluator]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.AssignEvaluator]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Peninjauan</span>
+        @if (taskDetailDict[SiukakTask.AssignAuditDate]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.AssignAuditDate]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/evaluator-verification">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Auditor</span>
+        @if (taskDetailDict[SiukakTask.EvaluatorVerification]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.EvaluatorVerification]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakKasi, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/kasi-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kasi</span>
+        @if (taskDetailDict[SiukakTask.KasiApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.KasiApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakKasubdit, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kasubdit</span>
+        @if (taskDetailDict[SiukakTask.KasubditApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.KasubditApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakDirektur, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[SiukakTask.DirekturApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.DirekturApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[SiukakTask.KabagHukumApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.KabagHukumApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/assign-permit-number">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Nomor Izin</span>
+        @if (taskDetailDict[SiukakTask.AssignPermitNumber]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.AssignPermitNumber]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[SiukakTask.DirjenApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.DirjenApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/dirjen-signature">
+      <nz-space>
+        <span *nzSpaceItem>Tanda Tangan Elektronik Dirjen</span>
+        @if (taskDetailDict[SiukakTask.DirjenSignature]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.DirjenSignature]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SiukakEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/siukak/permit/finalize">
+      <nz-space>
+        <span *nzSpaceItem>Finalisasi Izin</span>
+        @if (taskDetailDict[SiukakTask.Finalize]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[SiukakTask.Finalize]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>

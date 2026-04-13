@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>98ed0bc2-7de9-4a38-b6a3-06daefd1cf03</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>AppSehati</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Remove="node_modules\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\models\gen\_constants.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\models\gen\_enums.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\models\gen\_interfaces.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\models\gen\_models.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\services\dwh\_httpclient-services.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\services\portal\_httpclient-services.tst" />
+    <None Include="$(MSBuildThisFileDirectory)src\app\core\services\sehati\_httpclient-services.tst" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,134 @@
+<div class="header-detail-container">
+  <div class="header-detail-container-item">
+    <span nz-icon nzType="arrow-left" nzTheme="outline" [style]="'cursor: pointer; margin-right: 4px;'"
+      (click)="back()"></span>
+    <img src="assets/images/Bendera-Indonesia.png" alt="bendera">
+    <div class="header-detail-container-item_title">{{tersusTuks?.companyName || 'N/A'}}</div>
+    <div class="header-detail-container-item_description">{{tersusTuks?.type || 'N/A'}}</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="custom-card-detail">
+    <div class="content-pic">
+      <div id="map" [style]="'height: 450px'" leaflet [leafletOptions]="leafletOptions">
+      </div>
+    </div>
+    <div class="content">
+      <div class="content-body">
+        <nz-tabset>
+          <nz-tab nzTitle="Data Umum">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data Umum</h4>
+                  <nz-divider></nz-divider>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nama Pelabuhan</div>
+                      <div class="text-value">{{tersusTuks?.name || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Tipe</div>
+                      <div class="text-value">{{tersusTuks?.type || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">No Izin</div>
+                      <div class="text-value">{{tersusTuks?.permitNumber || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Tanggal Izin</div>
+                      <div class="text-value">{{tersusTuks?.permitDate || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Tanggal Kadaluarsa Izin</div>
+                      <div class="text-value">{{tersusTuks?.permitExpireDate || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Provinsi</div>
+                      <div class="text-value">{{tersusTuks?.administrativeLevel1Name || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Kabupaten</div>
+                      <div class="text-value">{{tersusTuks?.administrativeLevel2Name || 'N/A'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Satuan Kerja</div>
+                      <div class="text-value">{{tersusTuks?.satker || 'N/A'}}</div>
+                    </div>
+                  </div>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+          <nz-tab nzTitle="Data Perusahaan">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data Umum Perusahaan</h4>
+                  <nz-divider></nz-divider>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nama Perusahaan</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Status Perusahaan</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Alamat Perusahaan</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">No. Telpn</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Surat izin perusahaan</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nomor Pokok Wajib Pajak (NPWP)</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Jenis Perusahaan</div>
+                      <div class="text-value">-</div>
+                    </div>
+                  </div>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+        </nz-tabset>
+      </div>
+    </div>
+  </div>
+</div>

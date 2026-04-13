@@ -1,0 +1,16 @@
+.tersus-row {
+    display: flex;
+    align-items: first baseline; // Center aligns items vertically
+}
+
+.tersus-kode-col {
+    width: 50%; // Set a fixed width for Kode column (adjust as needed)
+}
+
+.tersus-judul-col {
+    width: 50%; // Allow the Judul column to take up the remaining space
+}
+
+.tersus-title {
+    margin-bottom: 8px;
+}

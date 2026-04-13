@@ -1,0 +1,35 @@
+<div
+  id="map"
+  [style]="'height: 100%'"
+  cdkOverlayOrigin
+  #map="cdkOverlayOrigin"
+  leaflet
+  [leafletOptions]="leafletOptions"></div>
+
+<ng-template cdkPortal>
+  <app-loader-spinner class="loader" *ngIf="isLoading"></app-loader-spinner>
+
+  <app-map-dashboard-filter
+    [filter]="query"
+    (filterChange)="onFilterChange($event)"
+    (resetPosition)="onResetPosition()"></app-map-dashboard-filter>
+  <app-map-dashboard-menu class="dash-menu"></app-map-dashboard-menu>
+  <app-map-dashboard-statistic
+    class="statistic"
+    [totalVesselAis]="filteredVesselAises?.length"
+    [totalPort]="filteredPorts?.length"
+    [totalTersus]="filteredTersuses?.length"
+    [totalTuks]="filteredTukses?.length"
+    [totalUpt]="filteredUpts?.length"
+    [totalSbnp]="filteredSbnps?.length"
+    [vesselColors]="uniqueColors"></app-map-dashboard-statistic>
+  <app-map-dashboard-search
+    class="search"
+    (search)="onSearch($event)"
+    [vesselAises]="filteredVesselAises"
+    [ports]="filteredPorts"
+    [tersuses]="filteredTersuses"
+    [tukses]="filteredTukses"
+    [upts]="filteredUpts"
+    [sbnps]="filteredSbnps"></app-map-dashboard-search>
+</ng-template>

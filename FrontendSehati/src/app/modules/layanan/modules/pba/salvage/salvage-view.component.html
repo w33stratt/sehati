@@ -1,0 +1,206 @@
+<nz-space nzDirection="vertical" [style]="'width: 100%'">
+  <nz-card nzTitle="Permohonan" class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Nomor Permohonan">
+        {{ detailData?.number }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Permohonan">
+        {{ detailData?.submissionDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id' }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+  <nz-card nzTitle="Data Perusahaan" class="custom-card">
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" nzBordered>
+      <nz-descriptions-item nzTitle="Nama Perusahaan">
+        {{ detailData?.company?.name }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="NIB">{{ detailData?.company?.nib }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Status NIB">
+        {{ detailData?.company?.nibStatus }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="NPWP">{{ detailData?.company?.npwp }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Terbit NIB">
+        {{ detailData?.company?.nibDate | date: 'dd MMMM yyyy' : '' : 'id' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="ID Daerah Perseroan">
+        {{ detailData?.company?.region?.id }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Provinsi">
+        {{ detailData?.company?.region | getRegionName: 1 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kabupaten/Kota">
+        {{ detailData?.company?.region | getRegionName: 2 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kecamatan">
+        {{ detailData?.company?.region | getRegionName: 3 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kelurahan/Desa">
+        {{ detailData?.company?.region | getRegionName: 4 }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Data OSS" class="custom-card">
+    <app-oss-description [entity]="detailData"></app-oss-description>
+  </nz-card>
+
+  <nz-card nzTitle="Data Usaha" class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Jenis Usaha">
+        {{ detailData?.businessType }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Pengawas Kegiatan" class="custom-card">
+    <nz-table
+      #table
+      [nzData]="detailData?.auditors ?? []"
+      [nzShowPagination]="true"
+      [nzBordered]="true"
+      [nzSize]="'small'">
+      <thead>
+        <tr>
+          <th>Pengawas Kegiatan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let datum of table.data; let i = index">
+          <td>{{ datum.auditor?.name ?? '-' }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+
+  <nz-card nzTitle="Lokasi Kegiatan" class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Lokasi kegiatan Salvage dan/atau Pekerjaan Bawah Air">
+        {{ detailData?.projectAddress }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Data Kapal" class="custom-card">
+    <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+      <nz-descriptions-item nzTitle="Data Kapal">
+        {{ detailData?.vessels?.[0] | vesselName }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Dokumen Persyaratan" class="custom-card">
+    <nz-descriptions [nzColumn]="1" nzBordered>
+      @for (config of documentConfigs.documentPersyaratan; track config.id) {
+        <nz-descriptions-item nzTitle="{{ config?.title }}">
+          @if (config?.data?.upload) {
+            <a
+              nz-button
+              nzType="link"
+              (click)="downloadFile(config?.data?.upload, 'documentPersyaratan')"
+              nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a
+              nz-button
+              nzType="link"
+              nz-tooltip
+              [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload, 'documentPersyaratan')">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          }
+        </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Kapal Kerja yang dilengkapi Crew List:" class="custom-card">
+    <nz-descriptions [nzColumn]="1" nzBordered>
+      @for (config of documentConfigs.documentKapalKerja; track config.id) {
+        <nz-descriptions-item nzTitle="{{ config?.title }}">
+          @if (config?.data?.upload) {
+            <a
+              nz-button
+              nzType="link"
+              (click)="downloadFile(config?.data?.upload, 'documentKapalKerja')"
+              nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a
+              nz-button
+              nzType="link"
+              nz-tooltip
+              [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload, 'documentKapalKerja')">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          }
+        </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Rencana Kerja Meliputi:" class="custom-card">
+    <nz-descriptions [nzColumn]="1" nzBordered>
+      @for (config of documentConfigs.documentRencanaKerja; track config.id) {
+        <nz-descriptions-item nzTitle="{{ config?.title }}">
+          @if (config?.data?.upload) {
+            <a
+              nz-button
+              nzType="link"
+              (click)="downloadFile(config?.data?.upload, 'documentRencanaKerja')"
+              nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a
+              nz-button
+              nzType="link"
+              nz-tooltip
+              [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload, 'documentRencanaKerja')">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          }
+        </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Invoice, Kwitansi dan Surat Ijin" class="custom-card">
+    <nz-descriptions [nzColumn]="1" nzBordered>
+      @for (config of documentConfigs.generated; track config.id) {
+        <nz-descriptions-item nzTitle="{{ config?.title }}">
+          @if (config?.data?.upload) {
+            <a
+              nz-button
+              nzType="link"
+              (click)="downloadFile(config?.data?.upload, 'generated')"
+              nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a
+              nz-button
+              nzType="link"
+              nz-tooltip
+              [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload, 'generated')">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          }
+        </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </nz-card>
+</nz-space>

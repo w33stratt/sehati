@@ -1,0 +1,301 @@
+// Custom Theming for NG-ZORRO
+// For more information: https://ng.ant.design/docs/customize-theme/en
+@import "../../node_modules/ng-zorro-antd/ng-zorro-antd.less";
+@import "variables.less";
+@import "vendors.less";
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: @bg-primary-color;
+  font-family:@ff-primary-web;
+  font-size: 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: @ff-primary-web;
+  color: #4F378A;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.container-fluid {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+// ===== button ======
+// ===== custom =======
+
+.btn-cst {
+  padding: 10px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: @fw-semi-bold;
+  border: none;
+}
+
+.btn-cst-outline {
+  border: none;
+  background-color: @white;
+  border-radius: 6px;
+  padding: 14px 28px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: @fw-semi-bold;
+}
+
+.btn-list-cst {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: @fw-semi-bold;
+  border: none; /* Remove borders */
+  margin-bottom: 16px;
+  background-color: @white;
+  transition: 0.3s ease-in-out;
+
+  &_title {
+    .heading-font(@fs-h6, @fw-medium, 0px);
+  }
+
+  &_icon {
+    font-size: @fs-h5;
+  }
+
+  &:hover {
+    background-color: @primary-color;
+  }
+}
+
+.btn-lg {
+  font-size: 18px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+nz-content {
+  padding: 0 0;
+  margin-top: 64px;
+
+  @media (min-width: 992px) {
+    padding: 0 0px;
+  }
+}
+
+.accordion {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+// .ant-form-item {
+// 	margin-bottom: 16px;
+// }
+
+.section-form-margin {
+  margin-bottom: 48px;
+}
+
+.form-spacing {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.custom-card {
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  // margin-bottom: 32px;
+}
+
+.sub-header {
+  background-color: @primary-50;
+
+  &_title {
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    display: flex;
+    align-items: center;
+
+    h2 {
+      .heading-font(@fs-h5, @fw-medium, 0px);
+    }
+
+    @media (min-width: 992px) {
+      h2 {
+        .heading-font(@fs-h3, @fw-medium, 0px);
+      }
+    }
+
+  }
+}
+
+// global table styling
+
+.container-form {
+  max-width: 850px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// [nz-form] {
+//   max-width: 850px;
+//   margin-left: auto;
+//   margin-right: auto
+// }
+
+.button-table {
+    .flex-hero-right();
+    margin-bottom: 16px;
+}
+
+.ant-upload.ant-upload-select {
+	  display: block;
+}
+
+.form-item{
+  margin-top: 32px;
+}
+
+.sider-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 91.7vh;
+}
+
+.icons-list {
+  text-align: center;
+  .anticon {
+    font-size: 18px;
+  }
+}
+
+.label-w-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.slider-btn {
+  z-index: 0;
+  position: fixed;
+  top: 45%;
+  right: 15px;
+  color: primary;
+  border: none;
+  padding: 12px 16px 12px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: @primary-300;
+  border-radius: 8px 0px 0px 8px;
+  .shadow-1();
+
+  .wrapper {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+    span {
+      // padding: 5px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .rotate {
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
+      margin-left: 0px;
+      margin-right: 0px;
+      margin-bottom: 0px;
+    }
+
+  }
+}
+
+.ant-tag {
+  border-radius: 3px;
+}
+
+// view header
+.header-view {
+	background-color: @primary-50;
+	padding: 1em 1em;
+  border-radius: 4px;
+  .shadow-0();
+
+  &-title {
+    font-size: 14px;
+  }
+  .header-item {
+    &-title {
+      font-size: 14px;
+    }
+  }
+}
+
+.fab-button {
+  z-index: 100;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: @grey-100;
+  color: green;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 12px 10px 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  .shadow-2();
+
+  .fab-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  &:hover {
+    // background-color: @grey-200;
+
+    .fab-icon {
+      color: green;
+    }
+  }
+}
+
+.section-scroller{
+  overflow-y: scroll;
+  height: 70vh;
+}
+
+.bg-grey {
+  background-color: @grey-100;
+  padding: 1em;
+  border-radius: 8px;
+}
+
+.list-item {
+  border-bottom: 1px solid #C0C7CD;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}

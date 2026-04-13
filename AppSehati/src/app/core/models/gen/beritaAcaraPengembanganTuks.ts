@@ -1,0 +1,45 @@
+﻿import { BeritaAcaraPengembanganTuksStatus } from './beritaAcaraPengembanganTuksStatus';
+import { Company } from './company';
+import { Tuks } from './tuks';
+import { BeritaAcaraPengembanganTuksDocument } from './beritaAcaraPengembanganTuksDocument';
+import { BeritaAcaraPengembanganTuksTransaction } from './beritaAcaraPengembanganTuksTransaction';
+import { BeritaAcaraPengembanganTuksAuditor } from './beritaAcaraPengembanganTuksAuditor';
+import { BeritaAcaraPengembanganTuksNote } from './beritaAcaraPengembanganTuksNote';
+import { BeritaAcaraPengembanganTuksEsignLog } from './beritaAcaraPengembanganTuksEsignLog';
+import { BeritaAcaraPengembanganTuksChecklist } from './beritaAcaraPengembanganTuksChecklist';
+import { PengembanganTuks } from './pengembanganTuks';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPengembanganTuks extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    navigationDistrictPermitNumber?: string;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPengembanganTuksStatus;
+    companyRepresentatives?: string[];
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    navigationDistrictConclusions?: string[];
+    portAuthorityConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tuks?: Tuks;
+    fkTuksId?: number | null;
+    sourceTuks?: Tuks;
+    fkSourceTuksId?: number | null;
+    documents?: BeritaAcaraPengembanganTuksDocument[];
+    transactions?: BeritaAcaraPengembanganTuksTransaction[];
+    auditors?: BeritaAcaraPengembanganTuksAuditor[];
+    notes?: BeritaAcaraPengembanganTuksNote[];
+    esignLogs?: BeritaAcaraPengembanganTuksEsignLog[];
+    checklists?: BeritaAcaraPengembanganTuksChecklist[];
+    pengembanganTukses?: PengembanganTuks[];
+}

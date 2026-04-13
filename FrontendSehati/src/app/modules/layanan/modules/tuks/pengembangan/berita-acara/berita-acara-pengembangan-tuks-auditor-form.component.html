@@ -1,0 +1,32 @@
+<form nz-form [formGroup]="updateAuditorForm" nzLayout="vertical">
+  @for(config of documentConfigs; track config.title) {
+  <nz-form-item>
+    <nz-form-control>
+      <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"></app-document-upload>
+    </nz-form-control>
+    <nz-alert *ngIf="f.document.touched && f.document.errors?.required" nzType="error" nzMessage="Dokumen diperlukan"
+      nzShowIcon>
+    </nz-alert>
+  </nz-form-item>
+  }
+
+  <nz-form-item>
+    <!-- <nz-form-label nzRequired nzFor="employees">Auditor</nz-form-label> -->
+    <nz-form-control>
+      <app-employee-picker-list title="Auditor" [employees]="employees" (employeeChange)="onEmployeeChange($event)">
+      </app-employee-picker-list>
+      <nz-alert *ngIf="f.employeeIds.touched && f.employeeIds.errors?.minLength" nzType="error"
+        nzMessage="Auditor diperlukan" nzShowIcon>
+      </nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

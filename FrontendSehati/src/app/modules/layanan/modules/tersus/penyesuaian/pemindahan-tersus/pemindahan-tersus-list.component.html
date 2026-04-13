@@ -1,0 +1,39 @@
+<div class="header-container">
+  <h5 nz-typography>Daftar Pemindahan Terminal Khusus</h5>
+  <button nz-button nzType="primary" (click)="showPemindahanTersusFormModal()"><i nz-icon nzType="plus"
+      nzTheme="outline"></i> Tambah</button>
+</div>
+
+<nz-table #table [nzData]="pemindahanTersuses" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)">
+  <thead>
+    <tr>
+      <th>Tersus</th>
+      <th>Token</th>
+      <th>Untuk Perusahaan</th>
+      <th>Tanggal Kadaluarsa</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let pemindahanTersus of table.data; let i = index">
+      <td>{{pemindahanTersus.tersus?.region?.name}} - {{pemindahanTersus.tersus?.permitNumber}}</td>
+      <td>{{pemindahanTersus.token}}</td>
+      <td>{{pemindahanTersus.company.name}}</td>
+      <td>{{pemindahanTersus.expiredAt | date: 'dd MMMM yyyy':null:'id'}}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Perbarui Token"
+            nzTooltipPlacement="top" nzShape="circle" (click)="confirmGenerate(pemindahanTersus)">
+            <span nz-icon nzType="reload" nzTheme="outline"></span>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+            nzTooltipPlacement="top" nzShape="circle" (click)="confirmDelete(pemindahanTersus)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

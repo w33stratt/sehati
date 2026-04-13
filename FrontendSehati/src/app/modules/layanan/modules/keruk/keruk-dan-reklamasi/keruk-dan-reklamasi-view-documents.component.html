@@ -1,0 +1,177 @@
+<nz-card nzTitle="Dokumen Surat Permohonan" class="custom-card">
+  <nz-descriptions [nzColumn]="1" nzBordered>
+    @for (config of documentConfigs.documentsSuratPermohonan; track config.id) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        @if (config?.data?.upload) {
+          <a
+            nz-button
+            nzType="link"
+            (click)="downloadFile(config?.data?.upload, 'documentsSuratPermohonan')"
+            nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a
+            nz-button
+            nzType="link"
+            nz-tooltip
+            [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload, 'documentsSuratPermohonan')">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        }
+      </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</nz-card>
+
+<nz-card nzTitle="Dokumen Persyaratan Administrasi" class="custom-card">
+  <nz-descriptions [nzColumn]="1" nzBordered>
+    @for (config of documentConfigs.documentsPersyaratanAdministrasi; track config.id) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        @if (config?.data?.upload) {
+          <a
+            nz-button
+            nzType="link"
+            (click)="downloadFile(config?.data?.upload, 'documentsPersyaratanAdministrasi')"
+            nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a
+            nz-button
+            nzType="link"
+            nz-tooltip
+            [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="
+              showFilePreviewModal(config?.data?.upload, 'documentsPersyaratanAdministrasi')
+            ">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        }
+      </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</nz-card>
+
+<nz-card nzTitle="Dokumen Teknis" class="custom-card">
+  <nz-descriptions [nzColumn]="1" nzBordered>
+    @for (config of documentConfigs.documentsTeknis; track config.id) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        @if (config?.data?.upload) {
+          <a
+            nz-button
+            nzType="link"
+            (click)="downloadFile(config?.data?.upload, 'documentsTeknis')"
+            nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a
+            nz-button
+            nzType="link"
+            nz-tooltip
+            [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload, 'documentsTeknis')">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        }
+      </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</nz-card>
+
+<nz-card nzTitle="Dokumen Persyaratan" class="custom-card">
+  <nz-descriptions [nzColumn]="1" nzBordered>
+    @for (config of documentConfigs.documentsPersyaratan; track config.id) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        @if (config?.data?.upload) {
+          <a
+            nz-button
+            nzType="link"
+            (click)="downloadFile(config?.data?.upload, 'documentsPersyaratan')"
+            nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a
+            nz-button
+            nzType="link"
+            nz-tooltip
+            [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload, 'documentsPersyaratan')">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        }
+      </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</nz-card>
+
+<nz-card nzTitle="Dokumen Berita Acara" class="custom-card">
+  <nz-descriptions [nzColumn]="1" nzBordered>
+    @for (config of documentConfigs.documentsBeritaAcara; track config.id) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        @if (config?.data?.upload) {
+          <a
+            nz-button
+            nzType="link"
+            (click)="downloadFile(config?.data?.upload, 'documentsBeritaAcara')"
+            nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a
+            nz-button
+            nzType="link"
+            nz-tooltip
+            [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload, 'documentsBeritaAcara')">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        }
+      </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</nz-card>
+
+@if (withGenerated) {
+  <nz-card nzTitle="Invoice, Kwitansi dan Surat Ijin" class="custom-card">
+    <nz-descriptions [nzColumn]="1" nzBordered>
+      @for (config of documentConfigs.generated; track config.id) {
+        <nz-descriptions-item nzTitle="{{ config?.title }}">
+          @if (config?.data?.upload) {
+            <a
+              nz-button
+              nzType="link"
+              (click)="downloadFile(config?.data?.upload, 'generated')"
+              nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a
+              nz-button
+              nzType="link"
+              nz-tooltip
+              [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload, 'generated')">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          }
+        </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </nz-card>
+}

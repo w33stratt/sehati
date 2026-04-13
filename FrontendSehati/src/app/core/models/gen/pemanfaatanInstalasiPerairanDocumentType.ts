@@ -1,0 +1,15 @@
+﻿export enum PemanfaatanInstalasiPerairanDocumentType { 
+	Invoice = 10,
+	Receipt = 20,
+	SuratPermohonan = 30,
+	CopySuratIzinMembangunPipaKabel = 40,
+	SuratPenunjukan = 50,
+	UjiKelayakanPipaKabel = 60,
+	SuratRiskAssessment = 70,
+	KabelEsdm = 80,
+	KabelKominfo = 90,
+	BaKoordinasiPembokaran = 100,
+	IzinUsahaPokok = 401,
+	SuratIjin = 900,
+	Lainnya = 999,
+}

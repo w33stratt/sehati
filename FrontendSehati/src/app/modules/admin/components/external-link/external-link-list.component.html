@@ -1,0 +1,54 @@
+<div class="header-container">
+  <h5 nz-typography>{{ externalLinks.length }} Layanan Lainnya</h5>
+  <button nz-button nzType="primary" routerLink="create"><i nz-icon nzType="plus" nzTheme="outline"></i> Tambah</button>
+</div>
+
+<!-- <app-external-link-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-external-link-list-filter> -->
+<app-search-filter [filter]="query" (filterChange)="handleFilterChange($event)"></app-search-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="externalLinks" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th>Logo</th>
+      <th>Nama</th>
+      <th>URL</th>
+      <th>Deskripsi</th>
+      <th nzAlign="center">Status</th>
+      <th nzAlign="center">Urutan</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let externalLink of table.data; let i = index">
+      <td>
+        <div>
+          <img *ngIf="externalLink.image" [style]="'width: 100%; height: auto;'"
+            [src]="serverUrl + '/external-link/image/' + externalLink.image.thumbnailUrl" alt="thumbnail" [fallback]="'assets/images/no-image/no-image-medium.jpg'">
+        </div>
+      </td>
+      <td>{{externalLink.name}}</td>
+      <td><a [href]="externalLink.url" target="_blank">{{externalLink.url}}</a></td>
+      <td>{{externalLink.description}}</td>
+      <td nzAlign="center">
+        <nz-tag [nzColor]="externalLink.isPublished ? 'green' : 'red'">
+          {{ externalLink.isPublished ? 'Dipublikasi' : 'Tidak Dipublikasi' }}
+        </nz-tag>
+      </td>
+      <td nzAlign="center">{{externalLink.order}}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/external-link/{{externalLink.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(externalLink)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

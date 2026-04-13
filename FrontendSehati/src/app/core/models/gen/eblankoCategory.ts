@@ -1,0 +1,16 @@
+﻿export enum EblankoCategory { 
+	None = 0,
+	JasaAlat = 1,
+	JasaBarang = 2,
+	JasaKapal = 4,
+	JasaKenavigasianUangRambu = 8,
+	JasaKenavigasianVesselTrafficService = 16,
+	JasaKepelabuhananLainnya = 32,
+	JasaKonsesi = 64,
+	JasaPerkapalanDanKepelautan = 128,
+	JasaBongkarMuat = 256,
+	JasaMasterKabel = 512,
+	KontribusiPelayananJasaPemanduanDanPenundaanKapal = 1024,
+	Global = 2048,
+	JasaPenggunaanPerairan = 4096,
+}

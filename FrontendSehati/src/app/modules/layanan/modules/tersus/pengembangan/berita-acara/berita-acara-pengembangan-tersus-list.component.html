@@ -1,0 +1,112 @@
+<div class="header-container">
+  <h5 nz-typography>{{totalEntities}} Berita Acara</h5>
+  <button *hasRole="[SehatiRole.Company, SehatiRole.Administrator]" nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Permohonan Baru
+  </button>
+</div>
+
+<app-berita-acara-pengembangan-tersus-list-filter [filter]="query" (filterChange)="onFilterChange($event)">
+</app-berita-acara-pengembangan-tersus-list-filter>
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '1700px', y: '40vh'}">
+  <thead>
+    <tr>
+      <th nzWidth="180px" nzColumnKey="number" [nzSortFn]="true">Nomor Permohonan</th>
+      <th nzColumnKey="tersus.region.name" [nzSortFn]="true">Wilayah</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzColumnKey="auditPlanDate">Tanggal Usulan Peninjauan</th>
+      <th nzColumnKey="auditDate">Tanggal Peninjauan</th>
+      <th nzWidth="160px" nzColumnKey="lastStatus" nzAlign="center">Status</th>
+      <th nzWidth="230px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{entity.number ? '..' + (entity.number | slice:-11) : '-'}}
+        </nz-tag>
+      </td>
+      <td>
+        <span nz-tooltip nzTooltipPlacement="top"
+          nzTooltipTitle="{{entity.tersus?.region?.name + ' - ' + entity.tersus?.region?.parent?.name + ' - ' + entity.tersus?.region?.parent?.parent?.name + ' - ' + entity.tersus?.region.parent?.parent?.parent?.name}}">
+          {{entity.tersus?.region?.name}}
+        </span>
+      </td>
+      <td>{{entity.company?.name}}</td>
+      <td>{{entity.submissionDate | date: 'dd MMMM yyyy HH:mm':'':'id'}}</td>
+      <td>{{entity.auditPlanDate | date: 'dd MMMM yyyy':'':'id'}}</td>
+      <td>{{entity.auditDate | date: 'dd MMMM yyyy':'':'id'}}</td>
+      <td nzAlign="center">
+        <div class="status" [ngClass]="['status', entity.lastStatus | beritaAcaraPengembanganTersusStatusColor]"
+          (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{ entity.lastStatus | beritaAcaraPengembanganTersusStatusTranslate}}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          @if (entity.lastStatus === BeritaAcaraPengembanganTersusStatus.Finished) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unduh" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="downloadFile(entity)" target="_blank">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+          </a>
+          }
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          }
+
+          @if (entity.lastStatus === null || entity.lastStatus === BeritaAcaraPengembanganTersusStatus.Revised) {
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+              nzType="default" routerLink="{{entity.id}}">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+          </ng-container>
+          }
+
+          @if (entity.lastStatus === BeritaAcaraPengembanganTersusStatus.Revised || entity.lastStatus ===
+          BeritaAcaraPengembanganTersusStatus.Rejected) {
+          <button *nzSpaceItem nz-button nz-tooltip nzDanger nzTooltipTitle="Checklist" nzTooltipPlacement="top"
+            nzShape="circle" nzType="default" (click)="showChecklistModal(entity)">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </button>
+          }
+
+          @if (entity.lastStatus === null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzGhost nzTooltipTitle="Hapus"
+            nzShape="circle" nzType="primary" nzTooltipPlacement="top" (click)="confirmDelete(entity)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+          }
+
+          @if (!entity.processInstanceKey
+          && entity.lastStatus !== BeritaAcaraPengembanganTersusStatus.Rejected) {
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim Permohonan" nzTooltipPlacement="top"
+              nzShape="circle" nzType="primary" [disabled]="isSubmitting" (click)="submit(entity)">
+              <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px;'"></i>
+            </button>
+          </ng-container>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

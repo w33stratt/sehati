@@ -1,0 +1,23 @@
+<div>
+  <div id="container">
+    <div class="no-permohonan-container">
+      <div class="text-title">No Permohonan</div>
+      <div class="no-permohonan">{{noPermohonan ?? "-"}}</div>
+    </div>
+
+    <div class="text-container">
+      <div class="text-title">Waktu Permohonan</div>
+      <div class="text-value">{{ waktuPermohonan ? (waktuPermohonan | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}</div>
+    </div>
+
+    <div class="text-container" *ngIf="tanggalPeninjauanLapangan">
+      <div class="text-title">Tanggal Peninjauan Lapangan</div>
+      <div class="text-value">{{ tanggalPeninjauanLapangan ? (tanggalPeninjauanLapangan | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}</div>
+    </div>
+
+    <div class="text-container" *ngIf="tanggalUsulanPeninjauanLapangan">
+      <div class="text-title">Tanggal Usulan Peninjauan Lapangan</div>
+      <div class="text-value">{{ tanggalUsulanPeninjauanLapangan ? (tanggalUsulanPeninjauanLapangan | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}</div>
+    </div>
+  </div>
+</div>

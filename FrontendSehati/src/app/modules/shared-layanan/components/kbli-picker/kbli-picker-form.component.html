@@ -1,0 +1,20 @@
+<form nz-form nzLayout="vertical">
+  <nz-select nzShowSearch (nzOnSearch)="onSearchKbli($event)" [(ngModel)]="selectedKbli"
+    [ngModelOptions]="{ standalone: true }" [compareWith]="compareFn" nzAllowClear nzPlaceHolder="Cari KBLI (min 3 huruf)"
+    [style]="'width: 100%'">
+    <nz-option *ngFor="let kbli of kblis" [nzValue]="kbli" [nzLabel]="kbli.id + ' - ' + kbli.title"></nz-option>
+  </nz-select>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+        Batal
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+        Simpan
+      </button>
+    </nz-space>
+  </div>
+</form>

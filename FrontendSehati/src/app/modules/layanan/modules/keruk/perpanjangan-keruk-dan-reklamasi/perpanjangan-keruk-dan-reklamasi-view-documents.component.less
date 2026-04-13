@@ -1,0 +1,38 @@
+.custom-card {
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.flex-item {
+  width: calc(50% - 8px);
+}
+
+.label {
+  font-weight: bold;
+}
+
+.input {
+  width: 100%;
+  border-radius: 4px;
+}
+
+::ng-deep .ant-descriptions-item-label {  
+  @media (min-width: 576px) {
+    width: 150px;
+  }
+
+  @media (min-width: 768px) {
+    width: 200px;
+  }
+  
+  @media (min-width: 992px) {
+    width: 250px;
+    }
+  
+  @media (min-width: 1200px) {
+    width: 300px;
+  }
+}

@@ -1,0 +1,27 @@
+<ion-card *ngFor="let entity of entities; let index" (click)="view(entity.id)">
+  <ion-card-header>
+    <ion-card-title>PBA</ion-card-title>
+    <ion-card-subtitle>{{entity.number || '-'}}</ion-card-subtitle>
+    <ion-card-subtitle>{{ entity.company?.name }}</ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-grid>
+      <ion-row class="ion-align-items-end">
+        <ion-col>
+          <div>
+            <ion-note>Status</ion-note>
+          </div>
+          <div class="status"> {{
+            entity.lastStatus | translatePembangunanPerairanStatus }}</div>
+        </ion-col>
+        <ion-col>
+          <ion-icon name="chatbubble-ellipses-outline" class="right" size="large"></ion-icon>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card-content>
+</ion-card>
+
+<ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+  <ion-infinite-scroll-content></ion-infinite-scroll-content>
+</ion-infinite-scroll>

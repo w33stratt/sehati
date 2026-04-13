@@ -1,0 +1,34 @@
+<form nz-form [formGroup]="signForm" nzLayout="vertical" [inert]="isSubmitting">
+  <nz-form-item>
+    <nz-form-label nzFor="passphrase">Passphrase TTE</nz-form-label>
+    <nz-form-control [nzErrorTip]="passphraseError">
+      <nz-input-group [nzSuffix]="passphraseSuffixTpl">
+        <input nz-input type="{{ showPassphrase ? 'text' : 'password' }}" [autocomplete]="'off'"
+          formControlName="passphrase" />
+      </nz-input-group>
+      <ng-template #passphraseSuffixTpl>
+        <span nz-icon [nzType]="showPassphrase ? 'eye-invisible' : 'eye'"
+          (click)="showPassphrase = !showPassphrase"></span>
+      </ng-template>
+      <ng-template #passphraseError let-control>
+        <ng-container *ngIf="control.errors.required">Passphrase diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-divider></nz-divider>
+
+  <div nz-flex [nzJustify]="'space-between'">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Kembali</button>
+    </nz-space>
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSign()">
+        Tanda Tangani
+      </button>
+      @if (isSubmitting) {
+      <nz-spin class="spinner"></nz-spin>
+      }
+    </nz-space>
+  </div>
+</form>

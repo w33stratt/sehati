@@ -1,0 +1,273 @@
+<ul
+  nz-submenu
+  [nzTitle]="pemanfaatanGarisPantaiTitleTpl"
+  [nzOpen]="openMenu().layanan && openMenu().pemanfaatanGarisPantai"
+  (nzOpenChange)="onOpenChange('pemanfaatanGarisPantai', $event)"
+  *hasRole="[
+    SehatiRole.Company,
+    SehatiRole.Administrator,
+    SehatiRole.PortAuthorityHead,
+    SehatiRole.NavigationDistrictHead,
+    SehatiRole.PemanfaatanGarisPantaiCoordinator,
+    SehatiRole.PemanfaatanGarisPantaiEvaluator,
+    SehatiRole.PemanfaatanGarisPantaiKasubdit,
+    SehatiRole.PemanfaatanGarisPantaiDirektur,
+    SehatiRole.KabagHukumHubla,
+    SehatiRole.DirjenHubla
+  ]"
+>
+  <ng-template #pemanfaatanGarisPantaiTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Pemanfaatan Garis Pantai</span>
+      @if (taskTypeDict[LayananType.PemanfaatanGarisPantai]) {
+      <nz-badge
+        *nzSpaceItem
+        nzSize="small"
+        nzStandalone
+        [nzStyle]="{ backgroundColor: '#fa541c' }"
+        [nzCount]="taskTypeDict[LayananType.PemanfaatanGarisPantai]"
+      >
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan">
+      <span>Daftar</span>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PortAuthorityHead, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a
+      routerLink="/layanan/garis-pantai/pemanfaatan/port-authority-verification"
+    >
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Penyelenggara</span>
+        @if
+        (taskDetailDict[PemanfaatanGarisPantaiTask.PortAuthorityVerification]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.PortAuthorityVerification]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[
+      SehatiRole.PemanfaatanGarisPantaiEvaluator,
+      SehatiRole.Administrator
+    ]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/evaluator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Evaluator</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.EvaluatorApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.EvaluatorApproval]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[
+      SehatiRole.PemanfaatanGarisPantaiCoordinator,
+      SehatiRole.Administrator
+    ]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/coordinator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Koordinator</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.CoordinatorApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.CoordinatorApproval]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[
+      SehatiRole.PemanfaatanGarisPantaiKasubdit,
+      SehatiRole.Administrator
+    ]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kasubdit</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.KasubditApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.KasubditApproval]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[
+      SehatiRole.PemanfaatanGarisPantaiDirektur,
+      SehatiRole.Administrator
+    ]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.DirekturApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.DirekturApproval]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.KabagHukumApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="
+            taskDetailDict[PemanfaatanGarisPantaiTask.KabagHukumApproval]
+          "
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }"
+  >
+    <a routerLink="/layanan/garis-pantai/pemanfaatan/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[PemanfaatanGarisPantaiTask.DirjenApproval]) {
+        <nz-badge
+          *nzSpaceItem
+          nzStandalone
+          nzSize="small"
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[PemanfaatanGarisPantaiTask.DirjenApproval]"
+        >
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>

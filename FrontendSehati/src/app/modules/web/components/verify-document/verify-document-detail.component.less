@@ -1,0 +1,39 @@
+@import "src/styles/variables.less";
+
+.ant-modal {
+  top: 10px !important;
+}
+
+.wrapper {
+  .block-md();
+
+  .icon {
+    font-size: 64px;
+    text-align: center;
+  }
+
+  .title {
+    text-align: center;
+
+    h3 {
+      .heading-font(@fs-h4, @fw-semi-bold, 24px)
+    }
+  }
+
+  .text {
+    margin-bottom: 24px;
+  }
+}
+
+.pdf-viewer {
+  margin-top: 15px;
+  height: 100vh;
+}
+
+.action {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-block: @space-md;
+}

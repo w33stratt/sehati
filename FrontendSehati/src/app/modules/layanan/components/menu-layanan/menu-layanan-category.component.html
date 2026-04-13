@@ -1,0 +1,59 @@
+<form nz-form [formGroup]="filterForm" nzLayout="vertical">
+  <div
+    nz-row
+    [nzGutter]="{ xs: 2, sm: 2, md: 12, lg: 12 }"
+    nzAlign="bottom">
+    <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="12" nzLg="6" nzXl="8">
+      <nz-form-item>
+        <nz-form-control>
+          <nz-select
+            formControlName="category"
+            nzPlaceHolder="Pilih Kategori Layanan"
+            nzAllowClear
+            nzShowSearch>
+            @for (layananCategoryConfig of layananCategoryConfigs; track layananCategoryConfig.id) {
+              <nz-option
+                [nzLabel]="layananCategoryConfig.name"
+                [nzValue]="layananCategoryConfig.category"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="12" nzLg="8" nzXl="8">
+      <nz-form-item>
+        <nz-form-control>
+          <nz-select formControlName="type" nzPlaceHolder="Cari Layanan" nzAllowClear nzShowSearch>
+            @for (layananTypeConfig of layananTypeConfigs; track layananTypeConfig.value) {
+              <nz-option
+                [nzLabel]="layananTypeConfig.label"
+                [nzValue]="layananTypeConfig.value"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+</form>
+
+<div>
+  @for (layananCategoryConfig of filteredLayananCategoryConfigs; track layananCategoryConfig.id) {
+    <div class="category-name">
+      {{ layananCategoryConfig.name }}
+    </div>
+    <div class="grid-container mb-1">
+      @for (
+        layananTypeConfig of layananCategoryConfig.layananTypeConfigs;
+        track layananTypeConfig.value
+      ) {
+        <app-layanan-category-card
+          [layananCategoryConfig]="layananCategoryConfig"
+          [layananTypeConfig]="layananTypeConfig"
+          templateType="slimCard"></app-layanan-category-card>
+      }
+    </div>
+  } @empty {
+    <nz-empty class="empty" [nzNotFoundContent]="'Data tidak ditemukan'"></nz-empty>
+  }
+</div>

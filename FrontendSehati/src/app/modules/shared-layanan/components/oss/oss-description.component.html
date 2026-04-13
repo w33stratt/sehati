@@ -1,0 +1,12 @@
+<nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" nzSize="middle" nzBordered nzLayout="vertical">
+  <nz-descriptions-item nzTitle="ID OSS"><strong>{{entity?.ossId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="ID PROYEK"><strong>{{entity?.ossProjectId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="ID IJIN"><strong>{{entity?.ossLicenseId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="SEKTOR"><strong>{{entity?.ossSector}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="WILAYAH">
+    <strong *ngIf="!projectRegion">-</strong>
+    <strong *ngIf="projectRegion">{{projectRegion | getRegionName:4}} - {{projectRegion | getRegionName:3}} - {{projectRegion | getRegionName:2}} - {{projectRegion | getRegionName:1}}</strong>
+  </nz-descriptions-item>
+  <nz-descriptions-item nzTitle="KODE KBLI"><strong>{{entity?.ossKbliId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="DESKRIPSI KBLI"><strong>{{entity?.ossKbliDescription}}</strong></nz-descriptions-item>
+</nz-descriptions>

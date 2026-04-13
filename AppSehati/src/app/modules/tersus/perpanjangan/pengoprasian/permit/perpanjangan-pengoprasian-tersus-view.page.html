@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lihat Perpanjangan Pengoperasian Tersus</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" >
+ 
+  <div class="padding-horizontal"><h4>Permohonan</h4></div>
+  <ion-card  class="header-view">
+  
+      <div>
+        <!-- Nomor Permohonan -->
+        <span class="header-view-title">Nomor Permohonan</span>
+        <h3>{{permit?.number || '-'}}</h3>
+  
+        <!-- Waktu Permohonan -->
+        <div class="flex-hero-between">
+          <div class="header-item">
+            <span class="header-item-title">Waktu Permohonan</span>
+            <h5 class="header-item-value">
+              {{ permit?.submissionDate ? (permit?.submissionDate | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}
+            </h5>
+          </div>
+        </div>
+      </div>
+  
+  </ion-card>
+   <!-- Divider -->
+   <ion-item-divider></ion-item-divider>
+
+  
+  <ion-item-divider></ion-item-divider>
+  <ion-accordion-group [multiple]="true">
+  <ion-accordion value="first">
+    <ion-item slot="header" color="light">
+      <ion-label class="accordion-title">Data Perusahaan</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">
+      <data-perusahaan namaPerusahaan="{{permit?.company?.name}}" nib="{{permit?.company?.nib}}" provinsi="{{permit?.company?.region | getRegionName:1}}" kabupaten="{{permit?.company?.region | getRegionName:2}}"
+        kecamatan="{{permit?.company?.region | getRegionName:3}}" kelurahan="{{permit?.company?.region | getRegionName:4}}">
+        </data-perusahaan>
+    </div>
+  </ion-accordion>
+  
+  <ion-accordion value="data-oss">
+    <ion-item slot="header" color="light">
+      <ion-label>Data OSS</ion-label>
+    </ion-item>
+    <app-oss-description slot="content" [entity]="permit"></app-oss-description>
+  </ion-accordion>
+  
+
+  <!-- <app-tersus-view *ngIf="permit?.tersus" [tersus]="permit?.tersus" [documentTypes]="tersusDocumentTypes"></app-tersus-view> -->
+  <app-tersus-view *ngIf="permit?.tersus" [tersus]="permit?.tersus"></app-tersus-view>
+</ion-accordion-group>
+  </ion-content>

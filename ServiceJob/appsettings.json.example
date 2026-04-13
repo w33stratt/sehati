@@ -1,0 +1,37 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati-job;User Id=postgres;Password=",
+    "HangfireConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati-job;User Id=postgres;Password=",
+    "SehatiConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati;User Id=postgres;Password="
+  },
+  "Host": "http://localhost:5055",
+  "BasePath": "/",
+  "ApiKey": "microvacmicrovac",
+  "ServiceSehati": {
+    "Host": "http://localhost:5050",
+    "ApiKey": "microvacmicrovac",
+    "Username": "admin@admin.com",
+    "Password": ""
+  },
+  "Email": {
+    "Host": "smtp.gmail.com",
+    "Port": "587",
+    "Username": "vidyapati@microvac.co.id",
+    "Password": "",
+    "FromAddress": "vidyapati@microvac.co.id"
+  },
+  "ServiceExternal": {
+    "Host": "http://localhost:5053",
+    "ApiKey": "microvacmicrovac"
+  },
+  "Logs": {
+    "ElasticSearch": {
+      "Host": "http://localhost:9200",
+      "DataSet": "service_job",
+      "Authentication": "Basic",
+      "Username": "",
+      "Password": "",
+      "ApiKey": ""
+    }
+  }
+}

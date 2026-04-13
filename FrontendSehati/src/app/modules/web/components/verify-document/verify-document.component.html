@@ -1,0 +1,47 @@
+<app-header title="Verifikasi Dokumen DJPL" img="assets/images/background/BG_cekdokumen.webp"></app-header>
+
+<div class="ornament">
+  <div class="ornament_item">
+
+  <div class="container">
+    <div class="djpl-documents">
+      <!-- <div class="djpl-documents_title">
+        <h3>
+          Verifikasi Keabsahan Dokumen DJPL Anda
+        </h3>
+      </div> -->
+      <div class="djpl-documents_description">
+        <p>
+          Fitur Unggah Pengecekan Keabsahan Dokumen DJPL di aplikasi Maritimhub Kementerian Perhubungan Laut memudahkan 
+          pengguna untuk mengunggah dan memverifikasi berbagai dokumen penting terkait perizinan dan legalitas di sektor perhubungan
+          laut. Fitur ini dirancang untuk memastikan setiap dokumen yang diunggah memenuhi standar yang ditetapkan oleh
+          Direktorat Jenderal Perhubungan Laut (DJPL).
+        </p>
+      </div>
+      <div class="djpl-documents_upload">
+        <nz-spin [nzSpinning]="isVerifying">
+          <nz-upload nzType="drag" [nzMultiple]="false" [nzBeforeUpload]="handleBeforeUpload" [nzAccept]="'.pdf'"
+            [nzShowUploadList]="false">
+            <p class="ant-upload-drag-icon">
+              <span nz-icon nzType="inbox"></span>
+            </p>
+            <p class="ant-upload-text">Cari file atau tarik ke sini.</p>
+            <p class="ant-upload-hint">
+              Hanya upload 1 file pdf
+            </p>
+          </nz-upload>
+        </nz-spin>
+      </div>
+      <div class="djpl-documents_disclaimer">
+        <h6>
+          Dokumen Elektronik merupakan dokumen yang diterbitkan oleh <span> Direktorat Jenderal Perhubungan Laut </span>
+          yang ditandatangani secara elektronik. Silahkan cek keabsahan dan keaslian dokumen Anda.
+        </h6>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<app-call-to-action></app-call-to-action>

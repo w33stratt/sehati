@@ -1,0 +1,80 @@
+<form nz-form [formGroup]="evaluatorForm" nzLayout="vertical">
+  <nz-card nzTitle="Informasi Dokumen Terkait" class="custom-card">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="activityObject">
+            Objek Kegiatan Salvage/Pekerjaan Bawah Air
+          </nz-form-label>
+          <nz-form-control>
+            <textarea rows="3" nz-input formControlName="activityObject"></textarea>
+            <ng-template #activityObject let-control>
+              <ng-container *ngIf="control.errors.required">Objek Kegiatan diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="activityImplementation">
+            Pelaksanaan Kegiatan
+          </nz-form-label>
+          <nz-form-control>
+            <textarea rows="3" nz-input formControlName="activityImplementation"></textarea>
+            <ng-template #activityImplementation let-control>
+              <ng-container *ngIf="control.errors.required">
+                Pelaksanaan Kegiatan diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card nzTitle="Koordinat" class="custom-card">
+    <nz-form-item [style]="'display: block'">
+      <app-coordinate-list
+        title="Koordinat"
+        [coordinates]="f.coordinates.value"
+        (coordinatesChange)="onCoordinatesChange($event)" />
+      <nz-alert
+        *ngIf="f.coordinates.touched && f.coordinates.errors?.minLength"
+        nzType="error"
+        [nzMessage]="missingCoordinateMessage"
+        nzShowIcon>
+        <ng-template #missingCoordinateMessage>Harap lengkapi Koordinat</ng-template>
+      </nz-alert>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-card nzTitle="Dokumen Pendukung Lainnya" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of uploadConfigurations; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config)"
+                (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documents.touched && f.documents.errors?.missing"
+        nzType="error"
+        [nzMessage]="missingMessage"
+        nzShowIcon>
+        <ng-template #missingMessage>Harap lengkapi dokumen wajib persyaratan</ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-divider></nz-divider>
+  <app-submit-button
+    [isSubmitting]="isSubmitting"
+    (backClicked)="onCancel()"
+    (submitClicked)="onSubmit()" />
+</form>

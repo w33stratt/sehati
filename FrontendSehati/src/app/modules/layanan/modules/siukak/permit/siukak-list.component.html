@@ -1,0 +1,295 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} Permohonan SIUKAK</h5>
+  <div>
+    <button
+      *hasRole="[SehatiRole.Company, SehatiRole.Administrator]"
+      nz-button
+      nzType="primary"
+      (click)="hasActivePermit ? showActivePermitExistNotification() : null"
+      [routerLink]="hasActivePermit ? null : 'create'">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Permohonan Baru
+    </button>
+  </div>
+</div>
+
+<app-siukak-list-filter
+  [filter]="query"
+  (filterChange)="onFilterChange($event)"></app-siukak-list-filter>
+
+<nz-table
+  #table
+  nsAutoHeightTable="-70"
+  [nzData]="entities"
+  [nzFrontPagination]="false"
+  nzShowSizeChanger
+  [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage"
+  [nzPageIndex]="query.page"
+  [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  [nzScroll]="{ x: '1200px' }"
+  nzSize="small">
+  <thead>
+    <tr>
+      <th nzWidth="200px" nzColumnKey="number" [nzSortFn]="true">Nomor Permohonan</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzWidth="180px" nzAlign="center" nzColumnKey="lastStatus">Status</th>
+      <th nzWidth="280px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? '..' + (entity.number | slice: -11) : '-' }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.company?.name }}</td>
+      <td>
+        {{ entity.submissionDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id' }}
+      </td>
+      <td nzAlign="center">
+        <div 
+          class="status"
+          [ngClass]="['status', entity.lastStatus | siukakStatusColor]"
+          (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{ entity.lastStatus | translateSiukakStatus }}</span>
+          </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Lihat"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            nzType="default"
+            (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          @if (documentMap.get(entity.id).size) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Unduh"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              nzType="default"
+              nz-dropdown
+              [nzDropdownMenu]="menuDownload">
+              <i nz-icon nzType="download" nzTheme="outline"></i>
+            </button>
+            <nz-dropdown-menu #menuDownload="nzDropdownMenu" nzNoAnimation>
+              <ul nz-menu>
+                @if (entity.lastStatus === SiukakStatus.Finished || (isEvaluator$ | async)) {
+                  @if (documentMap.get(entity.id).get(SiukakDocumentType.SuratIjin); as document) {
+                    <li nz-menu-item (click)="downloadFile(document)" target="_blank">
+                      Surat Ijin
+                    </li>
+                  }
+                }
+                @if (
+                  documentMap.get(entity.id).get(SiukakDocumentType.EvaluationInvoice);
+                  as document
+                ) {
+                  <li nz-menu-item (click)="downloadFile(document)" target="_blank">
+                    Nota Tagih Audit
+                  </li>
+                }
+                @if (
+                  documentMap.get(entity.id).get(SiukakDocumentType.EvaluationReceipt);
+                  as document
+                ) {
+                  <li nz-menu-item (click)="downloadFile(document)" target="_blank">
+                    Bukti Pembayaran Audit
+                  </li>
+                }
+                @if (documentMap.get(entity.id).get(SiukakDocumentType.Invoice); as document) {
+                  <li nz-menu-item (click)="downloadFile(document)" target="_blank">Nota Tagih</li>
+                }
+                @if (documentMap.get(entity.id).get(SiukakDocumentType.Receipt); as document) {
+                  <li nz-menu-item (click)="downloadFile(document)" target="_blank">Bukti Pembayaran</li>
+                }
+              </ul>
+            </nz-dropdown-menu>
+          }
+          @if (entity.lastStatus !== null) {
+            <ng-container *hasRole="[SehatiRole.SiukakKasi]">
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                nzTooltipTitle="Penugasan Auditor"
+                nzTooltipPlacement="top"
+                nzShape="circle"
+                nzType="default"
+                (click)="showAssignEvaluatorModal(entity)">
+                <i nz-icon nzType="team" nzTheme="outline"></i>
+              </button>
+            </ng-container>
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Catatan"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              nzType="default"
+              (click)="openNoteSidebar(entity.id)">
+              <i nz-icon nzType="message" nzTheme="outline"></i>
+            </button>
+          }
+
+          @if (entity.lastStatus === null || entity.lastStatus === SiukakStatus.Revised) {
+            <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                nzTooltipTitle="Ubah"
+                nzTooltipPlacement="top"
+                nzShape="circle"
+                nzType="default"
+                routerLink="{{ entity.id }}">
+                <i nz-icon nzType="edit" nzTheme="outline"></i>
+              </button>
+            </ng-container>
+          }
+
+          @if (
+            entity.lastStatus === SiukakStatus.Revised ||
+            entity.lastStatus === SiukakStatus.Rejected
+          ) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzDanger
+              nzTooltipTitle="Checklist"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              nzType="default"
+              (click)="showChecklistModal(entity)">
+              <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+            </button>
+          }
+
+          @if (entity.lastStatus === SiukakStatus.RequiringNCToBeUploaded || entity.lastStatus === SiukakStatus.Revised) {
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unggah NC"
+              nzTooltipPlacement="top" nzShape="circle"
+              [nzType]="entity.documents | siukakDocumentChecker:SiukakDocumentType.DokumenPemenuhanNC"
+              (click)="showUploadNc(entity)">
+              <i nz-icon nzType="file" nzTheme="outline">
+                <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="!(entity.documents | siukakDocumentChecker:SiukakDocumentType.DokumenPemenuhanNC)">
+              </nz-badge>
+              </i>
+            </button>
+          }
+
+          @if(entity.lastStatus === SiukakStatus.RequiringNCToBeUploaded){
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+              nzType="primary" (click)="showUploadNcApprovalModal(entity)">
+              <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+            </button>
+          }
+
+          @if (entity.lastStatus === SiukakStatus.Finished) {
+            <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.SiukakEvaluator]">
+              <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Isi Nomor Blanko"
+                nzTooltipPlacement="top" nzShape="circle" [nzType]="entity.formNumber ? 'primary' : 'default'"
+                (click)="showInputFormNumberModal(entity)">
+                <i nz-icon nzType="field-number" nzTheme="outline">
+                  <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                    [nzShowDot]="entity.auditDate ? 'false' : 'true'">
+                  </nz-badge>
+                </i>
+              </button>
+            </ng-container>
+          }
+          
+          @if (
+            entity.lastStatus === SiukakStatus.EvaluationInvoiceGenerated ||
+            entity.lastStatus === SiukakStatus.InvoiceGenerated
+          ) {
+            <ng-container *hasRole="[SehatiRole.Administrator]">
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                nzTooltipTitle="Cek Billing Status"
+                nzTooltipPlacement="top"
+                nzShape="circle"
+                nzType="default"
+                nz-dropdown
+                [nzDropdownMenu]="menuCheckBillingStatus">
+                <i nz-icon nzType="dollar" nzTheme="outline"></i>
+              </button>
+
+              <nz-dropdown-menu #menuCheckBillingStatus="nzDropdownMenu" nzNoAnimation>
+                <ul nz-menu>
+                  <li
+                    nz-menu-item
+                    routerLink="/admin/billing/check"
+                    [queryParams]="{
+                      id: entity.id,
+                      layananType: LayananType.Siukak,
+                      layananTariffType: LayananTariffType.Evaluation,
+                    }">
+                    <i nz-icon nzType="team" nzTheme="outline"></i>
+                    <span>Cek Billing Peninjauan Lapangan</span>
+                  </li>
+                  <li
+                    nz-menu-item
+                    routerLink="/admin/billing/check"
+                    [queryParams]="{
+                      id: entity.id,
+                      layananType: LayananType.Siukak,
+                      layananTariffType: LayananTariffType.Permit,
+                    }">
+                    <i nz-icon nzType="file-done" nzTheme="outline"></i>
+                    <span>Cek Billing Izin</span>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </ng-container>
+          }
+          @if (!entity.processInstanceKey && entity.lastStatus !== SiukakStatus.Rejected) {
+            <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                [nzTooltipTitle]="entity.lastStatus === SiukakStatus.Revised ? 'Kirim Ulang Permohonan' : 'Kirim Permohonan'"
+                nzTooltipPlacement="top"
+                nzShape="circle"
+                nzType="primary"
+                [disabled]="isSubmitting"
+                (click)="submit(entity)">
+                <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+              </button>
+            </ng-container>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer
+  [nzVisible]="isSidebarVisible"
+  [nzWidth]="400"
+  (nzOnClose)="closeNoteSidebar()"
+  [nzClosable]="false">
+  <app-note-view
+    [id]="selectedEntityId"
+    [getAllFn]="getAllNoteFn"
+    [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

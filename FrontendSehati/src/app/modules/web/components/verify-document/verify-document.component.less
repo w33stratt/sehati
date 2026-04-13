@@ -1,0 +1,88 @@
+@import "src/styles/variables.less";
+
+:host {
+  background-color: #E7F8FF;
+  display: block;
+}
+
+.ornament {
+  overflow: hidden;
+
+  &_item {
+    background-image: none;
+    
+    @media (min-width: 768px) {
+      background-image: url('/assets/images/component-ornament/circle-dot-ornament.webp');
+      background-repeat: no-repeat;
+      background-position: 100% 5%; 
+      }
+  }
+}
+
+.djpl-documents {
+  .block-sm();
+
+  &_title {
+    text-align: center;
+    h3 {
+      .heading-font(clamp(@fs-xl, 3.5vw, @fs-xxxxl), @fw-semi-bold, 20px);
+    }
+  }
+
+  &_description {
+    margin: auto;
+    max-width: 890px;
+    text-align: center;
+    margin-bottom: @space-xxl;
+  }
+
+  &_upload {
+    margin-bottom: @space-xxl;
+  }
+
+  &_disclaimer {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 700px;
+    text-align: center;
+
+    h6 {
+      .heading-font(@fs-h6, @fw-medium, 20px);
+
+      span {
+        font-weight: @fw-bold;
+      }
+    }
+  }
+}
+
+.call-to-action {
+  background: linear-gradient(180deg, #0C123C 0%, #5222A2 100%);
+  padding: 150px 250px;
+}
+
+.content-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  img {
+    width: 272px;
+    height: auto;
+  }
+  
+}
+
+.section-content {
+  &_title {
+    h2 {
+      color: white;
+    }
+  }
+
+  &_title {
+    p {
+      color: white;
+    }
+  }
+}

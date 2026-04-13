@@ -1,0 +1,51 @@
+<!-- <nz-result *ngIf="hasEmptyRole" nzStatus="warning" [nzTitle]="titleTpl">
+  <ng-template #titleTpl>
+    <ng-container *ngIf="hasEmptyRole">
+      Anda belum memiliki peran dalam aplikasi Maritim Hub
+    </ng-container>
+    <ng-container *ngIf="!hasEmptyRole">
+      Anda tidak diperbolehkan mengakses halaman ini
+    </ng-container>
+  </ng-template>
+  <div nz-result-extra>
+    <button nz-button nzType="primary">Go Console</button>
+  </div>
+</nz-result> -->
+
+<div class="container" [style]="'height: 100%'">
+  <div class="center-container">
+    <div class="row-container-content">
+      <div class="column-content">
+        <!-- Title -->
+        <div class="column-content__title" *ngIf="hasEmptyRole">
+          Oops! Belum Ada Peran
+        </div>
+        <div class="column-content__title" *ngIf="!hasEmptyRole">
+          Oops! Anda Belum Memiliki Akses
+        </div>
+
+        <!-- Description -->
+        <div class="column-content__description" *ngIf="hasEmptyRole">
+          Anda belum memiliki peran dalam aplikasi Maritim Hub.
+        </div>
+        <div class="column-content__description" *ngIf="!hasEmptyRole">
+          Anda tidak diperbolehkan mengakses halaman ini.
+        </div>
+
+        <!-- Button -->
+        <div class="column-content__container-button">
+          <button nz-button nzType="primary" nzSize="large" nzGhost="true" (click)="logout()">Halaman Utama</button>
+          
+          <a href="https://wa.me/6282140067986" target="_blank">
+            <button nz-button nzType="primary" nzSize="large" nzGhost="true">
+              Hubungi Via WhatsApp
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <img class="row-container-content__img" src="assets/images/bombang/bombang-unauthorized.webp"
+        alt="bombang-unauthorized">
+    </div>
+  </div>
+</div>

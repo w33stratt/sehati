@@ -1,0 +1,262 @@
+<div class="wrapper">
+  <ul nz-menu nzMode="inline" nzTheme="dark" [nzInlineCollapsed]="isCollapsed" nzSelectable="false">
+    <!-- <li nz-menu-item> -->
+    <div class="sidebar-logo" routerLink="/layanan/home">
+      <img src="assets/images/logo-kemenhub.webp" alt="logo" width="24" height="30" />
+      <h4>Maritimhub Traffic</h4>
+    </div>
+    <!-- </li> -->
+  </ul>
+
+  <!-- {{ filterForm.value | json }} -->
+
+  <form [formGroup]="filterForm">
+    <ul nz-menu nzMode="inline" nzTheme="dark" [nzInlineCollapsed]="isCollapsed" nzSelectable="false"
+      [style]="'overflow-y: auto; height: 100vh'">
+      <!-- peta -->
+      <li nz-submenu nzTitle="Map" nzIcon="ng-zorro:map">
+        <ul>
+          <nz-radio-group formControlName="mapType">
+            @for (
+            tileLayerOptionEntry of tileLayerOptions.entries();
+            track tileLayerOptionEntry[0];
+            let i = $index
+            ) {
+            <li nz-menu-item>
+              <div class="check">
+                <label [style]="'color: #adb5bd'" nz-radio [nzValue]="tileLayerOptionEntry[0]"
+                  (click)="$event.stopPropagation()">
+                  {{ tileLayerOptionEntry[1].name }}
+                </label>
+              </div>
+            </li>
+            }
+          </nz-radio-group>
+        </ul>
+      </li>
+
+      <!-- kapal -->
+      <li nz-submenu nzTitle="Kapal" nzIcon="ng-zorro:vesselFilter">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label nz-checkbox [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Vessel"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Vessel)"
+                [ngModelOptions]="{ standalone: true }" (click)="$event.stopPropagation()">
+                Semua Kapal
+              </label>
+            </div>
+          </li>
+          <ng-container formArrayName="vesselConfigs">
+            <ng-container *ngFor="let vesselConfigForm of vesselConfigFormArray.controls; let i = index">
+              <li nz-menu-item [formGroup]="vesselConfigForm">
+                <div class="check">
+                  <label nz-checkbox formControlName="checked" (click)="$event.stopPropagation()">
+                    <span nz-icon nzType="ng-zorro:vesselFilter"
+                      [style.Color]="'#' + djplVesselConfigs[i].color.toString(16)"></span>
+                    {{ djplVesselConfigs[i].name }}
+                  </label>
+                </div>
+              </li>
+            </ng-container>
+          </ng-container>
+        </ul>
+      </li>
+
+      <!-- pelabuhan -->
+      <li nz-submenu nzTitle="Pelabuhan" nzIcon="ng-zorro:port">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label
+                nz-checkbox
+                [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Port"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Port)"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                <span nz-icon nzType="ng-zorro:port" [style]="'color: #FFF8BD;'"></span>                
+                UMUM
+              </label>
+            </div>
+          </li>
+          <!-- <ng-container formArrayName="portConfigs">
+            <ng-container *ngFor="let portConfigForm of portConfigFormArray.controls; let j = index">
+              <li nz-menu-item [formGroup]="portConfigForm">
+                <div class="check">
+                  <label nz-checkbox formControlName="checked" (click)="$event.stopPropagation()">
+                    <span nz-icon nzType="ng-zorro:port"
+                      [style.Color]="'#' + djplPortConfigs[j].color.toString(16)"></span>
+                    {{ djplPortConfigs[j].label }}
+                  </label>
+                </div>
+              </li>
+            </ng-container>
+          </ng-container> -->
+          <li nz-menu-item>
+            <div class="check">
+              <label
+                nz-checkbox
+                [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Tersus"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Tersus)"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                <span nz-icon nzType="ng-zorro:tersus" [style]="'color: #FFA985;'"></span>
+                TERSUS
+              </label>
+            </div>
+          </li>
+          <li nz-menu-item>
+            <div class="check">
+              <label
+                nz-checkbox
+                [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Tuks"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Tuks)"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                <span nz-icon nzType="ng-zorro:tuks" [style]="'color: #A9DFBF;'"></span>
+                TUKS
+              </label>
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <!-- tersus -->
+      <!-- <li nz-submenu nzTitle="Tersus" nzIcon="ng-zorro:tersus">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label
+                nz-checkbox
+                [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Tersus"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Tersus)"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                <span nz-icon nzType="ng-zorro:tersus" [style]="'color: #FFA985;'"></span>
+                TERSUS
+              </label>
+            </div>
+          </li>
+        </ul>
+      </li> -->
+
+      <!-- tuks -->
+      <!-- <li nz-submenu nzTitle="TUKS" nzIcon="ng-zorro:tuks">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label
+                nz-checkbox
+                [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Tuks"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Tuks)"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                <span nz-icon nzType="ng-zorro:tuks" [style]="'color: #A9DFBF;'"></span>
+                TUKS
+              </label>
+            </div>
+          </li>
+        </ul>
+      </li> -->
+
+      <!-- UPT -->
+      <li nz-submenu nzTitle="UPT" nzIcon="bank">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label nz-checkbox [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Upt"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Upt)" [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                Semua UPT
+              </label>
+            </div>
+          </li>
+          <ng-container formArrayName="uptConfigs">
+            <ng-container *ngFor="let uptConfigForm of uptConfigFormArray.controls; let j = index">
+              <li nz-menu-item [formGroup]="uptConfigForm">
+                <div class="check">
+                  <label nz-checkbox formControlName="checked" (click)="$event.stopPropagation()">
+                    <span nz-icon nzType="bank" [style.Color]="'#' + djplUptConfigs[j].color.toString(16)"></span>
+                    {{ djplUptConfigs[j].label }}
+                  </label>
+                </div>
+              </li>
+            </ng-container>
+          </ng-container>
+        </ul>
+      </li>
+
+      <!-- SBNP -->
+      <li nz-submenu nzTitle="SBNP" nzIcon="alert">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label nz-checkbox [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Sbnp"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Sbnp)"
+                [ngModelOptions]="{ standalone: true }" (click)="$event.stopPropagation()">
+                Semua SBNP
+              </label>
+            </div>
+          </li>
+          <ng-container formArrayName="sbnpConfigs">
+            <ng-container *ngFor="let sbnpConfigForm of sbnpConfigFormArray.controls; let j = index">
+              <li nz-menu-item [formGroup]="sbnpConfigForm">
+                <div class="check">
+                  <label nz-checkbox formControlName="checked" (click)="$event.stopPropagation()">
+                    <img [src]="djplSbnpConfigs[j].iconUrl" width="24" height="24" alt="" />
+                    {{ djplSbnpConfigs[j].label }}
+                  </label>
+                </div>
+              </li>
+            </ng-container>
+          </ng-container>
+        </ul>
+      </li>
+
+      <!-- ALKI -->
+      <li nz-submenu nzTitle="ALKI" nzIcon="node-index">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label nz-checkbox [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Alki"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Alki)"
+                [ngModelOptions]="{ standalone: true }" (click)="$event.stopPropagation()">
+                Garis ALKI
+              </label>
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <!-- ZEE -->
+      <li nz-submenu nzTitle="ZEE" nzIcon="global">
+        <ul>
+          <li nz-menu-item>
+            <div class="check">
+              <label nz-checkbox [ngModel]="f.showAll.value | hasFlag: MapDashboardType.Zee"
+                (ngModelChange)="onShowAllChecked($event, MapDashboardType.Zee)" [ngModelOptions]="{ standalone: true }"
+                (click)="$event.stopPropagation()">
+                ZEE
+              </label>
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <li nz-menu-item (click)="resetMapPosition()">
+        <span nz-icon nzType="undo" nz-tooltip nzTooltipTitle="Reset Posisi"></span>
+        <span>Reset Posisi</span>
+      </li>
+
+      <li nz-menu-item routerLink="/layanan/home">
+        <span nz-icon nzType="home" nz-tooltip nzTooltipTitle="Kembali ke layanan"></span>
+        <span>Kembali ke layanan</span>
+      </li>
+
+      <li nz-menu-item (click)="isCollapsed = !isCollapsed">
+        <span nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></span>
+        <span>Sembunyikan</span>
+      </li>
+    </ul>
+  </form>
+</div>

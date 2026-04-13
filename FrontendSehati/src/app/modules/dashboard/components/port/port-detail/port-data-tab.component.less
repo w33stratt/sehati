@@ -1,0 +1,53 @@
+@import "src/styles/variables.less";
+
+.content {
+    &-body {
+        &_item {
+            .list-item {
+                border-bottom: 1px solid #C0C7CD;
+                margin-bottom: 8px;
+                padding-bottom: 6px;
+
+                .text {
+                    color: @grey-600;
+                    margin-bottom: 4px;
+                    font-size: @fs-sm;
+                }
+                .text-value {
+                    font-size: @fs-sm;
+                    font-weight: @fw-semi-bold;
+                }
+            }
+        }
+    }
+}
+
+.card-content-detail {
+    border-radius: 8px;
+}
+
+
+.small-card-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: flex-start;
+}
+
+.small-card {
+    &_item {
+        padding: @space-sm;
+        margin-bottom: @space-sm;
+        border-radius: 8px;
+        background-color: #5F5A7D;;
+        color: @white;
+        .title {
+            font-size: @fs-sm;
+            margin-bottom: @space-sm;
+        }
+        .value {
+            font-size: @fs-xl;
+        }
+    }
+}

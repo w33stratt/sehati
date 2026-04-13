@@ -1,0 +1,567 @@
+<form nz-form [formGroup]="tuksForm" nzLayout="vertical">
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Permit">
+    <h3 nz-typography>Data Izin</h3>
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="number">Nomor Permohonan</nz-form-label>
+      <nz-form-control [nzErrorTip]="numberError">
+        <input type="text" nz-input formControlName="number" />
+        <ng-template #numberError let-control>
+          <ng-container *ngIf="control.errors.required">Nomor permohonan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="permitNumber">Nomor Izin</nz-form-label>
+      <nz-form-control [nzErrorTip]="permitNumberError">
+        <input type="text" nz-input formControlName="permitNumber" />
+        <ng-template #permitNumberError let-control>
+          <ng-container *ngIf="control.errors.required">Nomor izin diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="permitDate">Tanggal Izin</nz-form-label>
+      <nz-form-control [nzErrorTip]="permitDateError">
+        <nz-date-picker [style]="'width: 100%'" formControlName="permitDate" nzFormat="dd MMMM yyyy"></nz-date-picker>
+        <ng-template #permitDateError let-control>
+          <ng-container *ngIf="control.errors.required">Tanggal izin diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="permitExpiredDate">
+        Tanggal Berlaku Sampai Izin
+      </nz-form-label>
+      <nz-form-control [nzErrorTip]="permitExpiredDateError">
+        <nz-date-picker [style]="'width: 100%'" formControlName="permitExpiredDate"
+          nzFormat="dd MMMM yyyy"></nz-date-picker>
+        <ng-template #permitExpiredDateError let-control>
+          <ng-container *ngIf="control.errors.required">
+            Tanggal berlaku sampai izin diperlukan
+          </ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.Port) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.Dock) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.BreakWaterArea) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.TechnicalData) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.SbnpFacilities) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.Facilities)
+    ">
+    <h3 nz-typography>Data Teknis</h3>
+    <nz-form-item *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Port">
+      <nz-form-label nzRequired nzFor="fkPortId">Pelabuhan Umum</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkPortIdError">
+        <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortId"
+          nzPlaceHolder="Cari Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchPort($event)">
+          <nz-option *ngFor="let port of ports" [nzValue]="port.id"
+            [nzLabel]="port.code == '000' ? port.name : port.name + ' (' + port.code + ') ' + ' - ' + port.region.name + ' - ' + port.region.parent?.name">
+          </nz-option>
+        </nz-select>
+        <ng-template #fkPortIdError let-control>
+          <ng-container *ngIf="control.errors.required">Pelabuhan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Port">
+      <nz-form-label nzFor="fkTerminalId">Terminal Umum</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkTerminalIdError">
+        <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkTerminalId"
+          nzPlaceHolder="Cari Terminal (min 3 huruf)" (nzOnSearch)="onSearchTerminal($event)">
+          <nz-option *ngFor="let terminal of terminals" [nzValue]="terminal.id" [nzLabel]="terminal.name"></nz-option>
+        </nz-select>
+        <ng-template #fkTerminalIdError let-control>
+          <ng-container *ngIf="control.errors.required">Terminal diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="form-spacing" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Dock">
+      <nz-form-control>
+        <app-dock-list title="Dermaga" nzInput [docks]="t.docks.value"
+          (dockChange)="onDocksChange($event)"></app-dock-list>
+        <nz-alert *ngIf="t.tuksDocks.touched && t.tuksDocks.errors?.minLength" nzType="error"
+          nzMessage="Dermaga diperlukan" nzShowIcon></nz-alert>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-collapse class="breakwater-collapse" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.BreakWaterArea">
+      <nz-collapse-panel [nzHeader]="breakWaterHeaderTpl" [nzActive]="t.breakWaterSize.value">
+        <ng-template #breakWaterHeaderTpl>
+          <strong>Form Breakwater (Wajib diisi jika ada)</strong>
+        </ng-template>
+        <nz-form-item>
+          <nz-form-label nzFor="breakWaterSize">Ukuran Breakwater</nz-form-label>
+          <nz-form-control [nzErrorTip]="breakWaterSizeError">
+            <input type="text" nz-input placeholder="130x50m" formControlName="breakWaterSize" />
+            <ng-template #breakWaterSizeError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Ukuran breakwater diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label nzFor="breakWaterConstruction">Konstruksi Breakwater</nz-form-label>
+          <nz-form-control [nzErrorTip]="breakWaterConstructionError">
+            <input type="text" nz-input placeholder="Beton" formControlName="breakWaterConstruction" />
+            <ng-template #breakWaterConstructionError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Konstruksi breakwater diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="form-spacing">
+          <nz-form-control>
+            <app-coordinate-list title="Titik Koordinat Breakwater Area" [coordinates]="t.breakWaterCoordinates.value"
+              (coordinatesChange)="onBreakWaterCoordinatesChange($event)"></app-coordinate-list>
+            <nz-alert *ngIf="t.breakWaterCoordinates.touched && t.breakWaterCoordinates.errors?.minLength"
+              nzType="error" nzMessage="Titik koordinat breakwater area diperlukan (min 4)" nzShowIcon></nz-alert>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-collapse-panel>
+    </nz-collapse>
+
+    <div *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.TechnicalData">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <div>
+            <nz-form-item>
+              <nz-form-label nzLabelAlign="left" nzRequired nzFor="poolSize">
+                Luas Kolam (m²)
+              </nz-form-label>
+              <nz-form-control [nzErrorTip]="poolSizeError">
+                <nz-input-number [style]="'width: 100%'" formControlName="poolSize" [nzMin]="0"></nz-input-number>
+                <ng-template #poolSizeError let-control>
+                  <ng-container *ngIf="control.errors.required">Luas kolam diperlukan</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="poolDepth">
+              Kedalaman Kolam (m LWS)
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="poolDepthError">
+              <nz-input-number [style]="'width: 100%'" formControlName="poolDepth" nz-input
+                placeholder="-150"></nz-input-number>
+              <ng-template #poolDepthError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Kedalaman kolam diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="channelLength">
+              Panjang Alur (km)
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="channelLengthError">
+              <nz-input-number [style]="'width: 100%'" formControlName="channelLength" [nzMin]="0"></nz-input-number>
+              <ng-template #channelLengthError let-control>
+                <ng-container *ngIf="control.errors.required">Panjang alur diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="channelWidth">
+              Lebar Alur (m)
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="channelWidthError">
+              <nz-input-number [style]="'width: 100%'" formControlName="channelWidth" [nzMin]="0"></nz-input-number>
+              <ng-template #channelWidthError let-control>
+                <ng-container *ngIf="control.errors.required">Lebar alur diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="channelDepth">
+              Kedalaman Alur (m LWS)
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="channelDepthError">
+              <nz-input-number [style]="'width: 100%'" formControlName="channelDepth" placeholder="-150"></nz-input-number>
+              <ng-template #channelDepthError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Kedalaman alur diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="distanceFromProject">
+              Jarak lokasi usaha ke Pelabuhan Umum
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="distanceFromProjectError">
+              <nz-input-number [style]="'width: 100%'" formControlName="distanceFromProject" [nzMin]="0"></nz-input-number>
+              <ng-template #distanceFromProjectError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Jarak lokasi usaha ke Pelabuhan Umum diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- TODO: DON'T DELETE WITHOUT AUTHORIZATION! -->
+      <!-- <nz-form-item>
+        <nz-form-control>
+          <app-string-data-list [data]="t.otherTechnicalData.value" [title]="'Keterangan Data Teknis Lainnya'"
+            [rows]="3" (dataChange)="onOtherTechnicalDataChange($event)" [isRequired]="false"></app-string-data-list>
+        </nz-form-control>
+      </nz-form-item> -->
+    </div>
+
+    <nz-form-item class="form-spacing" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.SbnpFacilities">
+      <nz-form-control>
+        <app-string-data-list [data]="t.sbnpFacilities.value" [title]="'Fasilitas SBNP'"
+          (dataChange)="onSbnpFacilitiesChange($event)"></app-string-data-list>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="form-spacing" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Facilities">
+      <nz-form-control>
+        <app-string-data-list [data]="t.facilities.value" [title]="'Fasilitas Lainnya'"
+          (dataChange)="onFacilitiesChange($event)"></app-string-data-list>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.TuksLocation">
+    <h3 nz-typography>Lokasi Tuks</h3>
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkRegionId">Daerah Lokasi Tuks</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkRegionIdError">
+        <nz-select nzShowSearch nzAllowClear nzServerSearch formControlName="fkRegionId"
+          nzPlaceHolder="Cari Daerah (min 3 huruf)" (nzOnSearch)="onSearchRegion($event)">
+          <nz-option [nzValue]="region.id" [nzLabel]="
+              region.id === '00.00.00.0000'
+                ? region?.name
+                : region?.name +
+                  ' - ' +
+                  region?.parent?.name +
+                  ' - ' +
+                  region?.parent?.parent?.name +
+                  ' - ' +
+                  region?.parent?.parent?.parent?.name
+            " *ngFor="let region of regions"></nz-option>
+        </nz-select>
+        <ng-template #fkRegionIdError let-control>
+          <ng-container *ngIf="control.errors.required">Daerah diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="address">Alamat</nz-form-label>
+      <nz-form-control [nzErrorTip]="addressError">
+        <textarea rows="2" nz-input formControlName="address"></textarea>
+        <ng-template #addressError let-control>
+          <ng-container *ngIf="control.errors.required">Alamat diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.ProjectLocation">
+    <h3 nz-typography>Lokasi Kegiatan Usaha</h3>
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkProjectRegionId">
+        Daerah Lokasi Kegiatan Usaha
+      </nz-form-label>
+      <nz-form-control [nzErrorTip]="fkProjectRegionIdError">
+        <nz-select nzShowSearch nzAllowClear nzServerSearch formControlName="fkProjectRegionId"
+          nzPlaceHolder="Cari Daerah (min 3 huruf)" (nzOnSearch)="onSearchProjectRegion($event)">
+          <nz-option [nzValue]="region.id" [nzLabel]="
+              region?.name +
+              ' - ' +
+              region?.parent?.name +
+              ' - ' +
+              region?.parent?.parent?.name +
+              ' - ' +
+              region?.parent?.parent?.parent?.name
+            " *ngFor="let region of projectRegions"></nz-option>
+        </nz-select>
+        <ng-template #fkProjectRegionIdError let-control>
+          <ng-container *ngIf="control.errors.required">
+            Daerah lokasi kegiatan usaha diperlukan
+          </ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="projectAddress">Alamat</nz-form-label>
+      <nz-form-control [nzErrorTip]="projectAddressError">
+        <textarea rows="2" nz-input formControlName="projectAddress"></textarea>
+        <ng-template #projectAddressError let-control>
+          <ng-container *ngIf="control.errors.required">Alamat diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Kbli">
+    <h3 nz-typography>Data KBLI</h3>
+    <nz-form-item>
+      <nz-form-control>
+        <app-kbli-picker-list title="KBLI" nzInput [kblis]="t.kblis.value"
+          (kbliChange)="onKblisChange($event)"></app-kbli-picker-list>
+        <nz-alert *ngIf="t.tuksKblis.touched && t.tuksKblis.errors?.minLength" nzType="error"
+          nzMessage="Data KBLI diperlukan" nzShowIcon></nz-alert>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.TuksPlan">
+    <h3 nz-typography>Rencana Terminal Untuk Kepentingan Sendiri</h3>
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="distanceToPort">Jarak Ke Pelabuhan Umum (km)</nz-form-label>
+      <nz-form-control [nzErrorTip]="distanceToPortError">
+        <nz-input-number [style]="'width: 100%'" formControlName="distanceToPort" [nzMin]="0"></nz-input-number>
+        <ng-template #distanceToPortError let-control>
+          <ng-container *ngIf="control.errors.required">
+            Jarak ke pelabuhan umum diperlukan
+          </ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="northBorder">Batas Tuks Sebelah Utara</nz-form-label>
+          <nz-form-control [nzErrorTip]="northBorderError">
+            <input type="text" nz-input placeholder="Gedung A, Sungai B" formControlName="northBorder" />
+            <ng-template #northBorderError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Batas tuks sebelah utara diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="westBorder">Batas Tuks Sebelah Barat</nz-form-label>
+          <nz-form-control [nzErrorTip]="westBorderError">
+            <input type="text" nz-input placeholder="Gedung A, Sungai B" formControlName="westBorder" />
+            <ng-template #westBorderError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Batas tuks sebelah barat diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="southBorder">Batas Tuks Sebelah Selatan</nz-form-label>
+          <nz-form-control [nzErrorTip]="southBorderError">
+            <input type="text" nz-input placeholder="Gedung A, Sungai B" formControlName="southBorder" />
+            <ng-template #southBorderError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Batas tuks sebelah selatan diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="eastBorder">Batas Tuks Sebelah Timur</nz-form-label>
+          <nz-form-control [nzErrorTip]="eastBorderError">
+            <input type="text" nz-input placeholder="Gedung A, Sungai B" formControlName="eastBorder" />
+            <ng-template #eastBorderError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Batas tuks sebelah timur diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.NearestTuks">
+    <h3 nz-typography>
+      Terminal Untuk Kepentingan Sendiri Komoditas Sejenis Terdekat (Wajib diisi jika ada)
+    </h3>
+    <div nz-flex nzJustify="start" [style]="'width: 100%'" [nzGap]="8">
+      <div>
+        <p>Ada</p>
+      </div>
+      <div>
+        <nz-switch [ngModel]="tuksForm.get('nearestSimilarCommodityTuksCompany').value !== 'TIDAK ADA'"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="updateIsSimiliarCommodityValidators($event)"></nz-switch>
+      </div>
+    </div>
+
+    <div *ngIf="tuksForm.get('nearestSimilarCommodityTuksCompany').value !== 'TIDAK ADA'">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="nearestSimilarCommodityTuksCompany">
+          Nama Perusahaan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="nearestSimilarCommodityTuksCompanyError">
+          <input type="text" nz-input formControlName="nearestSimilarCommodityTuksCompany" />
+        </nz-form-control>
+        <ng-template #nearestSimilarCommodityTuksCompanyError let-control>
+          <ng-container *ngIf="control.errors.required">Nama perusahaan wajib diisi</ng-container>
+        </ng-template>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="nearestSimilarCommodityTuksDistance">
+          Jarak (km)
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="nearestSimilarCommodityTuksDistanceError">
+          <nz-input-number [style]="'width: 100%'" formControlName="nearestSimilarCommodityTuksDistance"
+            [nzMin]="0"></nz-input-number>
+        </nz-form-control>
+        <ng-template #nearestSimilarCommodityTuksDistanceError let-control>
+          <ng-container *ngIf="control.errors.required">Jarak wajib diisi</ng-container>
+        </ng-template>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.NearestTuks">
+    <h3 nz-typography>
+      Terminal Untuk Kepentingan Sendiri Untuk Melayani Kepentingan Umum Terdekat (Wajib diisi jika
+      ada)
+    </h3>
+
+    <div nz-flex nzJustify="start" [style]="'width: 100%'" [nzGap]="8">
+      <div>
+        <p>Ada</p>
+      </div>
+      <div>
+        <nz-switch [ngModel]="tuksForm.get('nearestPublicInterestTuksCompany').value !== 'TIDAK ADA'"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="updateIsPublicInterestValidators($event)"></nz-switch>
+      </div>
+    </div>
+
+    <div *ngIf="tuksForm.get('nearestPublicInterestTuksCompany').value !== 'TIDAK ADA'">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="nearestPublicInterestTuksCompany">
+          Nama Perusahaan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="nearestPublicInterestTuksCompanyError">
+          <input type="text" nz-input formControlName="nearestPublicInterestTuksCompany" />
+        </nz-form-control>
+        <ng-template #nearestPublicInterestTuksCompanyError let-control>
+          <ng-container *ngIf="control.errors.required">Nama perusahaan wajib diisi</ng-container>
+        </ng-template>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="nearestPublicInterestTuksDistance">
+          Jarak (km)
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="nearestPublicInterestTuksDistanceError">
+          <nz-input-number [style]="'width: 100%'" formControlName="nearestPublicInterestTuksDistance"
+            [nzMin]="0"></nz-input-number>
+        </nz-form-control>
+        <ng-template #nearestPublicInterestTuksDistanceError let-control>
+          <ng-container *ngIf="control.errors.required">Jarak wajib diisi</ng-container>
+        </ng-template>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="section-form-margin" *ngIf="
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.PortAuthority) ||
+      (tuksEnabledProperty | hasFlag: TuksEnabledProperty.NavigationDistrict)
+    ">
+    <h3 nz-typography>Penyelenggara Pelabuhan dan Distrik Navigasi</h3>
+    <nz-form-item *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.PortAuthority">
+      <nz-form-label nzRequired nzFor="fkPortAuthorityId">Penyelenggara Pelabuhan</nz-form-label>
+
+      <nz-form-control [nzErrorTip]="fkPortAuthorityIdError">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkPortAuthorityId" nzAllowClear
+          nzPlaceHolder="Cari Penyelenggara Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchPortAuthority($event)">
+          <nz-option [nzValue]="portAuthority.id" [nzLabel]="portAuthority.name"
+            *ngFor="let portAuthority of portAuthorities"></nz-option>
+        </nz-select>
+        <ng-template #fkPortAuthorityIdError let-control>
+          <ng-container *ngIf="control.errors.required">
+            Penyelanggara pelabuhan diperlukan
+          </ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.NavigationDistrict">
+      <nz-form-label nzRequired nzFor="fkNavigationDistrictId">Distrik Navigasi</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkNavigationDistrictIdError">
+        <nz-select nzShowSearch nzAllowClear formControlName="fkNavigationDistrictId"
+          nzPlaceHolder="Pilih Distrik Navigasi" (nzOnSearch)="onSearchNavigationDistrict($event)">
+          <nz-option [nzValue]="navigationDistrict.id" [nzLabel]="navigationDistrict.name"
+            *ngFor="let navigationDistrict of navigationDistricts"></nz-option>
+        </nz-select>
+        <ng-template #fkNavigationDistrictIdError let-control>
+          <ng-container *ngIf="control.errors.required">Distrik navigasi diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div class="section-form-margin" *ngIf="tuksEnabledProperty | hasFlag: TuksEnabledProperty.Document">
+    <h3 nz-typography>Dokumen Persyaratan Tuks</h3>
+    <ng-container>
+      <div>
+        @for (config of uploadConfigurations; track config.id) {
+        <nz-form-item>
+          <nz-form-control>
+            <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"
+              (documentAdd)="onDocumentAdd($event)" (documentRemove)="onDocumentRemove($event)"
+              (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+          </nz-form-control>
+        </nz-form-item>
+        }
+      </div>
+      <nz-alert *ngIf="t.documents.touched && t.documents.errors?.missing" nzType="error" [nzDescription]="descTemplate"
+        nzMessage="Harap lengkapi dokumen" nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of t.documents.errors.missing.types">{{type | getDocumentTitle:uploadConfigurations}}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </div>
+</form>

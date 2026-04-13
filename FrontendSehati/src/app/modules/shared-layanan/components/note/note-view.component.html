@@ -1,0 +1,27 @@
+<div class="title">
+  <h5 nz-typography>Catatan</h5>
+</div>
+<div [style]="'overflow: auto; height: 75vh;'">
+  <nz-list [nzItemLayout]="'horizontal'" [nzLoading]="isLoading" [nzDataSource]="notes" [nzRenderItem]="itemTemplate">
+    <ng-template #itemTemplate let-item>
+      <app-note-message [message]="item"></app-note-message>
+    </ng-template>
+  </nz-list>
+</div>
+
+<nz-comment class="comment-bottom" *exceptRole="[SehatiRole.Company]">
+  <nz-comment-content>
+    <nz-form nz-form [formGroup]="form">
+      <nz-form-item class="comment-form">
+        <nz-form-control>
+          <textarea [style]="'border-radius: 8px;'" nz-input nz-input-rows="2" formControlName="note"
+            (keydown)="handleKeyDown($event)"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+      <div>
+        <button nz-button nzBlock nzType="primary" nzShape="round" (click)="onSubmit()">
+          <span nz-icon nzType="send" nzTheme="outline"></span> Kirim</button>
+      </div>
+    </nz-form>
+  </nz-comment-content>
+</nz-comment>

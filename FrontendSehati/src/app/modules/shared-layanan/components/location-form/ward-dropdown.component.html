@@ -1,0 +1,16 @@
+<nz-select
+    nzShowSearch
+    nzServerSearch
+    [nzDisabled]="disabled"
+    [(ngModel)]="data"
+    (ngModelChange)="onModelChange($event)"
+    nzPlaceHolder="Pilih Kelurahan/Desa"
+    (nzOnSearch)="onSearchRegion($event)"
+    [style]="'width: 100%;'"
+>
+    <nz-option 
+        [nzValue]="region"
+        [nzLabel]="region.name"
+        *ngFor="let region of regions"
+    />
+</nz-select>

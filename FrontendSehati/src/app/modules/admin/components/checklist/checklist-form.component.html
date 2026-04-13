@@ -1,0 +1,89 @@
+<div class="container-form">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="key"
+        >Key</nz-form-label
+      >
+      <nz-form-control [nzErrorTip]="keyError">
+        <input type="text" nz-input formControlName="key" />
+        <ng-template #keyError let-control>
+          <ng-container *ngIf="control.errors.required"
+            >Key diperlukan</ng-container
+          >
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="label"
+        >Label</nz-form-label
+      >
+      <nz-form-control [nzErrorTip]="labelError">
+        <input type="text" nz-input formControlName="label" />
+        <ng-template #labelError let-control>
+          <ng-container *ngIf="control.errors.required"
+            >Label diperlukan</ng-container
+          >
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="type"
+        >Tipe Layanan</nz-form-label
+      >
+      <nz-form-control [nzErrorTip]="typeError">
+        <nz-select formControlName="type" nzPlaceHolder="Pilih Tipe Layanan">
+          <nz-option
+            *ngFor="let layananTypeConfig of layananTypeConfigs"
+            [nzValue]="layananTypeConfig.value"
+            [nzLabel]="layananTypeConfig.label"
+          ></nz-option>
+        </nz-select>
+
+        <ng-template #typeError let-control>
+          <ng-container *ngIf="control.errors.required"
+            >Tipe Layanan diperlukan</ng-container
+          >
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="order"
+        >Urutan</nz-form-label
+      >
+      <nz-form-control [nzErrorTip]="orderError">
+        <input type="text" nz-input formControlName="order" />
+        <ng-template #orderError let-control>
+          <ng-container *ngIf="control.errors.required"
+            >Urutan diperlukan</ng-container
+          >
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-item>
+      <nz-form-control>
+        <div class="flex-hero-right">
+          <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="back()">
+              Kembali
+            </button>
+            <button
+              *nzSpaceItem
+              nz-button
+              nzType="primary"
+              [disabled]="isSubmitting"
+              (click)="onSubmit()"
+            >
+              Simpan
+            </button>
+          </nz-space>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

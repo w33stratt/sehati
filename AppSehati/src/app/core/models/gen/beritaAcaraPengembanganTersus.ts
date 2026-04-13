@@ -1,0 +1,45 @@
+﻿import { BeritaAcaraPengembanganTersusStatus } from './beritaAcaraPengembanganTersusStatus';
+import { Company } from './company';
+import { Tersus } from './tersus';
+import { BeritaAcaraPengembanganTersusDocument } from './beritaAcaraPengembanganTersusDocument';
+import { BeritaAcaraPengembanganTersusTransaction } from './beritaAcaraPengembanganTersusTransaction';
+import { BeritaAcaraPengembanganTersusAuditor } from './beritaAcaraPengembanganTersusAuditor';
+import { BeritaAcaraPengembanganTersusNote } from './beritaAcaraPengembanganTersusNote';
+import { BeritaAcaraPengembanganTersusEsignLog } from './beritaAcaraPengembanganTersusEsignLog';
+import { BeritaAcaraPengembanganTersusChecklist } from './beritaAcaraPengembanganTersusChecklist';
+import { PengembanganTersus } from './pengembanganTersus';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPengembanganTersus extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    navigationDistrictPermitNumber?: string;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPengembanganTersusStatus;
+    companyRepresentatives?: string[];
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    navigationDistrictConclusions?: string[];
+    portAuthorityConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tersus?: Tersus;
+    fkTersusId?: number | null;
+    sourceTersus?: Tersus;
+    fkSourceTersusId?: number | null;
+    documents?: BeritaAcaraPengembanganTersusDocument[];
+    transactions?: BeritaAcaraPengembanganTersusTransaction[];
+    auditors?: BeritaAcaraPengembanganTersusAuditor[];
+    notes?: BeritaAcaraPengembanganTersusNote[];
+    esignLogs?: BeritaAcaraPengembanganTersusEsignLog[];
+    checklists?: BeritaAcaraPengembanganTersusChecklist[];
+    pengembanganTersuses?: PengembanganTersus[];
+}

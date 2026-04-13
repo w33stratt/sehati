@@ -1,0 +1,40 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="type">Jenis Jasa</nz-form-label>
+        <nz-form-control nzErrorTip="Jenis Jasa Diperlukan">
+            <input nz-input formControlName="type" id="type" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="description">Uraian</nz-form-label>
+        <nz-form-control nzErrorTip="Uraian Diperlukan">
+            <input nz-input formControlName="description" id="description" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="quantity">Jumlah</nz-form-label>
+        <nz-form-control nzErrorTip="Jumlah Diperlukan">
+            <input nz-input formControlName="quantity" id="quantity" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="unit">Satuan/Kapasitas</nz-form-label>
+        <nz-form-control nzErrorTip="Satuan/Kapasitas Diperlukan">
+            <input nz-input formControlName="unit" id="unit" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

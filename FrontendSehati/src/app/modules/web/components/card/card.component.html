@@ -1,0 +1,77 @@
+<ng-container *ngIf="templateType === 'default'">
+  <ng-container *ngTemplateOutlet="defaultTemplate"></ng-container>
+</ng-container>
+
+<ng-container *ngIf="templateType === 'template1'">
+  <ng-container *ngTemplateOutlet="template1"></ng-container>
+</ng-container>
+
+<ng-template #defaultTemplate>
+  <div class="card-img">
+    <img src="{{backImg}}" alt="{{title}}">
+    <div class="container-rel">
+      <div class="card-img_header">
+        <div class="card-img_header-title">
+          <h4 nz-typography nzEllipsis [nzEllipsisRows]="2">{{ title }}</h4>
+        </div>
+      </div>
+      <div class="card-img_body mr-5">
+        <div class="card-img_body-description">
+          <p nz-typography nzEllipsis [nzEllipsisRows]="3">{{description}}</p>
+        </div>
+      </div>
+      <div class="card-img_footer" *ngIf="totalService">
+        <p>{{totalService}} Layanan</p>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- <ng-template #defaultTemplate>
+  <div class="card hero-pad" [ngClass]="{'image': backImg, 'no-image': !backImg}"
+    [ngStyle]="backImg ? {'background-image': 'url(' + backImg + ')'} : {}">
+
+    <div class="card_header">
+      <div class="card_header-title">
+        <h4 nz-typography nzEllipsis [nzEllipsisRows]="2">{{ title }}</h4>
+      </div>
+    </div>
+    <div class="card_body">
+      <div class="card_body-description fw-semi-bold">
+        <p nz-typography nzEllipsis [nzEllipsisRows]="3">{{description}}</p>
+      </div>
+    </div>
+    <div class="card_footer" *ngIf="totalService">
+      <p>{{totalService}} Layanan</p>
+    </div>
+  </div>
+</ng-template> -->
+
+<ng-template #template1>
+  <div class="card no-image">
+
+    <div class="card_header">
+      <div class="card_header-category">
+        <nz-tag [nzColor]="categoryColor">{{category}}</nz-tag>
+      </div>
+      <span class="flex-container-row">
+        <div class="card_header-icon icon-bg">
+          <img width="30" height="30" [src]="iconTopLeft" [fallback]="'assets/images/no-image/logo-hub-maritim-gray.svg'">
+        </div>
+        <div class="card_header-title">
+          <h4 nz-typography nzEllipsis [nzEllipsisRows]="2">{{ title }}</h4>
+        </div>
+      </span>
+    </div>
+
+    <div class="card_body">
+      <div class="card_body-description fw-regular">
+        <p nz-typography nzEllipsis [nzEllipsisRows]="3">{{description}}</p>
+      </div>
+    </div>
+
+    <!-- <div class="card_footer">
+      <nz-tag [nzColor]="categoryColor">{{category}}</nz-tag>
+    </div> -->
+</div>
+</ng-template>

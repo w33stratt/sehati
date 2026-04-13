@@ -1,0 +1,42 @@
+<div class="header-container">
+  <h5 nz-typography>Daftar Dokumen Persyaratan {{ service && "- " + service?.name }}</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<app-service-document-list-filter [filter]="query"
+  (filterChange)="onFilterChange($event)"></app-service-document-list-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="serviceDocuments" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th nzColumnKey="title" [nzSortFn]="true">Judul</th>
+      <th nzColumnKey="document.name" [nzSortFn]="true">File</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let serviceDocument of table.data; let i = index">
+      <td>{{ serviceDocument.title }}</td>
+      <td>
+        <a target="_blank" [href]="serverUrl + '/service-document/download/' + serviceDocument.document.url">{{
+          serviceDocument.document.name }}</a>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top"
+            routerLink="/admin/service/{{ serviceDocument.service.id }}/documents/{{serviceDocument.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+            nzTooltipPlacement="top" (click)="confirmDelete(serviceDocument)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

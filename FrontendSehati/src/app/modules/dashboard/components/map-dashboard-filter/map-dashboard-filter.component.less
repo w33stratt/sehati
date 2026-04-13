@@ -1,0 +1,62 @@
+@import "src/styles/variables.less";
+
+.container-filter {
+  border-radius: 8px;
+}
+
+button {
+  margin-bottom: 12px;
+}
+
+.ant-menu.ant-menu-inline-collapsed {
+  width: 62px;
+  height: 100%;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-left: 12px;
+
+  img {
+    width: 32px;
+    height: auto;
+    margin: 12px 4px;
+  }
+}
+
+.ant-checkbox-wrapper {
+  color: @grey-500;
+  font-size: 14px;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+  list-style: none;
+  font-feature-settings: 'tnum';
+  line-height: unset;
+  cursor: pointer;
+}
+
+.sidebar-logo {
+  position: relative;
+  height: 64px;
+  padding-left: 20px;
+  overflow: hidden;
+  line-height: 64px;
+  transition: all .3s;
+  cursor: pointer;
+
+  img {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  h4 {
+    display: inline-block;
+    margin: 0 0 0 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: @fs-md;
+    vertical-align: middle;
+  }
+}

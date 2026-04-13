@@ -1,0 +1,14 @@
+<form [formGroup]="checklistForm">
+  <h3>Verifikasi SBNP</h3>
+  <div formArrayName="sbnpFacilitiesChecklists">
+    <div *ngFor="let checkbox of checkboxesFormArray.controls; let i = index">
+      <div nz-flex nzJustify="start" [style]="'width: 100%'" [nzGap]="8">
+        <div>
+          <p>{{ sbnpFacilities[i] }}</p>
+        </div>
+        <div><nz-switch nzSize="small" [formControlName]="i"></nz-switch></div>
+      </div>
+    </div>
+    <nz-alert *ngIf="!this.isAllChecked" nzType="error" nzMessage="Semua item harus dicek" nzShowIcon></nz-alert>
+  </div>
+</form>

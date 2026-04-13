@@ -1,0 +1,54 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="cargoClassification">Klasifikasi Barang</nz-form-label>
+        <nz-form-control nzErrorTip="Klasifikasi Barang Diperlukan">
+            <nz-select formControlName="cargoClassification" id="cargoClassification">
+                <nz-option [nzValue]="EblankoCargoClassification.LiquidBulk" nzLabel="Curah Basah"></nz-option>
+                <nz-option [nzValue]="EblankoCargoClassification.SolidBulk" nzLabel="Curah Kering"></nz-option>
+                <nz-option [nzValue]="EblankoCargoClassification.Unitized" nzLabel="Unitized"></nz-option>
+                <nz-option [nzValue]="EblankoCargoClassification.FluidBulk" nzLabel="Curah Cair"></nz-option>
+                <nz-option [nzValue]="EblankoCargoClassification.BreakBulk" nzLabel="Break Bulk"></nz-option>
+                <nz-option [nzValue]="EblankoCargoClassification.Pipe" nzLabel="Pipa"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="cargoName">Nama Barang</nz-form-label>
+        <nz-form-control nzErrorTip="Nama Barang Diperlukan">
+            <input nz-input formControlName="cargoName" id="cargoName" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="equipment">Alat Bongkar Barang</nz-form-label>
+        <nz-form-control nzErrorTip="Alat Bongkar Barang Diperlukan">
+            <input nz-input formControlName="equipment" id="equipment" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="cargoQuantity">Jumlah Barang</nz-form-label>
+        <nz-form-control nzErrorTip="Jumlah Barang Diperlukan">
+            <input nz-input formControlName="cargoQuantity" id="cargoQuantity" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="workerQuantity">Jumlah Buruh</nz-form-label>
+        <nz-form-control nzErrorTip="Jumlah Buruh Diperlukan">
+            <input nz-input formControlName="workerQuantity" id="workerQuantity" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

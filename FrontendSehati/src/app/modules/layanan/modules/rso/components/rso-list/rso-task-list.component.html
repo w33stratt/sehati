@@ -1,0 +1,119 @@
+<div class="header-container">
+  <div nz-flex nzGap="middle" nzAlign="flex-start" nzWrap="wrap">
+    <h5 nz-typography [style]="'margin-bottom: 0px'">
+      {{ totalEntities }} Pengajuan
+    </h5>
+  </div>
+</div>
+
+<app-rso-list-filter [filter]="query" (filterChange)="onFilterChange($event)" />
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="50px"></th>
+      <th nzWidth="180px" nzColumnKey="number" [nzSortFn]="true">
+        Nomor Permohonan
+      </th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzWidth="180px" nzColumnKey="lastStatus" nzAlign="center">Status</th>
+      <th nzWidth="230px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td nzAlign="center" nzWidth="50px">
+        <div class="circle"
+          [class]="(entity.submissionDate | layananTaskColorTranslate: LayananType.Rso)?.split(' ')[0]"></div>
+        <div>{{ (entity.submissionDate | layananTaskColorTranslate: LayananType.Rso)?.split(' ').slice(1).join(' ') }}
+        </div>
+      </td>
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? ".." + (entity.number | slice : -11) : "-" }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.company?.name }}</td>
+      <td>{{ entity.createdAt | date : "dd MMM yyyy HH:mm" : "" : "id" }}</td>
+      <td nzAlign="center">
+        <div class="status" [ngClass]="['status', entity.lastStatus | rsoStatusColor]"
+          (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{ entity.lastStatus | rsoStatusTranslate }}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Preview" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="showPreviewModal(entity)">
+            <i nz-icon nzType="monitor" nzTheme="outline"></i>
+          </a>
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          }
+          @if (task === RsoTask.AssignAuditDate || task === RsoTask.PresentationUpload) {
+          <button *nzSpaceItem nz-button nz-tooltip
+            [nzTooltipTitle]="(task === RsoTask.PresentationUpload ? 'Lihat' : 'Tentukan') + ' Tanggal Presentasi'"
+            nzTooltipPlacement="top" nzShape="circle" [nzType]="entity.auditDate ? 'primary' : 'default'"
+            (click)="showAssignAuditDateModal(entity, task === RsoTask.PresentationUpload)">
+            <i nz-icon nzType="calendar" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="entity.auditDate ? 'false' : 'true'">
+              </nz-badge>
+            </i>
+          </button>
+          }
+          @if (task === RsoTask.PresentationUpload) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unggah Berita Acara Presentasi"
+            nzTooltipPlacement="top" nzShape="circle"
+            [nzType]="entity.documents | rsoDocumentChecker:RsoDocumentType.BeritaAcaraHasilPresentasiCompanyProfile"
+            (click)="showUploadPresentationReport(entity)">
+            <i nz-icon nzType="file" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="!(entity.documents | rsoDocumentChecker:RsoDocumentType.BeritaAcaraHasilPresentasiCompanyProfile)">
+              </nz-badge>
+            </i>
+          </button>
+          }
+
+          @if(task !== RsoTask.AssignAuditDate && task !== RsoTask.PresentationUpload) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Checklist" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="../{{ entity.id }}/checklist">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </a>
+          }
+
+          @if(task === RsoTask.EvaluatorApproval){
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.RsoEvaluator]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+              nzType="default" routerLink="/layanan/rso/{{ entity.id }}" [queryParams]="{ from: task }">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+          </ng-container>
+          }
+
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+            nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

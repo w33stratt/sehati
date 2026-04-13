@@ -1,0 +1,41 @@
+<form nz-form [formGroup]="serviceDocumentForm">
+  <nz-form-item>
+    <nz-form-label [nzLg]="5" [nzMd]="6" [nzSm]="24" nzLabelAlign="left" nzRequired nzFor="name">Judul</nz-form-label>
+    <nz-form-control [nzLg]="8" [nzMd]="12" [nzSm]="24" [nzErrorTip]="titleError">
+      <input nz-input formControlName="title" />
+      <ng-template #titleError let-control>
+        <ng-container *ngIf="control.errors.required">Judul diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label [nzLg]="5" [nzMd]="6" [nzSm]="6" nzLabelAlign="left" nzRequired nzFor="document">
+      Upload Dokumen Persyaratan
+    </nz-form-label>
+    <nz-form-control [nzLg]="12" [nzMd]="24" [nzSm]="24">
+      <ng-container>
+        <nz-upload [nzAccept]="'.xlsx,.pdf,.docx,.pptx,.txt,.jgeg,.jpg,.png'"
+                   [nzFileType]="'image/jpeg,image/png,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain'"
+                   [nzCustomRequest]="uploadServiceDocument" [nzShowUploadList]="false">
+          <button nz-button nzType="default">
+            <i nz-icon nzType="upload"></i>
+            Unggah File
+          </button>
+        </nz-upload>
+      </ng-container>
+      <div>
+        <a *ngIf="f.document.value" (click)="downloadServiceDocument(f.document.value)">
+          {{f.document.value.name}}
+        </a>
+      </div>
+    </nz-form-control>
+  </nz-form-item>
+
+  <div class="space-align-container-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

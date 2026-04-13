@@ -1,0 +1,174 @@
+<div class="container-form">
+  <form nz-form [formGroup]="baForm" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Peninjauan</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="auditPlanDate">
+          Rencana Tanggal Peninjauan Lapangan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="auditPlanDateError">
+          <nz-date-picker [style]="'width: 100%;'" formControlName="auditPlanDate" nzFormat="dd MMMM yyyy"></nz-date-picker>
+          <ng-template #auditPlanDateError let-control>
+            <ng-container *ngIf="control.errors.required">Rencana tanggal peninjauan lapangan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin" *hasRole="[SehatiRole.Administrator]">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkCompanyId">
+          Perusahaan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="fkCompanyIdError">
+          <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+            nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+            <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+            </nz-option>
+          </nz-select>
+          <ng-template #fkCompanyIdError let-control>
+            <ng-container *ngIf="control.errors.required">Perusahaan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+    </div>
+
+    <div class="section-form-margin">
+      <ng-container>
+        @for(config of uploadConfigurations; track config.title) {
+        <nz-form-item class="flex-item">
+          <nz-form-control>
+            <app-document-upload [model]="config" [size]="'small'" (documentUpload)="onDocumentUpload($event, config)"
+              (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+          </nz-form-control>
+        </nz-form-item>
+        }
+        <nz-alert *ngIf="f.documents.touched && f.documents.errors?.missing" nzType="error" [nzMessage]="missingMessage"
+          nzShowIcon>
+          <ng-template #missingMessage>
+            Harap lengkapi dokumen wajib persyaratan
+          </ng-template>
+        </nz-alert>
+      </ng-container>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Personil Perusahaan yang Melakukan Peninjauan</h3>
+      <nz-form-item>
+        <nz-form-control>
+          <app-string-data-list [data]="f.companyRepresentatives.value" [title]="'Nama Personil'"
+            (dataChange)="onCompanyRepresentativesChange($event)"></app-string-data-list>
+          <nz-alert *ngIf="f.companyRepresentatives.touched && f.companyRepresentatives.errors?.minLength"
+            nzType="error" nzMessage="Nama personil diperlukan" nzShowIcon>
+          </nz-alert>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Kategori</h3>
+      <nz-form-item>
+        <nz-form-label nzLabelAlign="left" nzRequired nzFor="categories">Kategori</nz-form-label>
+        <nz-form-control [nzErrorTip]="categoriesError">
+          <nz-select formControlName="categories" nzMode="multiple" nzPlaceHolder="Pilih Kategori">
+            <nz-option [nzValue]="PenyesuaianTersusCategory.MemilikiLegalitasSebelumBerlakunyaPm12"
+              nzLabel="Penyesuaian Legalitas Terminal Khusus Sebelum Berlakunya Perizinan Berusaha Berbasis Risiko"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.GarisPantaiMenjadiTersus"
+              nzLabel="Garis Pantai Menjadi Tersus"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.PenambahanBidangUsaha"
+              nzLabel="Penambahan Bidang Usaha"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.PenyusutanFasilitas"
+              nzLabel="Penyusutan Fasilitas"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.PerubahanNama" nzLabel="Perubahan Nama"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.PemindahanAset" nzLabel="Pemindahan Aset"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.TuksMenjadiTersus"
+              nzLabel="Tuks Menjadi Tersus"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.PerubahanPengawasUpt"
+              nzLabel="Perubahan Pengawas (UPT)"></nz-option>
+            <nz-option [nzValue]="PenyesuaianTersusCategory.Penyesuaian"
+              nzLabel="Penyesuaian"></nz-option>
+          </nz-select>
+
+          <ng-template #categoriesError let-control>
+            <ng-container *ngIf="control.errors.required">Tipe Layanan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item *ngIf="f.category.value | hasFlag: PenyesuaianTersusCategory.PemindahanAset">
+        <nz-form-label nzRequired nzFor="pemindahanAsetToken">Token Pemindahan Aset</nz-form-label>
+        <nz-form-control [nzErrorTip]="pemindahanAsetTokenError">
+          <input type="text" nz-input placeholder="Masukan token pemindahan aset"
+            formControlName="pemindahanAsetToken" />
+          <ng-template #pemindahanAsetTokenError let-control>
+            <ng-container *ngIf="control.errors.required">Token pemindahan aset diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin" *ngIf="(f.category.value | hasFlag: hasSourceTersus) && !(f.category.value | hasFlag: PenyesuaianTersusCategory.PemindahanAset)">
+      <h3 nz-typography>Terminal Khusus</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkSourceTersusId">Data Legalitas Terminal Khusus</nz-form-label>
+        <nz-form-control [nzErrorTip]="fkSourceTersusIdError">
+          <nz-select nzShowSearch nzAllowClear formControlName="fkSourceTersusId" nzPlaceHolder="Pilih Terminal Khusus">
+            <nz-option *ngFor="let tersus of feasibleTersuses" [nzValue]="tersus.id"
+              nzLabel="TERMINAL KHUSUS {{tersus.region?.name}} - {{tersus.number}} - {{tersus.permitNumber}}"
+              nzCustomContent>
+              <div>TERMINAL KHUSUS {{tersus.region?.name}} - {{tersus.number}} - {{tersus.permitNumber}}</div>
+            </nz-option>
+          </nz-select>
+          <ng-template #fkSourceTersusIdError let-control>
+            <ng-container *ngIf="control.errors.required">Terminal khusus diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <!-- TUKS MENJADI TERSUS -->
+    <div class="section-form-margin" *ngIf="f.category.value | hasFlag: PenyesuaianTersusCategory.TuksMenjadiTersus">
+      <h3 nz-typography>Terminal Untuk Kepentingan Sendiri</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkSourceTuksId">Data Legalitas Terminal Untuk Kepentingan Sendiri</nz-form-label>
+        <nz-form-control [nzErrorTip]="fkSourceTuksIdError">
+          <nz-select nzShowSearch nzAllowClear formControlName="fkSourceTuksId" nzPlaceHolder="Pilih Terminal Untuk Kepentingan Sendiri">
+            <nz-option *ngFor="let tuks of feasibleTukses" [nzValue]="tuks.id"
+              nzLabel="TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}"
+              nzCustomContent>
+              <div>TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}</div>
+            </nz-option>
+          </nz-select>
+          <ng-template #fkSourceTuksIdError let-control>
+            <ng-container *ngIf="control.errors.required">Terminal untuk kepentingan sendiri diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <ng-container *ngIf="((f.category.value | hasFlag: hasSourceTersus) && sourceTersus) 
+      || (!(f.category.value | hasFlag: hasSourceTersus) && (f.category.value | hasFlag: fullTersusFlag))
+      || (f.category.value | hasFlag: PenyesuaianTersusCategory.TuksMenjadiTersus)">
+      <app-tersus-form [tersusForm]="tersusForm" [tersusEnabledProperty]="tersusEnabledProperty"
+        [update$]="updateTersus$" [documentTypes]="tersusDocumentTypes" (setupDone)="onTersusFormSetupDone($event)">
+      </app-tersus-form>
+    </ng-container>
+
+    <nz-divider></nz-divider>
+
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+
+  <nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="800" (nzOnClose)="closeSidebar()" [nzClosable]="true">
+    <app-tersus-view [tersus]="sourceTersus" [isSideBar]="true" *nzDrawerContent></app-tersus-view>
+  </nz-drawer>
+
+  <div class="slider-btn" (click)="openSidebar()">
+    <div class="wrapper">
+      <span nz-icon nzType="double-left" nzTheme="outline" nzSize="large"></span>
+      <h5 class="rotate">Lihat Data Sebelumnya</h5>
+    </div>
+  </div>
+</div>

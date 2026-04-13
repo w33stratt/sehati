@@ -1,0 +1,18 @@
+<nz-table #table [nzData]="shareholders" [nzShowPagination]="false" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Nama</th>
+      <th>Nomor Identitas</th>
+      <th>Posisi</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let shareholder of table.data; let i = index;">
+      <td>{{shareholder.name}}</td>
+      <td>{{shareholder.identityNumber}}</td>
+      <td>{{shareholder.position}}</td>
+      <td>{{shareholder.email}}</td>
+    </tr>
+  </tbody>
+</nz-table>

@@ -1,0 +1,21 @@
+<form nz-form nzLayout="vertical">
+  <nz-select nzShowSearch (nzOnSearch)="onSearchEmployee($event)" [(ngModel)]="selectedEmployee"
+    [ngModelOptions]="{ standalone: true }" [compareWith]="compareFn" nzAllowClear nzPlaceHolder="Cari Pegawai (min 3 huruf)"
+    [style]="'width: 100%'">
+    <nz-option *ngFor="let employee of employees" [nzValue]="employee"
+      [nzLabel]="employee.nip + ' - ' + employee.name"></nz-option>
+  </nz-select>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+        Batal
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+        Simpan
+      </button>
+    </nz-space>
+  </div>
+</form>

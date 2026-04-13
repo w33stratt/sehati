@@ -1,0 +1,63 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="startDate">
+            Mulai Periode
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="startDateError">
+            <nz-date-picker [style]="'width: 100%'" formControlName="startDate"
+                nzFormat="dd MMMM yyyy"></nz-date-picker>
+            <ng-template #startDateError let-control>
+                <ng-container *ngIf="control.errors.required">
+                Mulai Periode diperlukan
+                </ng-container>
+            </ng-template>
+            </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="endDate">
+            Akhir Periode
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="endDateError">
+            <nz-date-picker [style]="'width: 100%'" formControlName="endDate"
+                nzFormat="dd MMMM yyyy"></nz-date-picker>
+            <ng-template #endDateError let-control>
+                <ng-container *ngIf="control.errors.required">
+                    Akhir Periode diperlukan
+                </ng-container>
+            </ng-template>
+            </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityName">Nama BUP</nz-form-label>
+            <nz-form-control nzErrorTip="Nama BUP Diperlukan">
+                <input nz-input formControlName="legalEntityName" id="legalEntityName" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityNpwp">NPWP</nz-form-label>
+            <nz-form-control nzErrorTip="NPWP Diperlukan">
+                <input nz-input formControlName="legalEntityNpwp" id="legalEntityNpwp" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityAddress">Alamat</nz-form-label>
+            <nz-form-control nzErrorTip="Alamat Diperlukan">
+                <input nz-input formControlName="legalEntityAddress" id="legalEntityAddress" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="container-form">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkUserId">Evaluator</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkUserIdError">
+        <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkUserId"
+          nzPlaceHolder="Cari Evaluator (min 3 huruf)" (nzOnSearch)="onSearchEvaluator($event)">
+          <nz-option *ngFor="let evaluator of evaluators" [nzValue]="evaluator.id" [nzLabel]="evaluator.fullName">
+          </nz-option>
+        </nz-select>
+        <ng-template #fkUserIdError let-control>
+          <ng-container *ngIf="control.errors.required">Evaluator diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+          Batal
+        </button>
+        <button *nzSpaceItem nz-button nzType="primary" (click)="onSubmit()">
+          Simpan
+        </button>
+      </nz-space>
+    </div>
+  </form>
+</div>

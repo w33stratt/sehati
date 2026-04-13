@@ -1,0 +1,8 @@
+<div>
+    <h4>{{announcement.title}}</h4>
+    <div class="image-container">
+        <img [src]="serverUrl + '/announcement/image/' + announcement.image.url" alt="thumbnail"
+            [fallback]="'assets/images/no-image/no-image-medium.jpg'">
+    </div>
+    <p>{{announcement.description}}</p>
+</div>

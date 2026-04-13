@@ -1,0 +1,221 @@
+<nz-tabset nzLinkRouter [nzLinkExact]="false">
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ fTab: 'terminal' }" queryParamsHandling="merge">
+      Terminal
+    </a>
+    <section class="card-feature st-section">
+      <div class="card-container">
+        <div class="dash-card-item">
+          <div class="title">Total Terminal</div>
+          <div class="value">{{terminals?.length}}</div>
+        </div>
+        <div class="dash-card-item">
+          <div class="title">Total Dermaga</div>
+          <div class="value">{{docks?.length}}</div>
+        </div>
+        <div class="dash-card-item">
+          <div class="title">Total Gudang</div>
+          <div class="value">{{sheds?.length}}</div>
+        </div>
+        <div class="dash-card-item">
+          <div class="title">Lapangan Penumpukan</div>
+          <div class="value">{{yards?.length}}</div>
+        </div>
+        <div class="dash-card-item">
+          <div class="title">Alat Penunjang</div>
+          <div class="value">{{equipments?.length}}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desc-feature st-section">
+      <nz-tabset nzLinkRouter [nzLinkExact]="false">
+        @for (terminal of terminals; track terminal.id; let i = $index) {
+        <nz-tab>
+          <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{terminalId: terminal.id}"
+            queryParamsHandling="merge">
+            Terminal {{terminal.name}}
+          </a>
+          <app-port-terminal-detail [terminal]="terminal" [docks]="docks" [sheds]="sheds" [yards]="yards"
+            [equipments]="equipments">
+          </app-port-terminal-detail>
+        </nz-tab>
+        }
+      </nz-tabset>
+    </section>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{fTab: 'channel'}" queryParamsHandling="merge">
+      Alur Pelayaran
+    </a>
+    <nz-card class="rounded-card">
+      <div class="header">
+        <div class="header-title">
+          <h4 nz-typography>Alur Pelayaran</h4>
+        </div>
+        <div class="header-subtitle">
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Alur Pelayaran:</div>
+            <div class="small-statistic_value">
+              {{channelsCount}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <nz-table #channelTable [nzData]="channels" [nzFrontPagination]="false" nzShowSizeChanger
+        [nzTotal]="channelsCount" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" nzSize="small"
+        (nzQueryParams)="onTableChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Panjang (km)</th>
+            <th>Lebar (m)</th>
+            <th>Kedalaman Minimum (m LWS)</th>
+            <th>Kedalaman Maksimum (m LWS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (channel of channelTable.data; track channel.id) {
+          <tr>
+            <td>{{channel.name}}</td>
+            <td>{{channel.length | number:null:'id'}}</td>
+            <td>{{channel.width | number:null:'id'}}</td>
+            <td>{{channel.minimumDepth | number:null:'id'}}</td>
+            <td>{{channel.maximumDepth | number:null:'id'}}</td>
+          </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{fTab: 'pool' }" queryParamsHandling="merge">
+      Kolam Pelabuhan
+    </a>
+    <nz-card class="rounded-card">
+      <div class="header">
+        <div class="header-title">
+          <h4 nz-typography>Kolam Pelabuhan</h4>
+        </div>
+        <div class="header-subtitle">
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Kolam Pelabuhan:</div>
+            <div class="small-statistic_value">
+              {{terminalsCount}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <nz-table #poolTable [nzData]="terminals" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="terminalsCount"
+        [nzPageSize]="query.perPage" [nzPageIndex]="query.page" nzSize="small" (nzQueryParams)="onTableChange($event)"
+        [nzScroll]="{ x: '1180px', y: '40vh' }">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Luas (m2)</th>
+            <th>Kedalaman (m LWS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (terminal of poolTable.data; track terminal.id) {
+          <tr>
+            <td>Kolam Terminal {{terminal.name}}</td>
+            <td>{{terminal.poolArea | number:null:'id'}}</td>
+            <td>{{terminal.poolDepth | number:null:'id'}}</td>
+          </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ fTab: 'anchorage' }" queryParamsHandling="merge">
+      Zona Labuh
+    </a>
+    <nz-card class="rounded-card">
+      <div class="header">
+        <div class="header-title">
+          <h4 nz-typography>Zona Labuh</h4>
+        </div>
+        <div class="header-subtitle">
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Zona Labuh:</div>
+            <div class="small-statistic_value">
+              {{anchoragesCount}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <nz-table #anchorageTable [nzData]="anchorages" [nzFrontPagination]="false" nzShowSizeChanger
+        [nzTotal]="anchoragesCount" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" nzSize="small"
+        (nzQueryParams)="onTableChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Penggunaan</th>
+            <th>Luas (m2)</th>
+            <th>Kedalaman Minimum</th>
+            <th>Kedalaman Maksimum</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (anchorage of anchorageTable.data; track anchorage.id) {
+          <tr>
+            <td>{{anchorage.name}}</td>
+            <td>{{anchorage.usage}}</td>
+            <td>{{anchorage.area | number:null:'id'}}</td>
+            <td>{{anchorage.minimumDepth | number:null:'id'}}</td>
+            <td>{{anchorage.maximumDepth | number:null:'id'}}</td>
+          </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ fTab: 'breakwater' }" queryParamsHandling="merge">
+      Penahan Gelombang
+    </a>
+    <nz-card class="rounded-card">
+      <div class="header">
+        <div class="header-title">
+          <h4 nz-typography>Penahan Gelombang</h4>
+        </div>
+        <div class="header-subtitle">
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Penahan Gelombang:</div>
+            <div class="small-statistic_value">
+              {{breakwatersCount}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <nz-table #breakwaterTable [nzData]="breakwaters" [nzFrontPagination]="false" nzShowSizeChanger
+        [nzTotal]="breakwatersCount" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" nzSize="small"
+        (nzQueryParams)="onTableChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+        <thead>
+          <tr>
+            <th>Nama Penahan Gelombang</th>
+            <th>Panjang (km)</th>
+            <th>Lebar (m)</th>
+            <th>Kedalaman (m LWS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (breakwater of breakwaterTable.data; track breakwater.id) {
+          <tr>
+            <td>{{breakwater.name}}</td>
+            <td>{{breakwater.length | number:null:'id'}}</td>
+            <td>{{breakwater.width | number:null:'id'}}</td>
+            <td>{{breakwater.depth | number:null:'id'}}</td>
+          </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+</nz-tabset>

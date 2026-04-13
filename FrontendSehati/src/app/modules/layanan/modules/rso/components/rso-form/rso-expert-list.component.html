@@ -1,0 +1,100 @@
+<div class="label-w-btn" *ngIf="showAction">
+  <nz-form-label nzRequired>{{ title }}</nz-form-label>
+  <button nz-button nzType="primary" (click)="add()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="experts" [nzShowPagination]="false" [nzBordered]="true" [nzSize]="'small'" class="centered-table">
+  <thead>
+    <tr>
+      <th>Tipe</th>
+      <th>Surat Pernyataan</th>
+      <th>Sertifikat</th>
+      <th>KTP</th>
+      <th>Jaminan Sosial</th>
+      <th nzAlign="center" *ngIf="showAction">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let expert of table.data; let i = index">
+      <td>{{ expert.type | translateRsoExpertType }}</td>
+      <td>
+        @if (documentMap.get(expert.id)?.get(RsoDocumentType.SuratPernyataanTenagaAhli); as document) {
+        <a nz-button nzType="link" (click)="downloadFile(document)" target="_blank">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" (click)="showFilePreviewModal(document)" target="_blank">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+        } @else {
+        <strong>Dokumen belum diunggah</strong>
+        }
+      </td>
+      <td>
+        @if (documentMap.get(expert.id)?.get(RsoDocumentType.SertifikatTenagaAhli); as document) {
+        <a nz-button nzType="link" (click)="downloadFile(document)" target="_blank">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" (click)="showFilePreviewModal(document)" target="_blank">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+        } @else {
+        <strong>Dokumen belum diunggah</strong>
+        }
+      </td>
+      <td>
+        @if (documentMap.get(expert.id).get(RsoDocumentType.KtpTenagaAhli); as document) {
+        <a nz-button nzType="link" (click)="downloadFile(document)" target="_blank">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" (click)="showFilePreviewModal(document)" target="_blank">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+        } @else {
+        <strong>Dokumen belum diunggah</strong>
+        }
+      </td>
+      <td>
+        @if (documentMap.get(expert.id).get(RsoDocumentType.JaminanSosialTenagaAhli); as document) {
+        <a nz-button nzType="link" (click)="downloadFile(document)" target="_blank">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" (click)="showFilePreviewModal(document)" target="_blank">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+        } @else {
+        <strong>Dokumen belum diunggah</strong>
+        }
+      </td>
+      <td nzAlign="right" *ngIf="showAction">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+            nzTooltipPlacement="top" (click)="editAt(i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+  [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+  <ng-template #modalTitle>Form Tenaga Ahli</ng-template>
+  <ng-template #modalContent>
+    <app-rso-expert-form [expert]="selectedExpert" (expertSave)="onExpertSave($event)"></app-rso-expert-form>
+  </ng-template>
+</nz-modal>

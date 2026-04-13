@@ -1,0 +1,153 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+@import 'theme/variables.scss';
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+// Base styles for status
+.status {
+    width: 145px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    text-align: center;
+    display: inline-block;
+    
+    span {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    
+  }
+  
+  // Blue Tag
+  .blue {
+    color: #096dd9;          
+    background: #e6f7ff;     
+    // border: 1px solid #91d5ff;
+  }
+  
+  // Green Tag
+  .green {
+    color: #389e0d;          
+    background: #f6ffed;
+    // border: 1px solid #b7eb8f;   
+  }
+  
+  // Orange Tag
+  .orange {
+    color: #d46b08;          
+    background: #fff7e6;
+    // border: 1px solid #ffd591;
+  }
+  
+  // Dark Green Tag
+  .darkgreen {
+    color: #f6ffed;
+    background: darkgreen;  
+    // background: #f6ffed;
+    // border: 1px solid #52c41a;
+  }
+  
+  // Magenta Tag
+  .magenta {
+    color: #c41d7f;          
+    background: #fff0f6;
+    // border: 1px solid #ffadd2;
+  }
+  
+  // Dark Red Tag
+  .darkred {
+    color: #fff1f0;
+    background: darkred;
+    // background: #fff1f0;
+    // border: 1px solid #ff7875;
+  }
+  
+  .default {
+    color: #000000d9;
+    background: #fafafa;
+    border: 1px solid #d9d9d9
+  }
+  
+  .purple {
+    color: #531dab;          
+    background: #f9f0ff;     
+    // border: 1px solid #d3adf7;
+  }
+  
+  .cyan {
+    color: #13c2c2;
+    background: #e6fffb;
+    // border: 1px solid #c5e6cf;
+  }
+
+  .right{
+    float:right;
+    text-align: right;
+ }
+
+body {
+    font-family: 'Inter', sans-serif; /* Change 'Open Sans' to your desired font */
+}
+
+@mixin shadow-0 {
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  }
+
+.header-view {
+    background-color: #D4F1FD;
+    padding: 1em 1em;
+    border-radius: 4px;
+    @include shadow-0;  // Assuming `shadow-0()` is a defined mixin
+  
+    &-title {
+      font-size: 14px;
+    }
+  
+    .header-item {
+      &-title {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .padding-horizontal {
+    padding-right: 16px ;
+    padding-left: 16px;
+  }

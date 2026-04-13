@@ -1,0 +1,16 @@
+<nz-select
+    nzShowSearch
+    nzServerSearch
+    [nzDisabled]="disabled"
+    [(ngModel)]="data"
+    (ngModelChange)="onModelChange($event)"
+    [nzPlaceHolder]="placeholder"
+    (nzOnSearch)="onSearchPort($event)"
+    [style]="'width: 100%;'"
+>
+    <nz-option 
+        [nzValue]="port"
+        [nzLabel]="port.name"
+        *ngFor="let port of ports"
+    />
+</nz-select>

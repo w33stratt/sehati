@@ -1,0 +1,232 @@
+@import "src/styles/variables.less";
+
+.card,
+.card-progress {
+  width: 100%;
+  border-radius: 10px;
+  padding: @space-xl;
+  margin-bottom: @space-md;
+
+  &__content {
+    .flex-container(@direction: column, @justify: flex-start, @align: center, @gap: 24px);
+
+    @media (min-width: 768px) {
+      .flex-container(@direction: row, @justify: flex-start, @align: center, @gap: 24px);
+    }
+
+    .card__profile img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid @primary-400;
+      .shadow-1();
+    }
+
+    &_wrapper-progress {
+      max-width: 700px;
+    }
+
+    @media (min-width: 768px) {
+      .flex-container(@direction: row, @justify: flex-start, @align: center, @gap: 24px);
+    }
+
+    &_wrapper {
+      max-width: 700px;
+
+      &_department {
+        text-transform: uppercase;
+      }
+
+      &_duty {
+        color: @grey-700;
+      }
+
+      &_number {
+        font-size: @fs-xxxxxxl;
+        font-weight: @fw-medium;
+      }
+
+      &_number_md {
+        margin-top: 10px;
+        font-size: @fs-xxl;
+        font-weight: @fw-bold;
+        height: 100%;
+      }
+    }
+  }
+
+  &__content-progress {
+    width: 100%;
+    cursor: pointer;
+    .flex-container(@direction: column, @justify: flex-start, @align: center, @gap: 24px);
+
+    @media (min-width: 768px) {
+      .flex-container(@direction: row, @justify: flex-start , @align: center, @gap: 24px);
+    }
+
+    .card__profile img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid @primary-400;
+      .shadow-1();
+    }
+
+    &_wrapper-progress {
+      width: 100%;
+      max-width: 700px;
+
+      &_department {
+        text-transform: uppercase;
+      }
+
+      &_duty {
+        font-weight: @fw-bold;
+        color: black;
+      }
+
+      &_number {
+        font-size: @fs-xxxxxxl;
+        font-weight: @fw-medium;
+      }
+
+      &_number_md {
+        margin-top: 10px;
+        font-size: @fs-xxl;
+        font-weight: @fw-bold;
+        height: 100%;
+      }
+
+      &_request {
+        font-size: @fs-md;
+        font-weight: @fw-medium;
+      }
+    }
+
+    &:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      // background-color: rgba(180, 217, 234, 1);
+      transform: translateY(-5px);
+      transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .flex-container(@direction: row, @justify: flex-start, @align: center, @gap: 24px);
+    }
+  }
+}
+
+.card__progress-container {
+  display: flex;
+  gap: @space-md;
+  justify-content: space-between;
+  margin-top: @space-md;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.card-img {
+  background: @gradient-primary,
+    url('/assets/images/bg-kapal-small.webp') center/cover no-repeat;
+}
+
+.flex-space {
+  .flex-container(@direction: column, @justify: flex-start, @align: center, @gap: 24px);
+
+  @media (min-width: 768px) {
+    .flex-container(@direction: row, @justify: space-between, @align: center, @gap: 24px);
+  }
+}
+
+.border {
+  border: 2px solid @primary-400;
+  padding: @fs-sm;
+  border-radius: @space-sm;
+  background-color: @grey-100;
+  z-index: 1;
+}
+
+.border-progress {
+  border: 2px solid @grey-200;
+  padding: @fs-sm;
+  border-radius: @space-sm;
+  z-index: 1;
+}
+
+.text-big,
+.text-small {
+  color: @on-primary-container;
+
+  &.text-big {
+    font-size: @fs-xl;
+    font-weight: @fw-bold;
+  }
+
+  &.text-small {
+    font-size: @fs-md;
+    font-weight: @fw-medium;
+  }
+}
+
+.circle {
+  .circle(12px; 12px; green; );
+}
+
+.bg-tugas {
+  background-color: #ff4d4f;
+}
+
+.bg-proses {
+  background-color: blue;
+}
+
+.bg-selesai {
+  background-color: green;
+}
+
+.bg-ditolak {
+  background-color: red;
+}
+
+.card__wave {
+  width: 80%;
+}
+
+.task-card {
+  background-color: fade(red, 8%);
+  border: 2px solid fade(red, 8%);
+
+  &:hover {
+    background-color: fade(red, 24%);
+  }
+}
+
+.proses-card {
+  background-color: fade(blue, 8%);
+  border: 2px solid fade(blue, 8%);
+  &:hover {
+    background-color: fade(blue, 24%);
+  }
+}
+
+.completed-card {
+  background-color: fade(green, 8%);
+  border: 2px solid fade(green, 8%);
+  &:hover {
+    background-color: fade(green, 24%);
+  }
+}
+
+.rejected-card {
+  background-color: fade(red, 8%);
+  border: 2px solid fade(red, 8%);
+  &:hover {
+    background-color: fade(red, 24%);
+  }
+}
+
+.tab-container {
+  margin-top: 30px;
+}

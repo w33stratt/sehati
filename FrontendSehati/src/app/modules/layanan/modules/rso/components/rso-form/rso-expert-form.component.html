@@ -1,0 +1,49 @@
+<form nz-form [formGroup]="expertForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="name">Tipe</nz-form-label>
+    <nz-form-control [nzErrorTip]="'Tipe Tenaga Ahli Diperlukan'">
+      <nz-select formControlName="type" nzPlaceHolder="Pilih Tipe">
+        <nz-option [nzValue]="RsoExpertTypes.Keamanan" nzLabel="Keamanan"></nz-option>
+        <nz-option [nzValue]="RsoExpertTypes.Perkapalan" nzLabel="Perkapalan"></nz-option>
+        <nz-option [nzValue]="RsoExpertTypes.Kepelabuhan" nzLabel="Kepelabuhanan"></nz-option>
+        <nz-option [nzValue]="RsoExpertTypes.ManajemenRisiko" nzLabel="Manajemen Risiko"></nz-option>
+        <nz-option [nzValue]="RsoExpertTypes.Intelijen" nzLabel="Intelijen"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <ng-container>
+    <h1 [hidden]="uploadConfigurations.length < 1">Dokumen</h1>
+    <div nz-row nzGutter="24">
+      @for(config of uploadConfigurations; track config.title) {
+      <div nz-col nzXs="24" [nzMd]="24">
+        <nz-form-item class="flex-item">
+          <nz-form-control>
+            <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"
+              (documentAdd)="onDocumentAdd($event)" (documentRemove)="onDocumentRemove($event)"
+              (documentUploadRemove)="onDocumentUploadRemove($event)">
+            </app-document-upload>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      }
+    </div>
+    <nz-alert [style]="'margin-bottom: 10px'" *ngIf="f.documents.touched && f.documents.errors?.missing" nzType="error"
+      [nzMessage]="missingMessage" nzShowIcon>
+      <ng-template #missingMessage>
+        Harap lengkapi dokumen wajib persyaratan
+      </ng-template>
+    </nz-alert>
+  </ng-container>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+        Batal
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+        Simpan
+      </button>
+    </nz-space>
+  </div>
+</form>

@@ -1,0 +1,19 @@
+
+
+
+.tersus-row {
+    display: flex;
+    align-items: first baseline; // Center aligns items vertically
+  }
+  
+  .tersus-kode-col {
+    flex-shrink: 0; // Prevent the Kode column from shrinking
+    width: 25%; // Set a fixed width for Kode column (adjust as needed)
+  }
+  
+  .tersus-judul-col {
+    flex-grow: 1; // Allow the Judul column to take up the remaining space
+  }
+  .tersus-title {
+    margin-bottom: 8px;
+}

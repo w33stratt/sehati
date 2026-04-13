@@ -1,0 +1,62 @@
+<div class="label-w-btn" *ngIf="showAction">
+  <nz-form-label [nzRequired]="isRequired">{{ title }}</nz-form-label>
+  <nz-space>
+    <button nzGhost *nzSpaceItem nz-button nzType="primary" nz-dropdown [nzDropdownMenu]="menu">
+      <i nz-icon nzType="file-excel" nzTheme="outline"></i> Impor File
+      <span nz-icon nzType="down"></span>
+    </button>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu nzSelectable class="button-ini">
+        <li class="button-ini_item" nz-menu-item (click)="downloadExcel()">
+          <span nz-icon nzType="download" nzTheme="outline"></span> Unduh Template Impor File
+        </li>
+        <li class="button-ini_item" nz-menu-item (click)="importFromExcel()">
+          <span nz-icon nzType="upload" nzTheme="outline"></span> Unggah Impor File
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+    <button *nzSpaceItem nz-button nzType="primary" (click)="add()">
+      <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+    </button>
+  </nz-space>
+</div>
+
+<nz-table #table [nzData]="coordinates" [nzShowPagination]="true" [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize"
+  [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Lintang</th>
+      <th>Bujur</th>
+      <th nzAlign="right" *ngIf="showAction">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let coordinate of table.data; let i = index">
+      <td>{{ coordinate | formatCoordinateDms : "lat" }}</td>
+      <td>{{ coordinate | formatCoordinateDms : "lng" }}</td>
+      <td nzAlign="right" *ngIf="showAction">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+            nzTooltipPlacement="top" (click)="editAt((pageIndex - 1) * pageSize + i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="deleteAt((pageIndex - 1) * pageSize + i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+  (nzOnCancel)="closeModal()">
+  <ng-template #modalTitle>Form Koordinat</ng-template>
+  <ng-template #modalContent>
+    <app-coordinate-form [coordinate]="selectedCoordinate"
+      (coordinateSave)="onCoordinateSave($event)"></app-coordinate-form>
+  </ng-template>
+</nz-modal>
+
+<input type="file" #importFileInput [style]="'display: none'" (change)="onImportFileSelected($event)" />

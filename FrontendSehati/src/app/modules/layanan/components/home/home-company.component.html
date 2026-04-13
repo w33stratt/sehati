@@ -1,0 +1,121 @@
+<h3 nz-typography class="welcome-title">Selamat Datang di Aplikasi Maritimhub</h3>
+<div class="card card-img flex-space wave-animate">
+  <div class="card__wave" *ngIf="isLoadingCompany">
+    <nz-skeleton [nzAvatar]="true" [nzParagraph]="{ rows: 4 }" [nzActive]="true"></nz-skeleton>
+  </div>
+  <div class="card__content" *ngIf="!isLoadingCompany">
+    <div class="card__profile">
+      <img src="assets/images/user-svgrepo-com.png" alt="Profile Photo" class="profile-picture" />
+    </div>
+    <div class="card__content_wrapper">
+      <div class="card__content_wrapper_name text-big">{{company?.name}}</div>
+      <div class="card__content_wrapper_email text-small">{{company?.email}}</div>
+      <div class="card__content_wrapper_phone text-small">{{company?.phoneNumber}}</div>
+      <div class="card__content_wrapper_adress text-small">{{company?.address}}</div>
+      <div class="card__content_wrapper_department text-small">Direktorat Jenderal Perhubungan Laut</div>
+    </div>
+  </div>
+  <!-- <div class="card__content border task-container" routerLink="/layanan/task">
+    <div class="card__content_wrapper">
+      <div class="card__content_wrapper_duty">
+        <span class="circle-sm"></span>
+        Tugas
+      </div>
+      <div class="card__content_wrapper_number">{{totalTaskCount}}</div>
+      <div class="card__content_wrapper_request">Permohonan</div>
+    </div>
+  </div> -->
+</div>
+
+<div class="card__progress-container">
+  <div class="card-progress__content-progress border-progress task-container proses-card" routerLink="/layanan/process">
+    <div class="card__wave" *ngIf="isLoadingTasks">
+      <nz-skeleton [nzAvatar]="false" [nzParagraph]="{ rows: 2 }" [nzActive]="true"></nz-skeleton>
+    </div>
+    <div class="card-progress__content-progress_wrapper-progress" *ngIf="!isLoadingTasks">
+      <div class="card-progress__content-progress_wrapper-progress_duty">
+        <span class="circle bg-proses"></span>
+        Proses Berjalan
+      </div>
+      <div class="card-progress__content-progress_wrapper-progress_number">{{totalInProgress}}</div>
+      <div class="card-progress__content-progress_wrapper-progress_request">Permohonan</div>
+    </div>
+  </div>
+  <div class="card-progress__content-progress border-progress task-container completed-card"
+    [routerLink]="'/layanan/process'" [queryParams]="{ status: LayananTaskStatus.Finished }">
+    <div class="card__wave" *ngIf="isLoadingTasks">
+      <nz-skeleton [nzAvatar]="false" [nzParagraph]="{ rows: 2 }" [nzActive]="true"></nz-skeleton>
+    </div>
+    <div class="card-progress__content-progress_wrapper-progress" *ngIf="!isLoadingTasks">
+      <div class="card-progress__content-progress_wrapper-progress_duty">
+        <span class="circle bg-selesai"></span>
+        Selesai
+      </div>
+      <div class="card-progress__content-progress_wrapper-progress_number">{{totalFinished}}</div>
+      <div class="card-progress__content-progress_wrapper-progress_request">Permohonan</div>
+    </div>
+  </div>
+  <div class="card-progress__content-progress border-progress task-container rejected-card"
+    [routerLink]="'/layanan/process'" [queryParams]="{ status: LayananTaskStatus.Rejected }">
+    <div class="card__wave" *ngIf="isLoadingTasks">
+      <nz-skeleton [nzAvatar]="false" [nzParagraph]="{ rows: 2 }" [nzActive]="true"></nz-skeleton>
+    </div>
+    <div class="card-progress__content-progress_wrapper-progress" *ngIf="!isLoadingTasks">
+      <div class="card-progress__content-progress_wrapper-progress_duty">
+        <span class="circle bg-ditolak"></span>
+        Ditolak
+      </div>
+      <div class="card-progress__content-progress_wrapper-progress_number">{{totalRejected}}</div>
+      <div class="card-progress__content-progress_wrapper-progress_request">Permohonan</div>
+    </div>
+  </div>
+</div>
+
+<nz-tabset class="tab-container" [nzSize]="'large'">
+  <nz-tab nzTitle="Proses Berjalan di Aplikasi Sehati">
+    <h3>Permohonan</h3>
+    <nz-table #table [nzData]="sehatiOldRunningProcesses" [nzFrontPagination]="false" [nzShowPagination]="true"
+      nzShowSizeChanger [nzTotal]="totalSehatiOldRunningProcesses" [nzPageSize]="querySehatiRunningProcess.perPage"
+      [nzPageIndex]="querySehatiRunningProcess.page" [nzLoading]="isLoadingSehatiOldRunningProcesses"
+      (nzQueryParams)="onQueryParamsChangeSehatiOldRunningProcess($event)" [nzScroll]="{ x: '400px', y: '240px' }">
+      <thead>
+        <tr>
+          <th nzColumnKey="processCategory" [nzSortFn]="true">Jenis Layanan</th>
+          <th nzColumnKey="processName" [nzSortFn]="true">Nama Layanan</th>
+          <th nzColumnKey="taskName" [nzSortFn]="true">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of table.data; let i = index">
+          <td>{{item.processCategory}}</td>
+          <td>{{item.processName}}</td>
+          <td>{{item.taskName}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+  <nz-tab nzTitle="Proses Selesai di Aplikasi Sehati">
+    <h3>Permohonan</h3>
+    <nz-table #table2 [nzData]="sehatiOldFinishedProcesses" [nzFrontPagination]="false" [nzShowPagination]="true"
+      nzShowSizeChanger [nzTotal]="totalSehatiOldFinishedProcesses" [nzPageSize]="querySehatiFinishedProcess.perPage"
+      [nzPageIndex]="querySehatiFinishedProcess.page" [nzLoading]="isLoadingSehatiOldFinishedProcesses"
+      (nzQueryParams)="onQueryParamsChangeSehatiOldFinishedProcess($event)" [nzScroll]="{ x: '400px', y: '240px' }">
+      <thead>
+        <tr>
+          <th nzColumnKey="instanceNo" [nzSortFn]="true">Nomor Izin</th>
+          <th nzColumnKey="processCategory" [nzSortFn]="true">Jenis Layanan</th>
+          <th nzColumnKey="processName" [nzSortFn]="true">Nama Layanan</th>
+          <th nzColumnKey="taskName" [nzSortFn]="true">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of table2.data; let i = index">
+          <td>{{item.instanceNo}}</td>
+          <td>{{item.processCategoryName}}</td>
+          <td>{{item.processName}}</td>
+          <td>Permohonan Selesai</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+</nz-tabset>

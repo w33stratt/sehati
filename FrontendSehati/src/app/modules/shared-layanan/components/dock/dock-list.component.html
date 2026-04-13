@@ -1,0 +1,43 @@
+<div class="label-w-btn">
+  <nz-form-label nzRequired>{{title}}</nz-form-label>
+  <button nz-button nzType="primary" (click)="add()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="docks" [nzShowPagination]="false" [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize"
+  [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Nama Dermaga</th>
+      <th>Tipe Dermaga</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let dock of table.data; let i = index;">
+      <td>{{dock.name}}</td>
+      <td>{{dock.type?.name}}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+            nzTooltipPlacement="top" (click)="editAt(((pageIndex - 1) * pageSize) + i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="deleteAt(((pageIndex - 1) * pageSize) + i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+  [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll;'">
+  <ng-template #modalTitle>Form Dermaga</ng-template>
+  <ng-template #modalContent>
+    <app-dock-form [dock]="selectedDock" (dockSave)="onDockSave($event)"></app-dock-form>
+  </ng-template>
+</nz-modal>

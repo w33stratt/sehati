@@ -1,0 +1,21 @@
+<app-tersus-form [tersusForm]="tersusForm" [tersusEnabledProperty]="tersusEnabledProperty"
+  [documentTypes]="tersusDocumentTypes" [update$]="updateTersus$">
+</app-tersus-form>
+
+<app-tersus-sbnp-checklist [hidden]="!isShowSbnpFacilitiesChecklist" [sbnpFacilities]="sbnpFacilities"
+  (onChanges)="onSbnpFacilitiesChange($event)" />
+
+<nz-divider></nz-divider>
+
+<app-submit-button [isSubmitting]="isSubmitting" (backClicked)="onCancel()" (submitClicked)="onSubmit()" />
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="800" (nzOnClose)="closeSidebar()" [nzClosable]="true">
+  <app-tersus-view [tersus]="sourceTersus" [isSideBar]="true" *nzDrawerContent></app-tersus-view>
+</nz-drawer>
+
+<div class="slider-btn" (click)="openSidebar()">
+  <div class="wrapper">
+    <span nz-icon nzType="double-left" nzTheme="outline" nzSize="large"></span>
+    <h5 class="rotate">Lihat Data Sebelumnya</h5>
+  </div>
+</div>

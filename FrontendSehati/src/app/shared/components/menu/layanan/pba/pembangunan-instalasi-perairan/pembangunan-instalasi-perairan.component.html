@@ -1,0 +1,125 @@
+<div nz-submenu [nzTitle]="pembangunanInstalasiPerairanTitleTpl" [nzOpen]="openMenu().pembangunanInstalasiPerairan"
+  (nzOpenChange)="onOpenChange('pembangunanInstalasiPerairan', $event)">
+  <ng-template #pembangunanInstalasiPerairanTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Izin Membangun Bangunan Instalasi di Perairan</span>
+      @if (taskTypeDict[LayananType.PembangunanInstalasiPerairan]) {
+        <nz-badge *nzSpaceItem nzSize="small" nzStandalone [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskTypeDict[LayananType.PembangunanInstalasiPerairan]">
+        </nz-badge>
+        }
+    </nz-space>
+  </ng-template>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan">
+      <span>Daftar</span>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PembangunanInstalasiPerairanEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/evaluator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Evaluator</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.EvaluatorApproval]) {
+          <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+            [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.EvaluatorApproval]">
+          </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PembangunanInstalasiPerairanCoordinator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/coordinator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Koordinator</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.CoordinatorApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.CoordinatorApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PembangunanInstalasiPerairanKasubdit, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kepala Sub Direktorat</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.KasubditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.KasubditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.PembangunanInstalasiPerairanDirektur, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.DirekturApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.DirekturApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.KabagHukumApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.KabagHukumApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SesditHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/sesdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Sekretaris Direktorat</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.SesditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.SesditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/pba/membangun-bangunan-instalasi-perairan/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[PembangunanInstalasiPerairanTask.DirjenApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+          [nzCount]="taskDetailDict[PembangunanInstalasiPerairanTask.DirjenApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>

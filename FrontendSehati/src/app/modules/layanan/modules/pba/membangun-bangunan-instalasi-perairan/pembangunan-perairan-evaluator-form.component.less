@@ -1,0 +1,50 @@
+// @import "../../../../../../../styles/variables.less";
+
+.custom-card {
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.fab-button {
+  z-index: 100;
+  position: fixed;
+  top: 50vh;
+  right: 20px;
+  color: primary;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 12px 10px 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  .fab-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  &:hover {
+    color: green;
+  }
+}
+
+.flex-item {
+  
+  @media (min-width: 576px) {
+    flex: 0 0 100%;
+  }
+
+  @media (min-width: 768px) {
+    flex: 0 0 100%;
+  }
+  
+  @media (min-width: 992px) {
+    flex: 0 0 49%;
+   }
+  
+  @media (min-width: 1200px) {
+    flex: 0 0 49%;
+   }
+}

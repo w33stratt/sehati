@@ -1,0 +1,236 @@
+@import "src/styles/variables.less";
+
+:host {
+  display: flex;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-layout {
+  height: 100vh;
+}
+
+.menu-sidebar {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  box-shadow: 2px 0 6px rgba(0, 21, 41, .35);
+}
+
+.header-trigger {
+  height: 64px;
+  padding: 20px 24px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all .3s, padding 0s;
+}
+
+.trigger:hover {
+  color: #1890ff;
+}
+
+.sidebar-logo {
+  position: relative;
+  height: 64px;
+  padding-left: 24px;
+  overflow: hidden;
+  line-height: 64px;
+  background: @bg-dark-color;
+  transition: all .3s;
+
+  img {
+    display: inline-block;
+    height: 32px;
+    vertical-align: middle;
+  }
+
+  h1 {
+    display: inline-block;
+    margin: 0 0 0 20px;
+    color: #fff;
+    font-weight: 600;
+    font-size: @fs-xl;
+    vertical-align: middle;
+  }
+}
+
+nz-header {
+  padding: 0;
+  width: 100%;
+  z-index: 2;
+  background: rgb(2,39,55);
+  background: linear-gradient(90deg, rgba(2,39,55,1) 0%, rgba(0,117,182,1) 100%); 
+}
+
+.app-header {
+  position: relative;
+  height: 64px;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .user-info {
+    .user-info_text {
+      display: none;
+      cursor: pointer;
+
+      @media (min-width: 768px) {
+        display: inline;
+      }
+    }
+  }
+  
+}
+
+.user-info {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 16px;
+  line-height: 64px;
+}
+
+.trigger {
+  font-size: 16px;
+  line-height: 64px;
+  padding: 0 24px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.3s;
+}
+
+// .left-nav {
+
+//   &-menu-mobile {
+//     display: initial;
+
+//     @media (min-width: 992px) {
+//       display: none;
+//     }
+//   }
+
+//   &-menu-web {
+//     display: none;
+
+//     @media (min-width: 992px) {
+//       display: block;
+//     }
+//   }
+// }
+
+nz-content {
+  margin: 0px;
+  margin-top: 16px;
+
+  @media (min-width: 992px) {
+    margin: 16px;
+  }
+}
+
+.inner-content {
+  padding: 16px;
+  background: #fff;
+  height: 100%;
+  overflow-y: auto;
+
+  @media (min-width: 992px) {
+    padding: 24px;
+  }
+}
+
+.flex-end-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// sidebar set
+
+::ng-deep .ant-menu-dark .ant-menu-inline.ant-menu-sub {
+	background: @primary-900;
+}
+
+.ant-layout-sider {
+	position: relative;
+	min-width: 0;
+	// background: @bg-dark-color;
+	transition: all 0.2s;
+}
+
+.task-badge {
+  background-color: #fa541c
+}
+
+::ng-deep.ant-menu-inline .ant-menu-submenu-title {
+  height: auto;
+  // margin-top: 4px;
+  // margin-bottom: 4px;
+  padding: 6px 40px;
+  // overflow: hidden;
+  line-height: 25px;
+  // text-overflow: ellipsis;
+};
+
+::ng-deep.ant-menu-inline.ant-menu-root .ant-menu-submenu-title {
+  display: block;
+  // align-items: center;
+  // transition: border-color 0.3s, background 0.3s, padding 0.1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+::ng-deep.ant-menu-submenu-title {
+  // position: relative;
+  // display: block;
+  // margin: 0;
+  // padding: 0 20px;
+  white-space: normal;
+  // cursor: pointer;
+  // transition: border-color 0.3s, background 0.3s, padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+
+::ng-deep.ant-menu-sub.ant-menu-inline > .ant-menu-item {
+  height: auto;
+  // min-height: 40px;
+  line-height: 28px;
+  list-style-position: inside;
+  list-style-type: disc;
+}
+
+::ng-deep.ant-menu-inline.ant-menu-root .ant-menu-item {
+  display: block;
+  align-items: center;
+  transition: border-color 0.3s,
+  background 0.3s,
+  padding 0.1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+::ng-deep.ant-menu-item, .ant-menu-submenu-title {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0 20px;
+  white-space: normal;
+  cursor: pointer;
+  transition: border-color 0.3s,
+  background 0.3s,
+  padding 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+::ng-deep.ant-menu-inline .ant-menu-item {
+  height: auto;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  padding: 0 16px;
+  overflow: hidden;
+  line-height: 40px;
+  text-overflow: ellipsis;
+}
+
+::ng-deep.ant-menu-inline .ant-menu-item:not(:last-child) {
+  margin-bottom: 12px;
+}
+
+::ng-deep.ant-menu-inline > .ant-menu-submenu > .ant-menu-submenu-title {
+  height: auto;
+  line-height: 28px;
+}

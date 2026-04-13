@@ -1,0 +1,43 @@
+﻿import { BeritaAcaraPerpanjanganPengoperasianTuksStatus } from './beritaAcaraPerpanjanganPengoperasianTuksStatus';
+import { Company } from './company';
+import { Tuks } from './tuks';
+import { BeritaAcaraPerpanjanganPengoperasianTuksDocument } from './beritaAcaraPerpanjanganPengoperasianTuksDocument';
+import { BeritaAcaraPerpanjanganPengoperasianTuksTransaction } from './beritaAcaraPerpanjanganPengoperasianTuksTransaction';
+import { BeritaAcaraPerpanjanganPengoperasianTuksAuditor } from './beritaAcaraPerpanjanganPengoperasianTuksAuditor';
+import { BeritaAcaraPerpanjanganPengoperasianTuksNote } from './beritaAcaraPerpanjanganPengoperasianTuksNote';
+import { BeritaAcaraPerpanjanganPengoperasianTuksEsignLog } from './beritaAcaraPerpanjanganPengoperasianTuksEsignLog';
+import { BeritaAcaraPerpanjanganPengoperasianTuksChecklist } from './beritaAcaraPerpanjanganPengoperasianTuksChecklist';
+import { PerpanjanganPengoperasianTuks } from './perpanjanganPengoperasianTuks';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPerpanjanganPengoperasianTuks extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPerpanjanganPengoperasianTuksStatus;
+    companyRepresentatives?: string[];
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    portAuthorityConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tuks?: Tuks;
+    fkTuksId?: number | null;
+    sourceTuks?: Tuks;
+    fkSourceTuksId?: number | null;
+    documents?: BeritaAcaraPerpanjanganPengoperasianTuksDocument[];
+    transactions?: BeritaAcaraPerpanjanganPengoperasianTuksTransaction[];
+    auditors?: BeritaAcaraPerpanjanganPengoperasianTuksAuditor[];
+    notes?: BeritaAcaraPerpanjanganPengoperasianTuksNote[];
+    esignLogs?: BeritaAcaraPerpanjanganPengoperasianTuksEsignLog[];
+    checklists?: BeritaAcaraPerpanjanganPengoperasianTuksChecklist[];
+    perpanjanganPengoperasianTukses?: PerpanjanganPengoperasianTuks[];
+}

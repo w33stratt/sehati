@@ -1,0 +1,13 @@
+<form nz-form [formGroup]="filterForm" nzLayout="vertical">
+  <div nz-row [nzGutter]="{ xs: 2, sm: 2, md: 12, lg: 12 }" nzAlign="bottom">
+    <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="12" nzLg="8" nzXl="8">
+      <nz-form-item>
+        <nz-form-control>
+          <nz-input-group nzSuffixIcon="search">
+            <input formControlName="keywords" nz-input placeholder="Cari Pengguna..." />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+</form>

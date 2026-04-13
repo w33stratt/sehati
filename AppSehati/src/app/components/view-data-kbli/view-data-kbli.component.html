@@ -1,0 +1,45 @@
+
+    <ion-accordion value="view-data-kbli">
+      <!-- Accordion header -->
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Data KBLI</ion-label>
+      </ion-item>
+
+      <!-- Accordion collapsible content -->
+      
+        <ion-list slot="content" *ngIf="tersusKBLI">
+          <ion-item *ngFor="let item of tersusKBLI; trackBy: trackByTersusKbli">
+            <ion-grid>
+              <ion-row class="tersus-row">
+                <ion-col class="tersus-kode-col">
+                  <ion-label class="tersus-title">Kode</ion-label>
+                  <div><strong>{{item?.kbli?.id}}</strong></div>
+                </ion-col>
+                <ion-col class="tersus-judul-col">
+                  <ion-label class="tersus-title">Judul</ion-label>
+                  <div><strong>{{item?.kbli?.title}}</strong></div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        </ion-list>
+
+        <ion-list slot="content" *ngIf="tuksKBLI">
+          <ion-item *ngFor="let item of tuksKBLI; trackBy: trackByTuksKbli">
+            <ion-grid>
+              <ion-row class="tersus-row">
+                <ion-col class="tersus-kode-col">
+                  <ion-label class="tersus-title">Kode</ion-label>
+                  <div><strong>{{item?.kbli?.id}}</strong></div>
+                </ion-col>
+                <ion-col class="tersus-judul-col">
+                  <ion-label class="tersus-title">Judul</ion-label>
+                  <div><strong>{{item?.kbli?.title}}</strong></div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        </ion-list>
+    
+    </ion-accordion>
+  

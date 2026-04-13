@@ -1,0 +1,49 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+    <nz-form-label nzRequired>Kapal</nz-form-label>
+    <button nz-button nzType="primary" (click)="add()">
+        <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+    </button>
+</div>
+
+<nz-table>
+    <thead>
+        <tr>
+            <th>Tipe</th>
+            <th>Fasilitas</th>
+            <th>Jumlah Kunjungan</th>
+            <th>Tanggal Mulai</th>
+            <th>Tanggal Selesai</th>
+            <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let perData of vesselServiceInfoArray.value; let i = index">
+            <td>{{ perData.type | eblankoVeselServiceType }}</td>
+            <td>{{ perData.facility }}</td>
+            <td>{{ perData.visitQuantity }}</td>
+            <td>{{ perData.startDate | formatDateTimeLocal:(true)}}</td>
+            <td>{{ perData.endDate| formatDateTimeLocal:(true) }}</td>
+            <td nzAlign="right" *ngIf="!readOnly">
+                <nz-space>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+                        nzTooltipPlacement="top" (click)="editAt(i)">
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+                        nzShape="circle" (click)="deleteAt(i)">
+                        <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                </nz-space>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+    [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+    <ng-template #modalTitle>Form Informasi Layanan Kapal</ng-template>
+    <ng-template #modalContent>
+        <app-eblanko-vessel-service-info-form [data]="selectedData"
+            (dataSave)="onDataSave($event)"></app-eblanko-vessel-service-info-form>
+    </ng-template>
+</nz-modal>

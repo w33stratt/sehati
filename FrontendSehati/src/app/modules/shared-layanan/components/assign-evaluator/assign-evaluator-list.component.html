@@ -1,0 +1,81 @@
+<div class="button-table">
+  <button nz-button nzType="primary" (click)="showModal()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table
+  #table
+  [nzData]="evaluators"
+  [nzShowPagination]="false"
+  [nzBordered]="true"
+  nzSize="small"
+>
+  <thead>
+    <tr>
+      <th>Nama</th>
+      <th *ngIf="hasLeader">Ketua</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let evaluator of table.data; let i = index">
+      <td>{{ evaluator.evaluator?.employee?.name }}</td>
+      <td *ngIf="hasLeader">
+        <span
+          nz-icon
+          [nzType]="'check-circle'"
+          [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"
+          *ngIf="evaluator.isLeader"
+        ></span>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <ng-container *ngIf="hasLeader && !evaluator.isLeader">
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzType="default"
+              nzTooltipTitle="Set sebagai Ketua"
+              nzShape="circle"
+              nzTooltipPlacement="top"
+              (click)="setLeaderAt(i)"
+            >
+              <i nz-icon nzType="arrow-up" nzTheme="outline"></i>
+            </button>
+          </ng-container>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzDanger
+            nzTooltipTitle="Hapus"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="deleteAt(i)"
+          >
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="closeModal()"
+>
+  <ng-template #modalTitle>Form Pilih Pegawai</ng-template>
+  <ng-template #modalContent>
+    <app-employee-picker-form
+      (employeePick)="onEmployeePick($event)"
+    ></app-employee-picker-form>
+  </ng-template>
+</nz-modal>

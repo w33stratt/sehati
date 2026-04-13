@@ -1,0 +1,82 @@
+@if (!viewOnly) {
+  <div class="button-table">
+    <button nz-button nzType="primary" (click)="toggleModal(true)">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Tambah
+    </button>
+  </div>
+}
+
+<nz-table #table [nzData]="data" [nzShowPagination]="false" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Petugas</th>
+      @if (!viewOnly) {
+        <th nzAlign="right">Aksi</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let datum of table.data; let i = index">
+      <td>{{ datum.name }}</td>
+      @if (!viewOnly) {
+        <td nzAlign="right">
+          <nz-space>
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzType="default"
+              nzDanger
+              nzTooltipTitle="Hapus"
+              nzShape="circle"
+              nzTooltipPlacement="top"
+              (click)="deleteAt(i)">
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </button>
+          </nz-space>
+        </td>
+      }
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="toggleModal(false)">
+  <ng-template #modalTitle>Form {{ title }}</ng-template>
+  <ng-template #modalContent>
+    <form nzLayout="vertical" [formGroup]="form">
+      <nz-form-item>
+        <nz-form-control [nzErrorTip]="fkSupervisorFormError">
+          <nz-select
+            formControlName="satker"
+            nzShowSearch
+            nzServerSearch
+            nzAllowClear
+            nzPlaceHolder="Cari Pengawas Kegiatan (min 3 huruf)"
+            (nzOnSearch)="onSearchList($event)">
+            <nz-option *ngFor="let item of list" [nzValue]="item" [nzLabel]="item.name"></nz-option>
+          </nz-select>
+          <ng-template #fkSupervisorFormError let-control>
+            <ng-container *ngIf="control.errors.required">Petugas diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-divider></nz-divider>
+
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Batal
+          </button>
+          <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">Simpan</button>
+        </nz-space>
+      </div>
+    </form>
+  </ng-template>
+</nz-modal>

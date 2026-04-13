@@ -1,0 +1,98 @@
+<app-header title="Jadwal Kapal" img="assets/images/background/BG_vessel-schedule.webp"></app-header>
+
+<div class="ornament">
+  <div class="ornament_item">
+    <div class="container">
+      <div class="vessel-schedule">
+        <form [formGroup]="filterForm">
+          <div class="search-section">
+
+            <div class="search-section__grid">
+              <div nz-row [nzGutter]="[ 4, 6 ]" nzAlign="bottom">
+                <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="20" nzXl="20">
+                  <div class="search-section__grid-item search-section__grid-item--filter">
+                    <nz-form-control [style]="'width: 100%'">
+                      <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortOriginId"
+                        nzPlaceHolder="Cari Keberangkatan" (nzOnSearch)="onSearchOriginPort($event)">
+                        <nz-option *ngFor="let port of originPorts" [nzValue]="port.code"
+                          [nzLabel]="port.code == '000' ? port.name : port.name + ' (' + port.code + ') ' + ' - ' + port.region.name + ' - ' + port.region.parent?.name">
+                        </nz-option>
+                      </nz-select>
+                    </nz-form-control>
+
+                    <div class="responsive">
+                      <button nz-button nzType="primary" nzShape="circle" disabled>
+                        <span nz-icon nzType="double-right" nzTheme="outline"></span>
+                      </button>
+                    </div>
+
+                    <nz-form-control [style]="'width: 100%'">
+                      <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortDestinationId"
+                        nzPlaceHolder="Cari Tujuan" (nzOnSearch)="onSearchDestinationPort($event)">
+                        <nz-option *ngFor="let port of destinationPorts" [nzValue]="port.code"
+                          [nzLabel]="port.code == '000' ? port.name : port.name + ' (' + port.code + ') ' + ' - ' + port.region.name + ' - ' + port.region.parent?.name">
+                        </nz-option>
+                      </nz-select>
+                    </nz-form-control>
+                  </div>
+                </div>
+              </div>
+
+              <div nz-row [nzGutter]="[ 4, 6 ]" nzAlign="bottom">
+                <div nz-col class="gutter-row" nzXs="18" nzSm="18" nzMd="18" nzLg="4" nzXl="4">
+                  <div class="search-section__grid-item search-section__grid-item--port">
+                    <nz-form-control>
+                      <nz-date-picker formControlName="estimatedDepartureDate" nzFormat="dd-MM-yyyy"
+                        [style]="'width: 100%'">
+                      </nz-date-picker>
+                    </nz-form-control>
+                  </div>
+                </div>
+                <div nz-col class="gutter-row" nzXs="6" nzSm="6" nzMd="6" nzLg="4" nzXl="2">
+                  <div class="search-section__grid-item search-section__grid-item--search-date">
+                    <nz-form-control>
+                      <nz-select formControlName="timeZone">
+                        <nz-option [nzValue]="7" nzLabel="WIB"></nz-option>
+                        <nz-option [nzValue]="8" nzLabel="WITA"></nz-option>
+                        <nz-option [nzValue]="9" nzLabel="WIT"></nz-option>
+                      </nz-select>
+                    </nz-form-control>
+                  </div>
+                </div>
+                <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="6">
+                  <div class="search-section__grid-item search-section__grid-item--search">
+                    <nz-form-control>
+                      <input nz-input formControlName="keywords" placeholder="Cari kapal" />
+                    </nz-form-control>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <ng-container *ngIf="isLoading">
+          @for (item of skeletonArray; track $index) {
+          <div class="load-card">
+            <nz-skeleton [nzActive]="true"></nz-skeleton>
+          </div>
+          }
+        </ng-container>
+
+        <ng-container *ngIf="!isLoading">
+          @for (item of entities; track $index) {
+          <app-vessel-schedule-card [voyage]="item" [templateType]="'dynamicCard'"></app-vessel-schedule-card>
+          } @empty {
+          <div class="container-empty">
+            <nz-empty></nz-empty>
+          </div>
+          }
+        </ng-container>
+
+        <!-- <app-vessel-schedule-card [templateType]="'staticCard'"></app-vessel-schedule-card> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-call-to-action></app-call-to-action>

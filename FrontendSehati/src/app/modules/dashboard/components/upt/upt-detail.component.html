@@ -1,0 +1,365 @@
+<div class="header-detail-container">
+  <div class="header-detail-container-item">
+    <span nz-icon nzType="arrow-left" nzTheme="outline" [style]="'cursor: pointer; margin-right: 4px;'"
+      (click)="back()"></span>
+    <div class="header-detail-container-item_title">{{(upt?.name || 'N/A')}}</div>
+    <div class="header-detail-container-item_description"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="custom-card-detail">
+    <div class="content-pic">
+      <div id="map" [style]="'height: 450px'" leaflet [leafletOptions]="leafletOptions">
+      </div>
+    </div>
+    <div class="content">
+      <div class="content-body">
+        <nz-tabset>
+          <nz-tab nzTitle="Data UPT">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data UPT</h4>
+                  <nz-divider></nz-divider>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nama</div>
+                      <div class="text-value">{{upt?.name || '-'}}</div>
+                    </div>
+                  </div>
+                  <!-- <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Klasifikasi</div>
+                      <div class="text-value"></div>
+                    </div>
+                  </div> -->
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Kategori</div>
+                      <div class="text-value">{{upt?.category || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Alamat</div>
+                      <div class="text-value">{{upt?.address || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nomor Telepon</div>
+                      <div class="text-value"></div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Email</div>
+                      <div class="text-value"></div>
+                    </div>
+                  </div>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+          <!-- <nz-tab nzTitle="Kapal Patroli">
+            <nz-card class="custom-card-detail">
+              <div class="header">
+                <div class="header-title">
+                  <h4 nz-typography>Daftar Kapal</h4>
+                </div>
+              </div>
+              <nz-divider></nz-divider>
+              <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-card>
+          </nz-tab> -->
+          <nz-tab nzTitle="Wilayah Kerja" *ngIf="upt?.category !== 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <nz-card class="custom-card-detail">
+              <div class="header">
+                <div class="header-title">
+                  <h4 nz-typography>Wilayah Kerja</h4>
+                </div>
+              </div>
+              <nz-divider></nz-divider>
+              <nz-table #poolTable [nzData]="wilkers" [nzFrontPagination]="false" nzShowSizeChanger
+                [nzTotal]="wilkerCount" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" nzSize="small"
+                (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+                <thead>
+                  <tr>
+                    <th>Nama Pelabuhan</th>
+                    <th>Lokasi</th>
+                    <th>Total terminal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let wilker of poolTable.data; let i = index">
+                    <td>
+                      <a (click)="navigateToDetail(wilker.id)">
+                        {{ wilker.name }}
+                      </a>
+                    </td>
+                    <td>{{wilker.administrativeAreaLevel2Name}}</td>
+                    <td>{{wilker.terminals?.length}}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-card>
+          </nz-tab>
+          <nz-tab nzTitle="Data Kesehatan Pelaut" *ngIf="upt?.category === 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <nz-card class="card-content-detail">
+              <div class="header">
+                <div class="header-title">
+                  <h4 nz-typography>Data Kesehatan Pelaut</h4>
+                </div>
+              </div>
+              <nz-divider></nz-divider>
+              <nz-table #poolTable [nzFrontPagination]="false" nzSize="small" [nzPageSize]="50"
+                [nzScroll]="{x: 'max-content'}">
+                <thead>
+                  <tr>
+                    <th>Kode Pelaut</th>
+                    <th>Nama</th>
+                    <th>Tempat/Tanggal Lahir</th>
+                    <th>Jenis Kelamin</th>
+                    <th>Status</th>
+                    <th>No.Sertifikat Kesehatan Pelaut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-card>
+          </nz-tab>
+          <nz-tab nzTitle="Laporan Keuangan" *ngIf="upt?.category !== 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Pendapatan</h4>
+                  <nz-divider></nz-divider>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Pendapatan PNBP</div>
+                      <div class="text-value"></div>
+                    </div>
+                  </div>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+          <nz-tab nzTitle="Sarana dan Prasarana" *ngIf="upt?.category !== 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Sarana dan Prasarana</h4>
+                  <nz-divider></nz-divider>
+                  <nz-card class="card-content-detail">
+                    <h4 nz-typography>Kapal Negara</h4>
+                    <nz-divider></nz-divider>
+                    <div class="header-subtitle">
+                      <div class="small-statistic">
+                        <div class="small-statistic_title" [style]="'margin: 5px'">Total Kapal:
+                          {{StateVesselTable.data?.length}}</div>
+                      </div>
+                    </div>
+                    <nz-table #StateVesselTable [nzData]="stateVessel" [nzFrontPagination]="false" nzSize="small">
+                      <thead>
+                        <tr>
+                          <th>Nama Kapal</th>
+                          <th>Nomor Kapal</th>
+                          <th>Klasifikasi Kapal</th>
+                          <th>Bahan Bakar Kapal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of stateVessel">
+                          <td>{{item.vesselName}}</td>
+                          <td>{{item.number}}</td>
+                          <td>{{item.vesselClassifications}}</td>
+                          <td>{{item.vesselFuelName}}</td>
+                        </tr>
+                      </tbody>
+                    </nz-table>
+                  </nz-card>
+                  <!-- <nz-card class="card-content-detail">
+                    <h4 nz-typography>Gudang</h4>
+                    <nz-divider></nz-divider>
+                  </nz-card>
+                  <nz-card class="card-content-detail">
+                    <h4 nz-typography>Gedung Kantor</h4>
+                    <nz-divider></nz-divider>
+                  </nz-card>
+                  <nz-card class="card-content-detail">
+                    <h4 nz-typography>Kendaraan</h4>
+                    <nz-divider></nz-divider>
+                  </nz-card>
+                  <nz-card class="card-content-detail">
+                    <h4 nz-typography>Senjata</h4>
+                    <nz-divider></nz-divider>
+                  </nz-card> -->
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+          <nz-tab nzTitle="Beban Kerja UPT" *ngIf="upt?.category !== 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <ng-template nz-tab>
+              <nz-card class="custom-card-detail">
+                <div class="header">
+                  <div class="header-title">
+                    <h4 nz-typography>Beban Kerja UPT</h4>
+                  </div>
+                </div>
+                <nz-divider></nz-divider>
+                <app-superset-dashboard dashboardId="87171277-b3f0-4c56-bd97-ec43ca68f9c5"></app-superset-dashboard>
+              </nz-card>
+            </ng-template>
+          </nz-tab>
+          <nz-tab nzTitle="Data SBNP" *ngIf="upt?.category === 'DISTRIK NAVIGASI'">
+            <div nz-row nzGutter="24">
+              <div nz-col nzSpan="24">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data SBNP</h4>
+                  <nz-divider></nz-divider>
+                  <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                    <thead>
+                      <tr>
+                        <th>Nama</th>
+                        <th>Kode SBNP</th>
+                        <th>Nomor Daftar Suar Indonesia</th>
+                        <th>Kategori</th>
+                        <th>Pemilik</th>
+                        <th>Jenis SBNP</th>
+                        <th>Titik Koordinat Longitude</th>
+                        <th>Titik Koordinat Latitude</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </nz-table>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+          <nz-tab nzTitle="Daftar Bengkel Sertifikasi"
+            *ngIf="upt?.category === 'BALAI TEKNOLOGI KESELAMATAN PELAYARAN'">
+            <ng-template nz-tab>
+              <nz-card class="custom-card-detail">
+                <div class="header">
+                  <div class="header-title">
+                    <h4 nz-typography>Daftar Alamat Bengkel</h4>
+                  </div>
+                </div>
+                <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                  <thead>
+                    <tr>
+                      <th>Nama</th>
+                      <th>Alamat</th>
+                      <th>No. Telephone</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of itemService">
+                      <td>{{item.leader}}</td>
+                      <td>{{item.address}}</td>
+                      <td>{{item.phone}}</td>
+                      <td>{{item.email}}</td>
+                    </tr>
+                  </tbody>
+                </nz-table>
+              </nz-card>
+            </ng-template>
+          </nz-tab>
+          <nz-tab nzTitle="Daftar Jumlah Alat Keselamatan Kapal"
+            *ngIf="upt?.category === 'BALAI TEKNOLOGI KESELAMATAN PELAYARAN'">
+            <ng-template nz-tab>
+              <nz-card class="custom-card-detail">
+                <div class="header">
+                  <div class="header-title">
+                    <h4 nz-typography>Daftar Kapal</h4>
+                  </div>
+                </div>
+                <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                  <thead>
+                    <tr>
+                      <th>Nama Kapal</th>
+                      <th>Tipe Kapal</th>
+                      <th>Pemilik</th>
+                      <th>Jumlah Alat Keselamatan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of vesselSafetyTools">
+                      <td>{{item.vesselName}}</td>
+                      <td>{{item.vesselType}}</td>
+                      <td>{{item.vesselOwnerName}}</td>
+                      <td>{{item.itemName}}</td>
+                    </tr>
+                  </tbody>
+                </nz-table>
+              </nz-card>
+            </ng-template>
+          </nz-tab>
+          <nz-tab nzTitle="Data Statistik" *ngIf="upt?.category === 'BALAI TEKNOLOGI KESELAMATAN PELAYARAN'">
+            <ng-template nz-tab>
+              <nz-card class="card-content-detail">
+                <div class="header">
+                  <div class="header-title">
+                    <h4 nz-typography>Statistik Alat Keselamatan</h4>
+                  </div>
+                  <nz-divider></nz-divider>
+                </div>
+                <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                </nz-table>
+              </nz-card>
+            </ng-template>
+          </nz-tab>
+          <nz-tab nzTitle="Statistik dan Pelaporan" *ngIf="upt?.category === 'BALAI KESEHATAN KERJA PELAYARAN'">
+            <ng-template nz-tab>
+              <nz-card class="card-content-detail">
+                <div class="header">
+                  <div class="header-title">
+                    <h4 nz-typography>Statistik dan Pelaporan</h4>
+                  </div>
+                  <nz-divider></nz-divider>
+                </div>
+                <nz-table #poolTable [nzFrontPagination]="false" nzSize="small">
+                </nz-table>
+              </nz-card>
+            </ng-template>
+          </nz-tab>
+        </nz-tabset>
+      </div>
+    </div>
+  </div>
+</div>

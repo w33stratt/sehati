@@ -1,0 +1,231 @@
+<nz-layout class="app-layout">
+  <ng-container *ngIf="(user$ | async) as user">
+    <nz-sider *ngIf="user?.role?.length > 0" class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="lg"
+      [(nzCollapsed)]="isCollapsed" [nzCollapsedWidth]="64" [nzTrigger]="null" nzTheme="light">
+      <div class="sidebar-logo">
+        <a routerLink="/">
+          <img src="assets/images/logo-kemenhub.webp" alt="logo">
+          <h1>Maritimhub</h1>
+        </a>
+      </div>
+      <ul nz-menu nzTheme="light" nzMode="inline" class="sider-scroll" nzInlineCollapsed="isCollapsed">
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+          <a routerLink="/layanan/home">
+            <i nz-icon nzType="home" nzTheme="outline"></i>
+            <span>Beranda Pelayanan</span>
+          </a>
+        </li>
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Administrator]"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}"
+          routerLink="/dashboard/map">
+          <i nz-icon nzType="dashboard" nzTheme="outline"></i>
+          <span>Dashboard Utama</span>
+        </li>
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected" *exceptRole="[SehatiRole.Company]"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+          <a routerLink="/layanan/task">
+            <nz-space>
+              <div *nzSpaceItem>
+                <i nz-icon nzType="file-text" nzTheme="outline"></i>
+                <span>Daftar Tugas</span>
+              </div>
+              <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{backgroundColor: '#fa541c'}"
+                [nzCount]="totalTaskCount">
+              </nz-badge>
+            </nz-space>
+          </a>
+        </li>
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+          <a routerLink="/layanan/process">
+            <span nz-icon nzType="file-sync" nzTheme="outline"></span>
+            <span>Proses Berjalan</span>
+          </a>
+        </li>
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}"
+          routerLink="/layanan/menu">
+          <i nz-icon nzType="form" nzTheme="outline"></i>
+          <span>Daftar Layanan</span>
+        </li>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'tersus'">
+          <li nz-submenu nzTitle="Layanan Tersus" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)"
+            nzOpen>
+            <app-menu-pembangunan-tersus [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pengoperasian-tersus [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pengembangan-tersus [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pengoperasian-tersus [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pembangunan-tersus [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pengembangan-tersus [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-penyesuaian-tersus [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-tersus-temporary [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'tuks'">
+          <li nz-submenu nzTitle="TUKS" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+            <app-menu-pembangunan-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pengoperasian-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pengembangan-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pengoperasian-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pembangunan-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-perpanjangan-pengembangan-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-penyesuaian-tuks [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-tuks-temporary [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'kplp'">
+          <li nz-submenu nzTitle="KPLP" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+            <app-menu-rso [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pba-salvage [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pba-pembangunan-instalasi-perairan [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-pba-sutt [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-pba-pemanfaatan-instalasi-perairan [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-pba-pembongkaran-instalasi-perairan [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'kepelabuhanan'">
+          <li nz-submenu nzTitle="Kepelabuhanan" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+            <app-menu-keruk-kerja-keruk [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-keruk-kerja-reklamasi [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-keruk-keruk-dan-reklamasi [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-keruk-perpanjangan-kerja-reklamasi [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-keruk-perpanjangan-kerja-keruk [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            <app-menu-keruk-perpanjangan-keruk-dan-reklamasi [taskTypeDict]="taskTypeDict"
+              [taskDetailDict]="taskDetailDict" />
+            <app-menu-pemanfaatan-garis-pantai [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'perkapalan-kelautan'">
+          <li nz-submenu nzTitle="Perkapalan dan Kelautan" nzIcon="audit"
+            (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+            <app-menu-siukak [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'keuangan'">
+          <li nz-submenu nzTitle="Keuangan" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+            <app-menu-eblanko [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="(layananCategory$ | async) === 'lain-lain'">
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <li nz-submenu nzTitle="Lain-lain" nzIcon="audit" (nzOpenChange)="onOpenChange('layanan', $event)" nzOpen>
+              <app-menu-passenger-vessel-voyage [taskTypeDict]="taskTypeDict" [taskDetailDict]="taskDetailDict" />
+            </li>
+          </ng-container>
+        </ng-container>
+
+        <!-- <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Administrator]"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}"
+          routerLink="/admin/monitoring">
+          <span nz-icon nzType="control" nzTheme="outline"></span>
+          <span>Monitoring</span>
+        </li>
+
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Administrator]"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}"
+          routerLink="/admin/data-pelayanan">
+          <span nz-icon nzType="database" nzTheme="outline"></span>
+          <span>Data</span>
+        </li> -->
+
+        <li nz-menu-item routerLinkActive="ant-menu-item-selected" *exceptRole="[SehatiRole.Company]"
+          [routerLinkActiveOptions]="{ paths: 'subset', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}"
+          routerLink="/document/esign">
+          <span nz-icon nzType="file" nzTheme="outline"></span>
+          <span>Dokumen TTE</span>
+        </li>
+
+        <li nz-submenu nzTitle="Data" nzIcon="setting" [nzOpen]="openMenu().data" (nzOpenChange)="onOpenChange('data',
+          $event)">
+          <app-menu-data></app-menu-data>
+        </li>
+
+        <li nz-submenu nzTitle="Admin" nzIcon="sliders" [nzOpen]="openMenu().admin" (nzOpenChange)="onOpenChange('admin',
+          $event)" *hasRole="[SehatiRole.Administrator]">
+          <app-menu-admin></app-menu-admin>
+        </li>
+
+        <li nz-submenu nzTitle="Admin Portal" nzIcon="setting" [nzOpen]="openMenu().adminPortal"
+          *hasRole="[SehatiRole.AdministratorPortal]" (nzOpenChange)="onOpenChange('adminPortal', $event)">
+          <app-menu-admin-portal></app-menu-admin-portal>
+        </li>
+      </ul>
+    </nz-sider>
+
+    <nz-layout>
+      <ng-container *ngIf="user?.role?.length > 0">
+        <nz-header>
+          <div class="app-header">
+            <div class="left-nav">
+              <span class="trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" nzTheme="outline"
+                (click)="isCollapsed = !isCollapsed"></span>
+              <span class="trigger" nz-icon nzType="home" nzTheme="outline" routerLink="/"></span>
+            </div>
+            <div class="right-nav">
+              <span class="user-info">
+                <i nz-icon nzType="user" nzTheme="outline"></i>
+                <span class="user-info_text" nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu">
+                  {{(user$ | async)?.full_name | appTruncate : 15}}
+                  <span nz-icon nzType="down"></span>
+                </span>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item>
+                      <a href="https://sso-portal-dev.hubla.dephub.go.id/account/forgot-password">
+                        <span nz-icon nzType="lock" nzTheme="outline"></span>
+                        Ubah Kata Sandi
+                      </a>
+                    </li>
+                    <li nz-menu-item>
+                      <a href="https://sso-portal-dev.hubla.dephub.go.id/account/">
+                        <span nz-icon nzType="safety" nzTheme="outline"></span>
+                        Authentikasi Dua Faktor
+                      </a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </span>
+              <span>
+                <i class="trigger" (click)="logout()" nz-icon nzType="logout" nzTheme="outline"></i>
+              </span>
+            </div>
+          </div>
+        </nz-header>
+        <nz-page-header class="site-page-header" [nzGhost]="false" nzBackIcon [nzTitle]="title$ | async">
+        </nz-page-header>
+      </ng-container>
+
+      <nz-content>
+        <div class="inner-content">
+          <router-outlet></router-outlet>
+        </div>
+      </nz-content>
+    </nz-layout>
+  </ng-container>
+</nz-layout>
+
+<nz-drawer [nzClosable]="false" [nzVisible]="visible" nzPlacement="right" nzTitle="Basic Drawer" (nzOnClose)="close()">
+  <ng-container *nzDrawerContent>
+    <div nz-menu nzTheme="light" nzMode="inline">
+      <div nz-menu-item routerLink="/"><a routerLink="">Beranda</a></div>
+      <div nz-menu-item routerLink="/"><a routerLink="">Tentang Kami</a></div>
+      <div nz-menu-item routerLink="/"><a routerLink="">Kontak</a></div>
+      <div nz-menu-item routerLink="/"><a routerLink="">FAQ</a></div>
+      <div nz-menu-item routerLink="/"><a routerLink="">Admin</a></div>
+    </div>
+  </ng-container>
+</nz-drawer>

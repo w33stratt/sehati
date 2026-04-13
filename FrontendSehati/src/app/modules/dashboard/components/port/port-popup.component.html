@@ -1,0 +1,60 @@
+<div *ngIf="isLoading" class="loading-container">
+  <nz-spin nzSimple></nz-spin>
+</div>
+<div class="pop-container" *ngIf="!isLoading">
+  <div class="content">
+    <div class="content-pic">
+      <!-- TODO static to Dynamic data -->
+      <img src="assets/images/tanjuk-priok-img.png" [fallback]="'assets/images/no-image/no-image-medium.jpg'" [hidden]="loadError" width="250" height="141" alt="" />
+      <img *ngIf="loadError" [src]="fallback" width="250" height="141" alt="error" />
+    </div>
+    <div class="content-header">
+      <div class="content-header_img">
+        <img src="assets/images/Bendera-Indonesia.png" alt="flag">
+      </div>
+      <div class="content-header_text">
+        <div class="title">{{(port?.name | appTruncate:40) || 'N/A'}}</div>
+        <div class="type">Pelabuhan Utama</div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="content-body_item flex">
+        <div>
+          <div class="label">Kedatangan <span class="icon" nz-icon nzType="left-circle" nzTheme="outline"></span>
+          </div>
+          <div class="value">{{port?.vesselArrivalCount || 'N/A'}}</div>
+        </div>
+        <div>
+          <div class="label">Keberangkatan <span class="icon" nz-icon nzType="right-circle" nzTheme="outline"></span>
+          </div>
+          <div class="value">{{port?.vesselDepartureCount || 'N/A'}}</div>
+        </div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">UNLOCODE</div>
+        <div class="value">{{port?.unlocode || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">UPT</div>
+        <div class="value">{{(port?.satuanKerjaName | appTruncate: 55) || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Hirarki</div>
+        <div class="value">{{port?.hierarchy || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Kapal Dalam Pelabuhan</div>
+        <div class="value">{{port?.vesselArrivalCount - port?.vesselDepartureCount || 'N/A'}}</div>
+      </div>
+    </div>
+    <div class="content-action">
+      <button class="button-cst" routerLink="/dashboard/port/{{portId}}/detail" [queryParams]="{tab: 'data'}" [state]="state">
+        Detail Pelabuhan
+      </button>
+    </div>
+    <div class="content-info">
+      <!-- TODO static to Dynamic data -->
+      <div>Data diperbarui: <strong>Pukul 01:00 WIB</strong><br> jika ada perubahan</div>
+    </div>
+  </div>
+</div>

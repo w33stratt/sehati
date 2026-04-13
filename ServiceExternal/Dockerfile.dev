@@ -1,0 +1,26 @@
+# Use the .NET 8.0 runtime as the base image
+# This image contains the .NET runtime and ASP.NET Core runtime
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS base
+WORKDIR /app
+EXPOSE 5053
+
+# Use the .NET 8.0 SDK as the base image for the build stage
+# This image contains the .NET SDK which we need to build our application
+FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+WORKDIR /src
+
+# Copy csproj files and restore dependencie0s
+# This is done separately from copying the rest of the code to take advantage of Docker's layer caching
+COPY ["ServiceExternal/ServiceExternal.csproj", "ServiceExternal/"]  
+COPY ["MicrovacWebCore/MicrovacWebCore.csproj", "MicrovacWebCore/"]
+COPY ["Model/Model.csproj", "Model/"] 
+RUN dotnet restore "ServiceExternal/ServiceExternal.csproj" 
+
+# Copy the rest of the code and build the application
+COPY ServiceExternal/ ServiceExternal/
+COPY MicrovacWebCore/ MicrovacWebCore/
+COPY Model/ Model/
+RUN dotnet build "ServiceExternal/ServiceExternal.csproj" -c Debug -o /app/build
+
+WORKDIR "/src/ServiceExternal" 
+ENTRYPOINT ["dotnet", "watch", "run", "--no-launch-profile"]

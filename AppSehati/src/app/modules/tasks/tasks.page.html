@@ -1,0 +1,116 @@
+<ion-content [fullscreen]="true">
+  <div class="header-content">
+    <ion-grid>
+      <ion-row class="ion-justify-content-between">
+        <ion-col size="auto">
+          <div>
+            <p class="welcome-title">Selamat Datang, {{employee?.name}}! </p>
+          </div>
+        </ion-col>
+        <ion-col size="auto">
+          <ion-button fill="outline" shape="round" (click)="logout()"><ion-icon slot="icon-only" name="power-outline"></ion-icon></ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="card wave-animate">
+      <ion-grid>
+        <ion-row class="ion-align-items-center">
+          <ion-col>
+            <div class="card__content">
+              <div class="card__profile">
+                <img src="assets/image/user-svgrepo-com.png" alt="Profile Photo" class="profile-picture" />
+              </div>
+              <!-- <h2 nz-typography class="card__title welcome-title">Selamat Datang, {{employee?.name}}!</h2> -->
+              <div class="card__content_wrapper">
+                <!-- <div class="card__content_wrapper_name">{{employee?.name}}</div> -->
+                <!-- <div class="card__content_wrapper_email">{{employee?.email}}</div>
+          <div class="card__content_wrapper_phone">{{employee?.phoneNumber}}</div>
+          <div class="card__content_wrapper_position">{{employee?.satuanKerja?.name}}</div>
+          <div class="card__content_wrapper_department">Direktorat Jenderal Perhubungan Laut</div> -->
+              </div>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="card__content border">
+              <div class="card__content_wrapper">
+                <div class="card__content_wrapper_duty">
+                  <span class="circle-sm"></span>
+                  Tugas
+                </div>
+                <div class="card__content_wrapper_number">{{totalTaskCount}}</div>
+                <div class="card__content_wrapper_request">Permohonan</div>
+              </div>
+              <!-- <div class="right-content">
+            <img src="assets/image/icon/inbox-solid.svg" alt="Icon" class="card-icon">
+        </div> -->
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+
+  <div>
+    <ion-list>
+      <ion-item>
+        <ion-select justify="end" interface="popover" placeholder="Pilih Layanan" (ionChange)="handleChange($event)">
+          <ion-select-option *ngFor="let item of listTask" [value]="item.key">{{item.value}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <app-berita-acara-pembangunan-tersus-list
+    *ngIf="selectedTask == 'berita-acara-pembangunan-tersus'"></app-berita-acara-pembangunan-tersus-list>
+  <app-berita-acara-pembangunan-tersus-list *ngIf="selectedTask == 'berita-acara-pembangunan-tersus'"></app-berita-acara-pembangunan-tersus-list>
+  <app-berita-acara-pengembangan-tersus-list *ngIf="selectedTask == 'berita-acara-pengembangan-tersus'"></app-berita-acara-pengembangan-tersus-list>
+  <app-berita-acara-pengoperasian-tersus-list *ngIf="selectedTask == 'berita-acara-pengoperasian-tersus'"></app-berita-acara-pengoperasian-tersus-list>
+  <app-berita-acara-penyesuaian-tersus-list *ngIf="selectedTask == 'berita-acara-penyesuaian-tersus'"></app-berita-acara-penyesuaian-tersus-list>
+  <app-berita-acara-perpanjangan-pembangunan-tersus-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pembangunan-tersus'"></app-berita-acara-perpanjangan-pembangunan-tersus-list>
+  <app-berita-acara-perpanjangan-pengembangan-tersus-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengembangan-tersus'"></app-berita-acara-perpanjangan-pengembangan-tersus-list>
+  <app-berita-acara-perpanjangan-pengoperasian-tersus-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengoperasian-tersus'"></app-berita-acara-perpanjangan-pengoperasian-tersus-list>
+  <app-pembangunan-tersus-list *ngIf="selectedTask == 'pembangunan-tersus'"></app-pembangunan-tersus-list>
+  <app-pengembangan-tersus-list *ngIf="selectedTask == 'pengembangan-tersus'"></app-pengembangan-tersus-list>
+  <app-pengoperasian-tersus-list *ngIf="selectedTask == 'pengoperasian-tersus'"></app-pengoperasian-tersus-list>
+  <app-penyesuaian-tersus-list *ngIf="selectedTask == 'penyesuaian-tersus'"></app-penyesuaian-tersus-list>
+  <app-perpanjangan-pembangunan-tersus-list *ngIf="selectedTask == 'perpanjangan-pembangunan-tersus'"></app-perpanjangan-pembangunan-tersus-list>
+  <app-perpanjangan-pengembangan-tersus-list *ngIf="selectedTask == 'perpanjangan-pengembangan-tersus'"></app-perpanjangan-pengembangan-tersus-list>
+  <app-perpanjangan-pengoperasian-tersus-list *ngIf="selectedTask == 'perpanjangan-pengoperasian-tersus'"></app-perpanjangan-pengoperasian-tersus-list>
+  <app-berita-acara-perpanjangan-pengoprasian-tersus-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengoprasian-tersus-list'"></app-berita-acara-perpanjangan-pengoprasian-tersus-list>
+  <app-perpanjangan-pengoprasian-tersus-list *ngIf="selectedTask == 'perpanjangan-pengoprasian-tersus-list'"></app-perpanjangan-pengoprasian-tersus-list>
+  
+  <!-- Tuks -->
+  <app-berita-acara-pembangunan-tuks-list  *ngIf="selectedTask == 'berita-acara-pembangunan-tuks'"></app-berita-acara-pembangunan-tuks-list>
+  <app-pembangunan-tuks-list  *ngIf="selectedTask == 'pembangunan-tuks'"></app-pembangunan-tuks-list>
+  <app-berita-acara-pengoperasian-tuks-list  *ngIf="selectedTask == 'berita-acara-pengoperasian-tuks'"></app-berita-acara-pengoperasian-tuks-list>
+  <app-pengoperasian-tuks-list  *ngIf="selectedTask == 'pengoperasian-tuks'"></app-pengoperasian-tuks-list>
+  <app-berita-acara-pengembangan-tuks-list  *ngIf="selectedTask == 'berita-acara-pengembangan-tuks'"></app-berita-acara-pengembangan-tuks-list>
+  <!-- <app-berita-acara-perpanjangan-pengoprasian-tersus-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengoprasian-tersus-list'"></app-berita-acara-perpanjangan-pengoprasian-tersus-list>
+  <app-perpanjangan-pengoprasian-tersus-list *ngIf="selectedTask == 'perpanjangan-pengoprasian-tersus-list'"></app-perpanjangan-pengoprasian-tersus-list> -->
+  <app-pengembangan-tuks-list *ngIf="selectedTask == 'pengembangan-tuks'"></app-pengembangan-tuks-list>
+  <app-berita-acara-perpanjangan-pengoperasian-tuks-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengoperasian-tuks'"></app-berita-acara-perpanjangan-pengoperasian-tuks-list>
+  <app-berita-acara-perpanjangan-pengembangan-tuks-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pengembangan-tuks'"></app-berita-acara-perpanjangan-pengembangan-tuks-list>
+  <app-perpanjangan-pengembangan-tuks-list *ngIf="selectedTask == 'perpanjangan-pengembangan-tuks'"></app-perpanjangan-pengembangan-tuks-list>
+  <app-berita-acara-penyesuaian-tuks-list *ngIf="selectedTask == 'berita-acara-penyesuaian-tuks'"></app-berita-acara-penyesuaian-tuks-list>
+  <app-penyesuaian-tuks-list *ngIf="selectedTask == 'penyesuaian-tuks'"></app-penyesuaian-tuks-list>
+  <app-tuks-temporary-list *ngIf="selectedTask == 'tuks-temporary'"></app-tuks-temporary-list>
+  <app-perpanjangan-pengoperasian-tuks-list *ngIf="selectedTask == 'perpanjangan-pengoperasian-tuks'"></app-perpanjangan-pengoperasian-tuks-list>
+  <app-berita-acara-perpanjangan-pembangunan-tuks-list *ngIf="selectedTask == 'berita-acara-perpanjangan-pembangunan-tuks'"></app-berita-acara-perpanjangan-pembangunan-tuks-list>
+  <app-perpanjangan-pembangunan-tuks-list *ngIf="selectedTask == 'perpanjangan-pembangunan-tuks'"></app-perpanjangan-pembangunan-tuks-list>
+  <app-siukak-list *ngIf="selectedTask == 'siukak'" ></app-siukak-list>
+  <app-pemanfaatan-garis-pantai-list *ngIf="selectedTask == 'pemanfaatan-garis-pantai'"></app-pemanfaatan-garis-pantai-list>
+  <app-rso-list *ngIf="selectedTask == 'rso'"></app-rso-list>
+  <app-salvage-pba-list *ngIf="selectedTask == 'sertifikat-standar-salvage-pba'"></app-salvage-pba-list>
+  <app-pembangunan-perairan-pba-list *ngIf="selectedTask == 'izin-membangun-bangunan-instalasi-di-perairan'"></app-pembangunan-perairan-pba-list>
+  <app-keruk-dan-reklamasi-list *ngIf="selectedTask == 'izin-kegiatan-kerja-keruk-dan-reklamasi'"></app-keruk-dan-reklamasi-list>
+  <app-perpanjangan-kerja-reklamasi-list *ngIf="selectedTask == 'sertifikat-perpanjangan-kerja-reklamasi'"></app-perpanjangan-kerja-reklamasi-list>
+  <app-perpanjangan-kerja-keruk-list *ngIf="selectedTask == 'sertifikat-perpanjangan-kerja-keruk'"></app-perpanjangan-kerja-keruk-list>
+  <app-perpanjangan-kerja-keruk-dan-reklamasi-list *ngIf="selectedTask == 'sertifikat-perpanjangan-kerja-keruk-dan-reklamasi'"></app-perpanjangan-kerja-keruk-dan-reklamasi-list>
+
+  <app-kerja-keruk-list *ngIf="selectedTask == 'kerja-keruk'"></app-kerja-keruk-list>
+  <app-kerja-reklamasi-list *ngIf="selectedTask == 'kerja-reklamasi'"></app-kerja-reklamasi-list>
+  <app-sutt-list *ngIf="selectedTask == 'sutt'"></app-sutt-list>
+  <app-pemanfaatan-instalasi-perairan-list *ngIf="selectedTask == 'pemanfaatan-instalasi-perairan'"></app-pemanfaatan-instalasi-perairan-list>
+  <app-pembongkaran-instalasi-perairan-list *ngIf="selectedTask == 'pembongkaran-instalasi-perairan'"></app-pembongkaran-instalasi-perairan-list>
+</ion-content>

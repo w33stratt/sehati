@@ -1,0 +1,32 @@
+<form nz-form [formGroup]="assignAuditDateForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="date">Tanggal Audit</nz-form-label>
+    <nz-form-control [nzErrorTip]="dateError">
+      <nz-date-picker [style]="'width: 100%;'" formControlName="date" nzFormat="dd MMMM yyyy">
+      </nz-date-picker>
+      <ng-template #dateError let-control>
+        <ng-container *ngIf="control.errors.required">Tanggal audit diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  @for(config of documentConfigs; track config.title) {
+  <nz-form-item>
+    <nz-form-control>
+      <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"></app-document-upload>
+    </nz-form-control>
+    <nz-alert *ngIf="f.document.touched && f.document.errors?.required" nzType="error" nzMessage="Dokumen diperlukan"
+      nzShowIcon>
+    </nz-alert>
+  </nz-form-item>
+  }
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

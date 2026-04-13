@@ -1,0 +1,122 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+  <nz-form-label nzRequired>Jadwal Transit</nz-form-label>
+  <button nz-button nzType="primary" (click)="add()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="passengerVesselVoyageTransits">
+  <thead>
+    <tr>
+      <th>Pelabuhan</th>
+      <th>Estimasi Waktu Keberangkatan</th>
+      <th>Estimasi Waktu Kedatangan</th>
+      <th>Waktu Keberangkatan</th>
+      <th>Waktu Kedatangan</th>
+      <th *ngIf="!readOnly"></th>
+      <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let perData of table.data; let i = index">
+      <td>{{ perData.port?.name }}</td>
+      <td>
+        {{
+          perData?.estimatedDepartureDate
+            ? (perData?.estimatedDepartureDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id')
+            : '-'
+        }}
+      </td>
+      <td>
+        {{
+          perData?.estimatedArrivalDate
+            ? (perData?.estimatedArrivalDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id')
+            : '-'
+        }}
+      </td>
+      <td>
+        {{
+          perData?.actualDepartureDate
+            ? (perData?.actualDepartureDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id')
+            : '-'
+        }}
+      </td>
+      <td>
+        {{
+          perData?.actualArrivalDate
+            ? (perData?.actualArrivalDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id')
+            : '-'
+        }}
+      </td>
+      <td *ngIf="!readOnly">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzTooltipTitle="Naik"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="moveUp(i)">
+            <i nz-icon nzType="arrow-up" nzTheme="outline"></i>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzTooltipTitle="Turun"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="moveDown(i)">
+            <i nz-icon nzType="arrow-down" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+      <td nzAlign="right" *ngIf="!readOnly">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzTooltipTitle="Ubah"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="editAt(i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzDanger
+            nzTooltipTitle="Hapus"
+            nzShape="circle"
+            (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  [nzWidth]="'768px'"
+  (nzOnCancel)="closeModal()"
+  [style]="'overflow-x: scroll'">
+  <ng-template #modalTitle>Form Transit</ng-template>
+  <ng-template #modalContent>
+    <app-passenger-vessel-voyage-transit-form
+      [passengerVesselVoyageTransit]="selectedTransit"
+      (transitSave)="onTransitSave($event)" />
+  </ng-template>
+</nz-modal>

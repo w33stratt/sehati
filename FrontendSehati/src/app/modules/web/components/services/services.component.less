@@ -1,0 +1,92 @@
+@import "src/styles/variables.less";
+
+:host {
+    background-color: #E7F8FF;
+    display: block;
+}
+
+.ornament {
+    position: relative;
+    overflow: hidden;
+    
+    &_item {
+        background-image: none;
+        
+        @media (min-width: 768px) {
+            background-image:
+                url('/assets/images/component-ornament/circle-dot-ornament.webp');
+            background-repeat: no-repeat;
+            background-position: 100% 5%;
+        }
+    }
+}
+
+.icon {
+    cursor: pointer;
+
+    img {
+        width: 21px;
+        height: auto;
+        margin-right: 8px;
+
+        :hover {
+            background-color: aqua;
+        }
+    }
+}
+
+.services {
+    .block-sm();
+
+    &-header {
+        margin-bottom: @space-xxxxl;
+
+        &_title {
+            text-align: center;
+
+            h3 {
+                .heading-font(clamp(@fs-xl, 3.5vw, @fs-xxxxl), @fw-semi-bold, 20px);
+                font-family: @ff-poppins;
+            }
+        }
+
+        &_sub-title {
+            margin: auto;
+            width: clamp(300px, 50vw, 800px);
+            text-align: center;
+
+            p {
+                color: #161C2D;
+                opacity: 0.7;
+            }
+        }
+    }
+
+    .tab-title {
+        .heading-font(@fs-h4, @fw-medium, 16px);
+        color: @primary-700;
+    }
+
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 16px;
+
+        .empty {
+            grid-column: span 4;
+        }
+
+        @media (min-width: 576px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 992px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+    }
+}

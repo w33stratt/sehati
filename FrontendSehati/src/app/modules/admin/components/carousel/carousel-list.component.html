@@ -1,0 +1,52 @@
+<div class="header-container">
+  <h5 nz-typography>{{ carousels.length }} Carousel</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<!-- <app-carousel-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-carousel-list-filter> -->
+<app-search-filter [filter]="query" (filterChange)="handleFilterChange($event)"></app-search-filter>
+
+<nz-table #table nsAutoHeightTable="-50" [nzData]="carousels" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th>Foto</th>
+      <th>Judul</th>
+      <th>Deskripsi</th>
+      <th nzAlign="center">Status</th>
+      <th nzAlign="center">Urutan</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let carousel of table.data; let i = index">
+      <td>
+        <div>
+          <img *ngIf="carousel.image" [style]="'width: 100%; height: auto;'"
+            [src]="serverUrl + '/carousel/image/' + carousel.image.url || fallbackImage"
+            (error)="handleImageError($event)" alt="thumbnail">
+        </div>
+      </td>
+      <td>{{carousel.title}}</td>
+      <td>{{carousel.description}}</td>
+      <td nzAlign="center"><nz-tag [nzColor]="carousel.isPublished ? 'green' : 'red'">{{carousel.isPublished == true ? 'Dipublikasi' :
+          'Tidak Dipublikasi'}}</nz-tag></td>
+      <td nzAlign="center">{{carousel.order}}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/carousel/{{carousel.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(carousel)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

@@ -1,0 +1,8 @@
+<nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" nzSize="middle" nzBordered nzLayout="vertical">
+  <nz-descriptions-item nzTitle="Nama Perusahaan"><strong>{{company?.name}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="NIB"><strong>{{company?.nib}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Provinsi"><strong>{{company?.region | getRegionName:1}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Kabupaten/Kota"><strong>{{company?.region | getRegionName:2}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Kecamatan"><strong>{{company?.region | getRegionName:3}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Kelurahan/Desa"><strong>{{company?.region | getRegionName:4}}</strong></nz-descriptions-item>  
+</nz-descriptions>

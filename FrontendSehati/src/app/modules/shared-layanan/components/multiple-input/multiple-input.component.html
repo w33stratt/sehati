@@ -1,0 +1,23 @@
+<div nz-form-item *ngFor="let control of controls; let i = index">
+  <nz-form-control>
+    <div class="textarea-wrapper">
+      <textarea
+        class="custom-textarea"
+        nz-input
+        rows="3"
+        [attr.id]="id + '-' + i"
+        [(ngModel)]="control.value"
+        (ngModelChange)="updateControlValues()"
+        (blur)="onTouched()"
+        [placeholder]="placeholder"
+      ></textarea>
+      <span
+        nz-icon
+        nzType="minus-circle-o"
+        class="dynamic-delete-button"
+        (click)="removeField(i)"
+      ></span>
+    </div>
+  </nz-form-control>
+</div>
+<button nz-button nzType="dashed" (click)="addField()">Tambah Baris</button>

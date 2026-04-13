@@ -1,0 +1,41 @@
+{
+  "BasePath": "/",
+  "Host": "http://localhost:5054",
+  "ServiceSehati": {
+    "Host": "http://localhost:5050",
+    "Username": "admin@admin.com",
+    "Password": "",
+    "ApiKey": "microvacmicrovac"
+  },
+  "ServiceJob": {
+    "Host": "http://localhost:5055",
+    "ApiKey": "microvacmicrovac"
+  },
+  "Zeebe": {
+    "Host": "zeebe.microvac.co.id",
+    "ClientId": "service-sehati",
+    "ClientSecret": "",
+    "TokenEndpoint": "https://keycloak.microvac.co.id/realms/camunda-platform/protocol/openid-connect/token",
+    "Worker": {
+      "MaxJobsActive": 10,
+      "HandlerThreads": 3,
+      "TimeoutInMilliseconds": 30000,
+      "PollIntervalInMilliseconds": 2000,
+      "PollingTimeoutInMilliseconds": 2000,
+      "RetryTimeoutInMilliseconds": 10000
+    }
+  },
+  "Cors": {
+    "AllowOrigins": []
+  },
+  "Logs": {
+    "ElasticSearch": {
+      "Host": "http://localhost:9200",
+      "DataSet": "service_sehati",
+      "Authentication": "Basic",
+      "Username": "",
+      "Password": "",
+      "ApiKey": ""
+    }
+  }
+}

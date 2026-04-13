@@ -1,0 +1,13 @@
+<form nz-form [formGroup]="seafarerForm" nzLayout="vertical">
+  <nz-form-item [style]="'margin-bottom:0px'">
+    <nz-form-label *ngIf="showLabel" nzRequired nzFor="certificateNumber">Nomor Sertifikat Pelaut</nz-form-label>
+    <nz-form-control [nzValidateStatus]="isLoading ? 'validating' : 'success'" nzHasFeedback>
+      <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="certificateNumber"
+        nzPlaceHolder="Cari Sertifikat Pelaut (16 huruf)" (nzOnSearch)="onSearchDjplSeafarer($event)">
+        <nz-option [nzValue]="data.lastCertificateNumber" [nzLabel]="data.lastCertificateNumber + ' - ' + data.name"
+          *ngFor="let data of results">
+        </nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+</form>

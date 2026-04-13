@@ -1,0 +1,15 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="fkPupId">PUP</nz-form-label>
+          <nz-form-control nzErrorTip="PUP wajib di isi">
+            <nz-select nzShowSearch nzServerSearch formControlName="fkPupId" nzAllowClear
+              nzPlaceHolder="Cari PUP (min 3 huruf)" (nzOnSearch)="onSearchPupServices($event)">
+              <nz-option [nzValue]="pupService.id" [nzLabel]="pupService.label"
+                *ngFor="let pupService of pupServices">
+              </nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+</div>

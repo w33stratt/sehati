@@ -1,0 +1,18 @@
+﻿
+
+export interface DjplVesselAnnualInspectionItem { 
+    id?: number;
+    applicationNumber?: string;
+    vesselName?: string;
+    itemCategory?: string;
+    itemSubCategory?: string;
+    itemName?: string;
+    itemSerialNumber?: string;
+    certificateNumber?: string;
+    certificateStartDate?: Date | null;
+    certificateEndDate?: Date | null;
+    isWorthUsing?: boolean | null;
+    createdAt?: Date | null;
+    updatedAt?: Date | null;
+    deletedAt?: Date | null;
+}

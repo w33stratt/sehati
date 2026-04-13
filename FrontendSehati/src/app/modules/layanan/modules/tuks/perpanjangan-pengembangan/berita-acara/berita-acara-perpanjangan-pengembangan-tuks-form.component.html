@@ -1,0 +1,103 @@
+<div class="container-form">
+  <form nz-form [formGroup]="baForm" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Peninjauan</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="auditPlanDate">
+          Rencana Tanggal Peninjauan Lapangan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="auditPlanDateError">
+          <nz-date-picker [style]="'width: 100%;'" formControlName="auditPlanDate" nzFormat="dd MMMM yyyy"></nz-date-picker>
+          <ng-template #auditPlanDateError let-control>
+            <ng-container *ngIf="control.errors.required">Rencana tanggal peninjauan lapangan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin" *hasRole="[SehatiRole.Administrator]">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkCompanyId">
+          Perusahaan
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="fkCompanyIdError">
+          <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+            nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+            <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+            </nz-option>
+          </nz-select>
+          <ng-template #fkCompanyIdError let-control>
+            <ng-container *ngIf="control.errors.required">Perusahaan diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+    </div>
+
+    <div class="section-form-margin">
+      <ng-container>
+        <div>
+          @for(config of uploadConfigurations; track config.title) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload [model]="config" [size]="'small'" (documentUpload)="onDocumentUpload($event, config)"
+                (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+          }
+        </div>
+        <nz-alert *ngIf="f.documents.touched && f.documents.errors?.missing" nzType="error" [nzMessage]="missingMessage"
+          nzShowIcon>
+          <ng-template #missingMessage>
+            Harap lengkapi dokumen wajib persyaratan
+          </ng-template>
+        </nz-alert>
+      </ng-container>
+    </div>
+
+    <div class="section-form-margin">
+      <nz-form-item>
+        <h3 nz-typography>Personil Perusahaan yang Melakukan Peninjauan</h3>
+        <nz-form-control>
+          <app-string-data-list [data]="f.companyRepresentatives.value" [title]="'Nama Personil'"
+            (dataChange)="onCompanyRepresentativesChange($event)"></app-string-data-list>
+          <nz-alert *ngIf="f.companyRepresentatives.touched && f.companyRepresentatives.errors?.minLength"
+            nzType="error" nzMessage="Nama personil diperlukan" nzShowIcon>
+          </nz-alert>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin">
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="fkSourceTuksId">Data Legalitas Terminal Untuk Kepentingan
+          Sendiri</nz-form-label>
+        <nz-form-control [nzErrorTip]="fkSourceTuksIdError">
+          <nz-select nzShowSearch nzAllowClear formControlName="fkSourceTuksId"
+            nzPlaceHolder="Pilih Terminal Untuk Kepentingan Sendiri">
+            <nz-option *ngFor="let tuks of feasibleTukses" [nzValue]="tuks.id"
+              nzLabel="TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}">
+              nzCustomContent>
+              <div>TERMINAL UNTUK KEPENTINGAN SENDIRI {{tuks.region?.name}} - {{tuks.number}} - {{tuks.permitNumber}}
+              </div>
+            </nz-option>
+          </nz-select>
+          <ng-template #fkSourceTuksIdError let-control>
+            <ng-container *ngIf="control.errors.required">Terminal untuk kepentingan sendiri diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <app-tuks-form [tuksForm]="tuksForm" [tuksEnabledProperty]="tuksEnabledProperty" [documentTypes]="tuksDocumentTypes"
+      [update$]="updateTuks$">
+    </app-tuks-form>
+
+    <app-tuks-view [tuks]="tuksForView" *ngIf="tuksForView"></app-tuks-view>
+
+    <nz-divider></nz-divider>
+
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+</div>

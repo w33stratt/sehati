@@ -1,0 +1,45 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+    <nz-form-label nzRequired>SBNP</nz-form-label>
+    <button nz-button nzType="primary" (click)="add()">
+        <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+    </button>
+</div>
+
+<nz-table>
+    <thead>
+        <tr>
+            <th>Jenis Jasa</th>
+            <th>Jumlah GT</th>
+            <th>Satuan</th>
+            <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let perData of sbnpServiceInfoArray.value; let i = index">
+            <td>{{ perData.type }}</td>
+            <td>{{ perData.grossTonnage }}</td>
+            <td>{{ perData.unit }}</td>
+            <td nzAlign="right" *ngIf="!readOnly">
+                <nz-space>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+                        nzTooltipPlacement="top" (click)="editAt(i)">
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+                        nzShape="circle" (click)="deleteAt(i)">
+                        <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                </nz-space>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+    [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+    <ng-template #modalTitle>Form Informasi Layanan SBNP</ng-template>
+    <ng-template #modalContent>
+        <app-eblanko-sbnp-service-info-form [data]="selectedData"
+            (dataSave)="onDataSave($event)"></app-eblanko-sbnp-service-info-form>
+    </ng-template>
+</nz-modal>

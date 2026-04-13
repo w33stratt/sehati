@@ -1,0 +1,253 @@
+<!-- {{baForm.value | json}} -->
+<form nz-form [formGroup]="form" nzLayout="vertical">
+  <nz-card nzTitle="Data Perusahaan" class="custom-card">
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" nzBordered>
+      <nz-descriptions-item nzTitle="Nama Perusahaan">
+        {{ selectedCompany?.name }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="NIB">{{ selectedCompany?.nib }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Status NIB">
+        {{ selectedCompany?.nibStatus }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="NPWP">{{ selectedCompany?.npwp }}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Tanggal Terbit NIB">
+        {{ selectedCompany?.nibDate | date: 'dd MMMM yyyy' }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="ID Daerah Perseroan">
+        {{ selectedCompany?.region?.id }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Provinsi">
+        {{ selectedCompany?.region | getRegionName: 1 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kabupaten/Kota">
+        {{ selectedCompany?.region | getRegionName: 2 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kecamatan">
+        {{ selectedCompany?.region | getRegionName: 3 }}
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Kelurahan/Desa">
+        {{ selectedCompany?.region | getRegionName: 4 }}
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+
+  <nz-card nzTitle="Data Usaha" class="custom-card">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="businessType">Jenis Usaha</nz-form-label>
+      <nz-form-control>
+        <input
+          type="text"
+          nz-input
+          placeholder="Masukan jenis usaha"
+          formControlName="businessType" />
+        <ng-template #businessType let-control>
+          <ng-container *ngIf="control.errors.required">Jenis usaha diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-card nzTitle="Pengawas Kegiatan" class="custom-card">
+    <nz-form-label nzRequired nzFor="auditors">
+      Pengawas Pembongkaran Bangunan/Instalasi
+    </nz-form-label>
+    <app-supervisor-list
+      [data]="f.auditors.value"
+      (onChange)="onGetDataAuditors($event)"
+      [title]="'Pengawas Kegiatan'" />
+    <nz-alert
+      *ngIf="f.auditors.touched && f.auditors.errors?.required"
+      nzType="error"
+      [nzMessage]="missingAuditorMessage"
+      nzShowIcon>
+      <ng-template #missingAuditorMessage>Harap lengkapi Pengawas Kegiatan</ng-template>
+    </nz-alert>
+  </nz-card>
+
+  <nz-card nzTitle="Lokasi Kegiatan" class="custom-card">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="projectAddress">
+        Lokasi Pembongkaran Bangunan/Instalasi
+      </nz-form-label>
+      <nz-form-control [nzErrorTip]="projectAddressError">
+        <textarea rows="3" nz-input formControlName="projectAddress"></textarea>
+        <ng-template #projectAddressError let-control>
+          <ng-container *ngIf="control.errors.required">Lokasi kegiatan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-card nzTitle="Data Kapal" class="custom-card">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzFor="vessel">Data kapal</nz-form-label>
+      <nz-form-control [nzErrorTip]="vesselError">
+        <app-ship-data-form formControlName="vessel"></app-ship-data-form>
+        <ng-template #vesselError let-control>
+          <ng-container *ngIf="control.errors.required">Data kapal diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-card nzTitle="Dokumen Persyaratan" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of documentConfigs.documentPersyaratan; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config, 'documentPersyaratan')"
+                (documentUploadRemove)="
+                  onDocumentUploadRemove($event, 'documentPersyaratan')
+                "></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documentPersyaratan.touched && f.documentPersyaratan.errors?.missing"
+        nzType="error"
+        nzMessage="Harap lengkapi dokumen"
+        [nzDescription]="descTemplate"
+        nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of f.documentPersyaratan.errors.missing.types">
+            {{ type | getDocumentTitle: documentConfigs.documentPersyaratan }}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-card nzTitle="Surat Pernyataan" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of documentConfigs.documentSuratPernyataan; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config, 'documentSuratPernyataan')"
+                (documentUploadRemove)="
+                  onDocumentUploadRemove($event, 'documentSuratPernyataan')
+                "></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documentSuratPernyataan.touched && f.documentSuratPernyataan.errors?.missing"
+        nzType="error"
+        nzMessage="Harap lengkapi dokumen"
+        [nzDescription]="descTemplate"
+        nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of f.documentSuratPernyataan.errors.missing.types">
+            {{ type | getDocumentTitle: documentConfigs.documentSuratPernyataan }}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-card nzTitle="Hasil Survey Teknis" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of documentConfigs.documentHasilSurvey; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config, 'documentHasilSurvey')"
+                (documentUploadRemove)="
+                  onDocumentUploadRemove($event, 'documentHasilSurvey')
+                "></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documentHasilSurvey.touched && f.documentHasilSurvey.errors?.missing"
+        nzType="error"
+        nzMessage="Harap lengkapi dokumen"
+        [nzDescription]="descTemplate"
+        nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of f.documentHasilSurvey.errors.missing.types">
+            {{ type | getDocumentTitle: documentConfigs.documentHasilSurvey }}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-card nzTitle="Dokumen Teknis" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of documentConfigs.documentTeknis; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config, 'documentTeknis')"
+                (documentUploadRemove)="
+                  onDocumentUploadRemove($event, 'documentTeknis')
+                "></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documentTeknis.touched && f.documentTeknis.errors?.missing"
+        nzType="error"
+        nzMessage="Harap lengkapi dokumen"
+        [nzDescription]="descTemplate"
+        nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of f.documentTeknis.errors.missing.types">
+            {{ type | getDocumentTitle: documentConfigs.documentTeknis }}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-card nzTitle="Data Pendukung" class="custom-card">
+    <ng-container>
+      <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+        @for (config of documentConfigs.documentDataPendukung; track config.id) {
+          <nz-form-item class="flex-item">
+            <nz-form-control>
+              <app-document-upload
+                [model]="config"
+                (documentUpload)="onDocumentUpload($event, config, 'documentDataPendukung')"
+                (documentUploadRemove)="
+                  onDocumentUploadRemove($event, 'documentDataPendukung')
+                "></app-document-upload>
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+      <nz-alert
+        *ngIf="f.documentDataPendukung.touched && f.documentDataPendukung.errors?.missing"
+        nzType="error"
+        nzMessage="Harap lengkapi dokumen"
+        [nzDescription]="descTemplate"
+        nzShowIcon>
+        <ng-template #descTemplate>
+          <div *ngFor="let type of f.documentDataPendukung.errors.missing.types">
+            {{ type | getDocumentTitle: documentConfigs.documentDataPendukung }}
+          </div>
+        </ng-template>
+      </nz-alert>
+    </ng-container>
+  </nz-card>
+
+  <nz-divider></nz-divider>
+  <app-submit-button
+    [isSubmitting]="isSubmitting"
+    (backClicked)="back()"
+    (submitClicked)="onSubmit()" />
+</form>

@@ -1,0 +1,17 @@
+<ul nz-submenu [nzTitle]="tuksTemporaryTitleTpl" [nzOpen]="openMenu().layanan && openMenu().tuksTemporary"
+  (nzOpenChange)="onOpenChange('tuksTemporary', $event)"
+  *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.PortAuthorityHead, SehatiRole.NavigationDistrictHead]">
+  <ng-template #tuksTemporaryTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Tuks Sementara</span>
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'ignored', queryParams: 'ignored', matrixParams: 'ignored'}">
+    <a routerLink="/layanan/tuks/temporary">
+      <span>Daftar</span>
+    </a>
+  </li>
+</ul>

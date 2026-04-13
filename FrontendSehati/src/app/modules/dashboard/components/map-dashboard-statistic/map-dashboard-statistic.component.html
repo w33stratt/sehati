@@ -1,0 +1,92 @@
+<div class="row">
+  <div class="card" *ngIf="totalVesselAis !== null && totalVesselAis > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total Kapal</span>
+      </div>
+      <div class="card-icon">
+        <img src="assets/images/maps/vessel-icon-2x-borderr.png" [style]="'width: 24px; height: 24px;'">
+        <!-- <nz-avatar-group class="avatar-group">
+          <nz-avatar nzSize="small" nzIcon="user" nzSrc="assets/images/maps/vessel-icon-2x-border.png"
+            [style]="'background-color: currentColor; color: black; width: 26px; height: 26px;'">
+          </nz-avatar>
+        </nz-avatar-group> -->
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalVesselAis}}</span>
+    </div>
+  </div>
+  <div class="card" *ngIf="totalPort !== null && totalPort > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total Pelabuhan</span>
+      </div>
+      <div class="card-icon">
+        <img src="assets/images/maps/port-icon-2x-borderr.png" [style]="'width: 24px; height: 24px;'">
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalPort}}</span>
+    </div>
+  </div>
+  <div class="card" *ngIf="totalUpt !== null && totalUpt > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total UPT</span>
+      </div>
+      <div class="card-icon">
+        <div class="card-icon">
+          <img src="assets/images/maps/upt-icon-2x-borderr.png" [style]="'width: 24px; height: 24px;'">
+          <!-- <nz-avatar-group class="avatar-group">
+            <nz-avatar nzSize="small" nzIcon="user" nzSrc="assets/images/maps/upt-icon-2x.png"
+              [style]="'background-color: black'">
+            </nz-avatar>
+          </nz-avatar-group> -->
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalUpt}}</span>
+    </div>
+  </div>
+  <div class="card" *ngIf="totalSbnp !== null && totalSbnp > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total SBNP</span>
+      </div>
+      <div class="card-icon">
+        <img src="assets/images/maps/sbnp-icon-2x-borderr.png" [style]="'width: 24px; height: 24px;'">
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalSbnp}}</span>
+    </div>
+  </div>
+  <div class="card" *ngIf="totalTersus !== null && totalTersus > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total TERSUS</span>
+      </div>
+      <div class="card-icon">
+        <img src="assets/images/maps/tersus-icon-2x-border.png" [style]="'width: 24px; height: 24px;'">
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalTersus}}</span>
+    </div>
+  </div>
+  <div class="card" *ngIf="totalTuks !== null && totalTuks > 0">
+    <div class="card-header">
+      <div class="card-title">
+        <span>Total TUKS</span>
+      </div>
+      <div class="card-icon">
+        <img src="assets/images/maps/tuks-icon-2x-border.png" [style]="'width: 24px; height: 24px;'">
+      </div>
+    </div>
+    <div class="card-body">
+      <span>{{totalTuks}}</span>
+    </div>
+  </div>
+</div>

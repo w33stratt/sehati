@@ -1,0 +1,207 @@
+<ul nz-submenu [nzTitle]="rsoTitleTpl" [nzOpen]="openMenu().layanan && openMenu().rso"
+  (nzOpenChange)="onOpenChange('rso', $event)" *hasRole="[
+    SehatiRole.Company,
+    SehatiRole.Administrator,
+    SehatiRole.RsoEvaluator,
+    SehatiRole.RsoCoordinator,
+    SehatiRole.RsoKasubdit,
+    SehatiRole.RsoDirektur,
+    SehatiRole.KabagHukumHubla,
+    SehatiRole.SesditHubla,
+    SehatiRole.DirjenHubla
+  ]">
+  <ng-template #rsoTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>RSO</span>
+      @if (taskTypeDict[LayananType.Rso]) {
+      <nz-badge *nzSpaceItem nzSize="small" nzStandalone [nzStyle]="{ backgroundColor: '#fa541c' }"
+        [nzCount]="taskTypeDict[LayananType.Rso]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Company, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso">
+      <span>Daftar</span>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.RsoEvaluator, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Presentasi</span>
+        @if (taskDetailDict[RsoTask.AssignAuditDate]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.AssignAuditDate]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Company, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/presentation-upload">
+      <nz-space>
+        <span *nzSpaceItem>Unggah Berita Acara Presentasi</span>
+        @if (taskDetailDict[RsoTask.PresentationUpload]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.PresentationUpload]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.RsoEvaluator, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/evaluator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Evaluator</span>
+        @if (taskDetailDict[RsoTask.EvaluatorApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.EvaluatorApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.RsoCoordinator, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/coordinator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Koordinator</span>
+        @if (taskDetailDict[RsoTask.CoordinatorApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.CoordinatorApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.RsoKasubdit, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kasubdit</span>
+        @if (taskDetailDict[RsoTask.KasubditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.KasubditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.RsoDirektur, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[RsoTask.DirekturApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.DirekturApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[RsoTask.KabagHukumApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.KabagHukumApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SesditHubla, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/sesdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Sesdit</span>
+        @if (taskDetailDict[RsoTask.SesditApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.SesditApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/rso/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[RsoTask.DirjenApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[RsoTask.DirjenApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>

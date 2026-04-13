@@ -1,0 +1,48 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+    <nz-form-label nzRequired>Bongkar Muat</nz-form-label>
+    <button nz-button nzType="primary" (click)="add()">
+        <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+    </button>
+</div>
+
+<nz-table>
+    <thead>
+        <tr>
+            <th>Klasifikasi Barang</th>
+            <th>Nama Barang</th>
+            <th>Alat Bongkar Barang</th>
+            <th>Jumlah Barang</th>
+            <th>Jumlah Buruh</th>
+            <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let perData of stevedoringServiceInfoArray.value; let i = index">
+            <td>{{ perData.cargoClassification | eblankoCargoClassificationTranslate }}</td>
+            <td>{{ perData.cargoName }}</td>
+            <td>{{ perData.equipment }}</td>
+            <td>{{ perData.cargoQuantity | number }}</td>
+            <td>{{ perData.workerQuantity | number }}</td>
+            <td nzAlign="right" *ngIf="!readOnly">
+                <nz-space>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+                        nzTooltipPlacement="top" (click)="editAt(i)">
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+                        nzShape="circle" (click)="deleteAt(i)">
+                        <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                </nz-space>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+    [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+    <ng-template #modalTitle>Form Informasi Bongkar Muat</ng-template>
+    <ng-template #modalContent>
+        <app-eblanko-stevedoring-service-info-form [data]="selectedData" (dataSave)="onDataSave($event)" />
+    </ng-template>
+</nz-modal>

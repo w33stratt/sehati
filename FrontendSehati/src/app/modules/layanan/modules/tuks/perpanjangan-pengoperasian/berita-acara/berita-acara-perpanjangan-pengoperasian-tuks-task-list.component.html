@@ -1,0 +1,201 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} Berita Acara</h5>
+</div>
+
+<app-berita-acara-perpanjangan-pengoperasian-tuks-list-filter [filter]="query" (filterChange)="onFilterChange($event)">
+</app-berita-acara-perpanjangan-pengoperasian-tuks-list-filter>
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1700px', y: '40vh' }">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="50px"></th>
+      <th nzWidth="180px" nzColumnKey="number" [nzSortFn]="true">
+        Nomor Permohonan
+      </th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzColumnKey="auditPlanDate">Tanggal Usulan Peninjauan</th>
+      <th nzColumnKey="auditDate">Tanggal Peninjauan</th>
+
+      @if (task ===
+      BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification)
+      {
+      <th nzAlign="center" nzWidth="150px">Auditor</th>
+      <th>Hasil Kajian</th>
+      }
+
+      <th nzWidth="160px" nzAlign="center" nzColumnKey="lastStatus">Status</th>
+      <th nzWidth="230px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td nzAlign="center" nzWidth="50px">
+        <div class="circle" [class]="(entity.submissionDate | layananTaskColorTranslate: LayananType.BaPerpanjanganPengoperasianTuks)?.split(' ')[0]"></div>
+        <div>{{ (entity.submissionDate | layananTaskColorTranslate: LayananType.BaPerpanjanganPengoperasianTuks)?.split(' ').slice(1).join(' ') }}</div>
+      </td>
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? ".." + (entity.number | slice : -11) : "-" }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.company.name }}</td>
+      <td>
+        {{ entity.submissionDate | date : "dd MMMM yyyy HH:mm" : "" : "id" }}
+      </td>
+      <td>{{ entity.auditPlanDate | date : "dd MMMM yyyy" : "" : "id" }}</td>
+      <td>{{ entity.auditDate | date : "dd MMMM yyyy" : "" : "id" }}</td>
+
+      @if (task ===
+      BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification)
+      {
+      <td nzAlign="center">
+        <nz-space [nzDirection]="'vertical'" [nzSize]="'small'">
+          @for(auditor of entity.auditors; track auditor.id) { @if
+          (auditor.isPortAuthority) {
+          <nz-tag nz-tooltip [nzTooltipTitle]="auditorPenyelenggaraPelabuhan" *nzSpaceItem [nzColor]="'gold'">
+            {{ auditor.employee.name | appTruncate : 12 }}
+          </nz-tag>
+          <ng-template #auditorPenyelenggaraPelabuhan>
+            {{ auditor.employee.name }} - Penyelenggara Pelabuhan
+          </ng-template>
+          } @else {
+          <nz-tag nz-tooltip [nzTooltipTitle]="distrikNavigasi" *nzSpaceItem [nzColor]="'green'">
+            {{ auditor.employee.name | appTruncate : 12 }}
+          </nz-tag>
+          <ng-template #distrikNavigasi>
+            {{ auditor.employee.name }} - Distrik Navigasi
+          </ng-template>
+          } }
+        </nz-space>
+      </td>
+      <td>
+        @for(conclusion of entity.portAuthorityConclusions; track conclusion) {
+        {{ conclusion | appTruncate }}<br />
+        }
+      </td>
+      }
+
+      <td nzAlign="center">
+        <div class="status" [ngClass]="[
+            'status',
+            entity.lastStatus
+              | beritaAcaraPerpanjanganPengoperasianTuksStatusColor
+          ]" (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{
+            entity.lastStatus
+            | beritaAcaraPerpanjanganPengoperasianTuksStatusTranslate
+            }}</span>
+        </div>
+      </td>
+
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Preview" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="showPreviewModal(entity)">
+            <i nz-icon nzType="monitor" nzTheme="outline"></i>
+          </a>
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          } @if (task ===
+          BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification)
+          {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltiptitle="Formulir" nzTooltipPlacement="Top" nzShape="circle"
+            nzType="default" nz-dropdown [nzDropdownMenu]="menuPortAuthority">
+            <i nz-icon nzType="form" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="!(entity | beritaAcaraTuksVerificationStatus:BeritaAcaraPerpanjanganPengoperasianTuksDocumentType.DokumenLampiranPenyelenggaraPelabuhan:true:'all')">
+              </nz-badge>
+            </i>
+          </button>
+
+          <nz-dropdown-menu #menuPortAuthority="nzDropdownMenu" nzNoAnimation>
+            <ul nz-menu>
+              <li nz-menu-item (click)="showAuditorModal(entity)">
+                <nz-badge nzDot [nzShowDot]="!(entity | beritaAcaraTuksVerificationStatus:[]:true:'auditor')">
+                  <i nz-icon nzType="team" nzTheme="outline"></i>
+                </nz-badge>
+                Pilih Tim Peninjauan Lapangan
+              </li>
+              <li nz-menu-item (click)="showPortAuthorityFormModal(entity)">
+                <nz-badge nzDot [nzShowDot]="!(entity | beritaAcaraTuksVerificationStatus:[]:true:'form')">
+                  <i nz-icon nzType="unordered-list" nzTheme="outline"></i>
+                </nz-badge>
+                Form Penyelenggara Pelabuhan
+              </li>
+              <li nz-menu-item (click)="showConclusionModal(entity)">
+                <nz-badge nzDot
+                  [nzShowDot]="!(entity | beritaAcaraTuksVerificationStatus:BeritaAcaraPerpanjanganPengoperasianTuksDocumentType.DokumenLampiranPenyelenggaraPelabuhan:true:'document')">
+                  <i nz-icon nzType="file-done" nzTheme="outline"></i>
+                </nz-badge>
+                Isi Hasil Peninjauan dan Evaluasi
+              </li>
+              <li nz-menu-item (click)="showAuditDateModal(entity)">
+                <nz-badge>
+                  <i nz-icon nzType="calendar" nzTheme="outline"></i>
+                </nz-badge>
+                Revisi Tanggal Audit
+              </li>
+            </ul>
+          </nz-dropdown-menu>
+          }
+
+          <!-- end here -->
+          @if (task ===
+          BeritaAcaraPerpanjanganPengoperasianTuksTask.AssignAuditDate) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Tentukan Tanggal Peninjauan"
+            nzTooltipPlacement="top" nzShape="circle" [nzType]="'default'" (click)="showAuditDateModal(entity)">
+            <i nz-icon nzType="calendar" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="entity.auditDate ? 'false' : 'true'">
+              </nz-badge>
+            </i>
+          </button>
+          }
+
+          @if(task === BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityVerification){
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Checklist" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="../{{entity.id}}/checklist">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </a>
+          } @else if (task === BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityApproval) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Checklist" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="showChecklistModal(entity)">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </button>
+          }
+
+          @if (task ===
+          BeritaAcaraPerpanjanganPengoperasianTuksTask.PortAuthorityApproval)
+          {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Finalisasi Ijin" nzTooltipPlacement="top"
+            nzShape="circle" nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+          } @else {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+            nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

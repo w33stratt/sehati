@@ -1,0 +1,284 @@
+<ng-container *ngIf="templateType === 'dynamicCard'">
+  <ng-container *ngTemplateOutlet="dynamicCard"></ng-container>
+</ng-container>
+<ng-container *ngIf="templateType === 'staticCard'">
+  <ng-container *ngTemplateOutlet="staticCard"></ng-container>
+</ng-container>
+
+<ng-template #dynamicCard>
+  <div class="vessel-schedule__card">
+    <div class="schedule-card__grid">
+      <div class="schedule-card__grid-item schedule-card__grid-item--ship-details">
+        <div class="ship-details-container">
+          <div class="ship-details-container__title">
+            <h4>{{ voyage?.vesselName }}</h4>
+          </div>
+
+          <div class="ship-details-container__info">
+            <p>
+              <span nz-icon nzType="notification" nzTheme="outline"></span>
+              {{ voyage?.vesselCallSign }}
+            </p>
+            <p>
+              <span nz-icon nzType="user" nzTheme="outline"></span>
+              {{ voyage?.vesselPassengerCapacity }}
+            </p>
+            <p>{{ voyage?.routeNumber }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-card__grid-item schedule-card__grid-item--route-details">
+        <div class="route-details-container">
+          <div class="route-details-container__grid">
+            <div class="route-details-container__grid-item">
+              <div class="arrival__container">
+                <div class="arrival__tertiary-title">
+                  {{ voyage?.portOfOrigin?.name }}
+                </div>
+
+                <div class="arrival__primary-title">
+                  {{ voyage?.portOfOrigin?.code }}
+                </div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item--container-icon">
+              <img src="assets/images/icons/cruise-ship2-icon.png" alt="" />
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="destination__container">
+                <div class="destination__tertiary-title">
+                  {{ voyage?.portOfDestination?.name }}
+                </div>
+
+                <div class="destination__primary-title">
+                  {{ voyage?.portOfDestination?.code }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-details-container__grid">
+            <div class="route-details-container__grid-item">
+              <div class="arrival__container">
+                <div class="arrival__secondary-title">
+                  {{voyage?.estimatedDepartureDate | date: 'HH:mm':"+0"+voyage?.portOfOrigin?.timeZone+"00":"id"}}
+                  <span class="time-zone">
+                    {{
+                      voyage?.portOfOrigin?.timeZone == 7
+                        ? 'WIB'
+                        : voyage?.portOfOrigin?.timeZone == 8
+                          ? 'WITA'
+                          : 'WIT'
+                    }}
+                  </span>
+
+                </div>
+
+                <div class="arrival__tertiary-title">
+                  {{ voyage?.estimatedDepartureDate | date: 'dd-MM-yyyy' }}
+                </div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="estimation__container">
+                <div class="estimation__text">
+                  <ng-container
+                    *ngIf="
+                      calculateDurationDetailed(
+                        voyage?.estimatedDepartureDate,
+                        voyage?.estimatedArrivalDate
+                      ) as duration;
+                      else noDuration
+                    ">
+                    <span *ngIf="duration.days > 0">{{ duration.days }}h, </span>
+                    <span *ngIf="duration.hours > 0">{{ duration.hours }}j, </span>
+                    <span *ngIf="duration.minutes > 0">{{ duration.minutes }}m</span>
+                  </ng-container>
+                  <ng-template #noDuration>
+                    <span>Not available</span>
+                  </ng-template>
+                </div>
+                <div class="estimation__divider">
+                  <div class="estimation__divider-line"></div>
+                  <div class="estimation__divider-arrow">
+                    <img src="assets/images/arrow-estimation.png" alt="" />
+                  </div>
+                </div>
+                <div class="estimation__text" *ngIf="voyage?.transits?.length > 0">
+                  {{ voyage?.transits?.length }} Transit
+                </div>
+                <div class="estimation__text" *ngIf="voyage?.transits?.length == 0">Langsung</div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="destination__container">
+                <div class="destination__secondary-title">
+                  {{ voyage?.estimatedArrivalDate | date: 'HH:mm':"+0"+voyage?.portOfDestination?.timeZone+"00":"id" }}
+                  <span class="time-zone">
+                    {{
+                      voyage?.portOfDestination?.timeZone == 7
+                        ? 'WIB'
+                        : voyage?.portOfDestination?.timeZone == 8
+                          ? 'WITA'
+                          : 'WIT'
+                    }}
+                  </span>
+                </div>
+                <div class="destination__tertiary-title">
+                  {{ voyage?.estimatedArrivalDate | date: 'dd-MM-yyyy' }}                 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="voyage?.transits?.length > 0">
+      <hr class="schedule-card__divider" />
+
+      <div class="schedule-card__actions" (click)="toggleDetails()">
+        <div class="schedule-card__actions-button">
+          Detail Transit
+          <span
+            nz-icon
+            [nzType]="isDetailsVisible ? 'caret-up' : 'caret-down'"
+            nzTheme="outline"></span>
+        </div>
+      </div>
+
+      <div *ngIf="isDetailsVisible">
+        <div class="container-transit">
+          <ng-container *ngIf="voyage?.transits?.length > 0; else noTransit">
+            <nz-timeline>
+              @for (transit of voyage?.transits; track $index) {
+                <nz-timeline-item>
+                  <div>
+                    {{ transit?.port?.name || 'Unknown' }} ({{ transit.port?.code || 'N/A' }})
+                  </div>
+                  <div>
+                    {{ transit?.estimatedArrivalDate | date: 'dd-MM-yyyy, HH:mm':"+0"+transit?.port?.timeZone+"00":'id'  }}
+                    {{
+                      transit?.port?.timeZone == 7
+                        ? 'WIB'
+                        : transit?.port?.timeZone == 8
+                          ? 'WITA'
+                          : 'WIT'
+                    }}
+                  </div>
+                </nz-timeline-item>
+              }
+            </nz-timeline>
+          </ng-container>
+          <ng-template #noTransit>
+            <span>Langsung</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #staticCard>
+  <div class="vessel-schedule__card">
+    <div class="schedule-card__grid">
+      <div class="schedule-card__grid-item schedule-card__grid-item--ship-details">
+        <div class="ship-details-container">
+          <div class="ship-details-container__title">
+            <h4>Nama kapal</h4>
+          </div>
+
+          <div class="ship-details-container__info">
+            <p>mh-123</p>
+            <p>route number</p>
+            <p>
+              <span nz-icon nzType="user" nzTheme="outline"></span>
+              100
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-card__grid-item schedule-card__grid-item--route-details">
+        <div class="route-details-container">
+          <div class="route-details-container__grid">
+            <div class="route-details-container__grid-item">
+              <div class="arrival__container">
+                <div class="arrival__tertiary-title">Jakarta</div>
+
+                <div class="arrival__primary-title">JKT</div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item--container-icon">
+              <img src="assets/images/icons/cruise-ship2-icon.png" alt="" />
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="destination__container">
+                <div class="destination__tertiary-title">Bakahauni</div>
+
+                <div class="destination__primary-title">BKH</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-details-container__grid">
+            <div class="route-details-container__grid-item">
+              <div class="arrival__container">
+                <div class="arrival__secondary-title">12:00</div>
+
+                <div class="arrival__tertiary-title">12-01-2024</div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="estimation__container">
+                <div class="estimation__text">1 jam, 20 menit</div>
+                <div class="estimation__divider">
+                  <div class="estimation__divider-line"></div>
+                  <div class="estimation__divider-arrow">
+                    <img src="assets/images/arrow-estimation.png" alt="" />
+                  </div>
+                </div>
+                <div class="estimation__text">1 Transit</div>
+              </div>
+            </div>
+
+            <div class="route-details-container__grid-item">
+              <div class="destination__container">
+                <div class="destination__secondary-title">13:00</div>
+
+                <div class="destination__tertiary-title">12-01-2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <hr class="schedule-card__divider" />
+
+      <div class="schedule-card__actions" (click)="toggleDetails()">
+        <div class="schedule-card__actions-text">Informasi Transit</div>
+        <div class="schedule-card__actions-button">
+          Detail Transit
+          <span
+            nz-icon
+            [nzType]="isDetailsVisible ? 'caret-up' : 'caret-down'"
+            nzTheme="outline"></span>
+        </div>
+      </div>
+
+      <div *ngIf="isDetailsVisible">
+        <div class="container-transit">langsung</div>
+      </div>
+    </div>
+  </div>
+</ng-template>

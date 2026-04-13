@@ -1,0 +1,366 @@
+<nz-tabset nzLinkRouter>
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'navigateEquipment'}" queryParamsHandling="merge">Perlengkapan Navigasi</a>
+      <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}" [nzFrontPagination]="true">
+        <thead>
+          <tr>
+            <th>Nama jenis (English)</th>
+            <th>Model</th>
+            <th>Serial Number</th>
+            <th>Kondisi</th>
+            <th>Nomor Sertifikat</th>
+            <th>Tanggal Berlaku Sertifikat</th>
+            <th>Tanggal Kadaluarsa Sertifikat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Perlengkapan Navigasi'">
+            <td>{{ item.itemName }}</td>
+            <td>{{ item.itemSubCategory }}</td>
+            <td>{{ item.itemSerialNumber }}</td>
+            <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+            <td>{{ item.certificateNumber }}</td>
+            <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+            <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'pollutedPrevention'}" queryParamsHandling="merge">Pencegahan Pencemaran</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Pencegahan Pencemaran'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'supportTools'}" queryParamsHandling="merge">Alat Penolong</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Alat penolong'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'detectionTools'}" queryParamsHandling="merge">Pendeteksi Asap dan Pemadam Kebakaran</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}" [nzShowPagination]="true" [nzData]="vesselSafetyTools" [nzPageIndex]="20" [nzFrontPagination]="false">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Pendeteksi Asap dan Pemadam Kebakaran'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>    
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'radioElectronic'}" queryParamsHandling="merge">Radio dan Elektronika Kapal</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Radio dan Elektronika Kapal'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'chartPublication'}" queryParamsHandling="merge">Peta dan Publikasi Nautika</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Peta dan Publikasi Nautika'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'marineMaterials'}" queryParamsHandling="merge">Bahan</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Bahan'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'marineEquipment'}" queryParamsHandling="merge">Peralatan</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Peralatan'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'machinery'}" queryParamsHandling="merge">Permesinan</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Permesinan'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'propulsion'}" queryParamsHandling="merge">Propulsi</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Propulsi'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'accomodationSystem'}" queryParamsHandling="merge">Sistem Akomodasi</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Sistem Akomodasi'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'deckEquipment'}" queryParamsHandling="merge">Peralatan Geladak</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Peralatan Geladak'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+  <nz-tab>
+    <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ftab: 'loadUnloadEquipment'}" queryParamsHandling="merge">Peralatan Bongkar Muat</a>
+    <nz-table [nzPageSize]="25" nzSize="small" [nzScroll]="{x: 'max-content'}">
+      <thead>
+        <tr>
+          <th>Nama jenis (English)</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Kondisi</th>
+          <th>Nomor Sertifikat</th>
+          <th>Tanggal Berlaku Sertifikat</th>
+          <th>Tanggal Kadaluarsa Sertifikat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of vesselSafetyTools | filterBy: ['itemCategory']: 'Peralatan Bongkar Muat'">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.itemSubCategory }}</td>
+          <td>{{ item.itemSerialNumber }}</td>
+          <td>{{ item.isWorthUsing ? 'Baik' : 'Tidak Baik' }}</td>
+          <td>{{ item.certificateNumber }}</td>
+          <td>{{item.certificateStartDate?.toString() | formatDateTimeLocal}}</td>
+          <td>{{item.certificateEndDate?.toString() | formatDateTimeLocal}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-tab>
+
+</nz-tabset>

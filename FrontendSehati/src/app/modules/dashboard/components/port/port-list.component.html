@@ -1,0 +1,66 @@
+<nz-page-header
+  class="site-page-header"
+  (nzBack)="back()"
+  nzBackIcon
+  nzTitle="Daftar Pelabuhan"
+  nzSubtitle="This is a subtitle"></nz-page-header>
+
+<section class="desc-feature st-section">
+  <div nz-row nzGutter="16">
+    <div nz-col nzSpan="24">
+      <div class="col-container">
+        <nz-card class="rounded-card">
+          <div class="container-content-heading">
+            <h4 nz-typography>600 Pelabuhan</h4>
+          </div>
+          <form nz-form nzLayout="vertical">
+            <div nz-row [nzGutter]="{ xs: 2, sm: 2, md: 12, lg: 12 }" nzAlign="bottom">
+              <div nz-col class="gutter-row" nzXs="24" nzSm="12" nzMd="10" nzLg="8" nzXl="8">
+                <nz-form-item>
+                  <nz-input-group [nzSuffix]="suffixIconSearch">
+                    <input type="text" nz-input placeholder="Cari..." formControlName="keywords" />
+                  </nz-input-group>
+                  <ng-template #suffixIconSearch>
+                    <span nz-icon nzType="search"></span>
+                  </ng-template>
+                </nz-form-item>
+              </div>
+            </div>
+          </form>
+          <nz-table #filterTable [nzData]="listOfPort" nzShowPagination="false" nzSize="middle">
+            <thead>
+              <tr>
+                @for (column of listOfColumns; track column) {
+                  <th
+                    [nzSortOrder]="column.sortOrder"
+                    [nzSortFn]="column.sortFn"
+                    [nzSortDirections]="column.sortDirections"
+                    [nzFilterMultiple]="column.filterMultiple"
+                    [nzFilters]="column.listOfFilter"
+                    [nzFilterFn]="column.filterFn">
+                    {{ column.name }}
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of filterTable.data; track data) {
+                <tr>
+                  <td>{{ data.country }}</td>
+                  <td>{{ data.port }}</td>
+                  <td>{{ data.UNLOCODE }}</td>
+                  <td>{{ data.VesselInPort }}</td>
+                  <td>{{ data.Departures }}</td>
+                  <td>{{ data.Arrival }}</td>
+                  <td>{{ data.ExpectedArrivals }}</td>
+                  <td>{{ data.AreaGlobal }}</td>
+                  <td>{{ data.AreaLocal }}</td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
+        </nz-card>
+      </div>
+    </div>
+  </div>
+</section>

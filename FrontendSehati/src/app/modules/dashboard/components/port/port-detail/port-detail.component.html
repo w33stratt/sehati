@@ -1,0 +1,64 @@
+<div class="header-detail-container">
+  <div class="header-detail-container-item">
+    <span nz-icon nzType="arrow-left" nzTheme="outline" [style]="'cursor: pointer; margin-right: 4px;'"
+      (click)="back()"></span>
+    <img src="assets/images/Bendera-Indonesia.png" alt="bendera">
+    <h3 class="header-detail-container-item_title">PELABUHAN {{port?.name}}</h3>
+    <h5 class="header-detail-container-item_description">UNLOCODE: {{port?.unlocode || 'N/A'}}</h5>
+  </div>
+</div>
+
+<div class="container">
+  <div class="custom-card-detail">
+    <div class="content-pic">
+      <div id="map" [style]="'height: 450px'" leaflet [leafletOptions]="leafletOptions">
+      </div>
+
+      <nz-spin [nzSpinning]="isLoading">
+        <div class="content">
+          <div class="content-body" *ngIf="!isLoading">
+            <nz-tabset nzLinkRouter [nzLinkExact]="false" (nzSelectChange)="onTabChange($event)">
+              <nz-tab>
+                <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{tab: 'data'}"
+                  queryParamsHandling="merge">
+                  Data Pelabuhan
+                </a>
+                <app-port-data-tab [port]="port" [docks]="docks" [sheds]="sheds" [yards]="yards"
+                  [breakwaters]="breakwaters" [satuanKerja]="satuanKerja">
+                </app-port-data-tab>
+              </nz-tab>
+              <nz-tab>
+                <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{tab: 'facilities'}"
+                  queryParamsHandling="merge">
+                  Fasilitas Pelabuhan
+                </a>
+                <app-port-facility-tab [terminals]="terminals" [terminalsCount]="terminalsCount" [docks]="docks"
+                  [sheds]="sheds" [yards]="yards" [equipments]="equipments" [breakwaters]="breakwaters"
+                  [breakwaterCoordinates]="breakwaterCoordinates" [anchorages]="anchorages"
+                  [anchoragesCount]="anchoragesCount" [anchorageCoordinates]="anchorageCoordinates"
+                  [channels]="channels" [channelsCount]="channelsCount" [breakwatersCount]="breakwatersCount"
+                  [query]="query" (queryParamsChange)="onQueryParamsChange($event)">
+                </app-port-facility-tab>
+              </nz-tab>
+              <nz-tab>
+                <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ tab: 'upt' }"
+                  queryParamsHandling="merge">
+                  UPT
+                </a>
+                <app-port-upt-tab [satuanKerja]="satuanKerja"></app-port-upt-tab>
+              </nz-tab>
+              <nz-tab>
+                <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{ tab: 'Kapal' }">
+                  Statistik Lalu Lintas
+                </a>
+                <ng-template nz-tab>
+                  <app-port-monitor-tab></app-port-monitor-tab>
+                </ng-template>
+              </nz-tab>
+            </nz-tabset>
+          </div>
+        </div>
+      </nz-spin>
+    </div>
+  </div>
+</div>

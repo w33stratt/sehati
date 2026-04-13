@@ -1,0 +1,49 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="type">Jenis Jasa</nz-form-label>
+        <nz-form-control nzErrorTip="Jenis Jasa Diperlukan">
+            <input nz-input formControlName="type" id="type" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="description">Uraian</nz-form-label>
+        <nz-form-control nzErrorTip="Uraian Diperlukan">
+            <input nz-input formControlName="description" id="description" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="startDate">Waktu Mulai Pelayanan</nz-form-label>
+                <nz-form-control nzErrorTip="Waktu Mulai Pelayanan Diperlukan">
+                    <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input
+                        formControlName="startDate" id="startDate" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="endDate">Waktu Selesai Pelayanan</nz-form-label>
+                <nz-form-control nzErrorTip="Waktu Selesai Pelayanan Diperlukan">
+                    <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input
+                        formControlName="endDate" id="endDate" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

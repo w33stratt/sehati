@@ -1,0 +1,52 @@
+<div class="header-container">
+  <h5 nz-typography>{{announcements.length}} Pengumuman</h5>
+  <button nz-button nzType="primary" routerLink="create"><i nz-icon nzType="plus" nzTheme="outline"></i> Tambah</button>
+</div>
+
+<!-- <app-announcement-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-announcement-list-filter> -->
+<app-search-filter [filter]="query" (filterChange)="handleFilterChange($event)"></app-search-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="announcements" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th>Foto</th>
+      <th>Judul</th>
+      <th>Deskripsi</th>
+      <th nzAlign="center">Status</th>
+      <th nzAlign="center">Urutan</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let announcement of table.data; let i = index">
+      <td>
+        <div>
+          <img *ngIf="announcement.image" [style]="'width: 100%; height: auto;'"
+            [src]="serverUrl + '/announcement/image/' + announcement.image.thumbnailUrl" alt="thumbnail" [fallback]="'assets/images/no-image/no-image-medium.jpg'">
+        </div>
+      </td>
+      <td>{{announcement.title}}</td>
+      <td>{{announcement.description}}</td>
+      <td nzAlign="center">
+        <nz-tag [nzColor]="announcement.isPublished ? 'green' : 'red'">
+          {{ announcement.isPublished ? 'Dipublikasi' : 'Tidak Dipublikasi' }}
+        </nz-tag>
+      </td>
+      <td nzAlign="center">{{announcement.order}}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/announcement/{{announcement.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(announcement)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

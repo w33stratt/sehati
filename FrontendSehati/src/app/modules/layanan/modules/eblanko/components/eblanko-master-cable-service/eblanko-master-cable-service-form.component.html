@@ -1,0 +1,38 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="berthingStartDate">Waktu Kapal Sandar</nz-form-label>
+            <nz-form-control nzErrorTip="Waktu Kapal Sandar Diperlukan">
+                <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="berthingStartDate" id="berthingStartDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="sentDate">Waktu Kirim Telegram</nz-form-label>
+            <nz-form-control nzErrorTip="Waktu Kirim Telegram Diperlukan">
+                <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="sentDate" id="sentDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="position">Posisi</nz-form-label>
+            <nz-form-control nzErrorTip="Posisi Diperlukan">
+                <input nz-input formControlName="position" id="position" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="captainNews">Berita Nahkoda</nz-form-label>
+            <nz-form-control nzErrorTip="Berita Nahkoda Diperlukan">
+                <input nz-input formControlName="captainNews" id="captainNews" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>

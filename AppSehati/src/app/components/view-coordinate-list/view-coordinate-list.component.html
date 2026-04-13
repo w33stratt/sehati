@@ -1,0 +1,59 @@
+<div>
+  <!-- Label and Buttons -->
+  <div class="label-w-btn" *ngIf="showAction">
+    <ion-label>{{ title }}</ion-label>
+    <ion-buttons>
+      <ion-button color="primary" (click)="null">
+        <ion-icon name="document" slot="start"></ion-icon> Impor
+      </ion-button>
+      <ion-button color="primary" (click)="null">
+        <ion-icon name="add-circle" slot="start"></ion-icon> Tambah
+      </ion-button>
+    </ion-buttons>
+    <input type="file" #importFileInput style="display: none;" (change)="null">
+  </div>
+
+  <!-- Table -->
+  <ion-list>
+    <ion-grid>
+      <ion-row class="header-row">
+        <ion-col size="6"> <ion-label><strong>Lintang</strong></ion-label></ion-col>
+        <ion-col size="6"><strong>Bujur</strong></ion-col>
+        <ion-col *ngIf="showAction" size="3" class="ion-text-right"><strong>Aksi</strong></ion-col>
+      </ion-row>
+
+      <ion-row *ngFor="let coordinate of coordinates; let i = index;" class="data-row">
+        <ion-col size="6">{{ coordinate | formatCoordinateDms:'lat' }}</ion-col>
+        <ion-col size="6">{{ coordinate | formatCoordinateDms:'lng' }}</ion-col>
+        <ion-col *ngIf="showAction" size="3" class="ion-text-right">
+          <ion-buttons>
+            <ion-button fill="clear" color="medium" (click)="null">
+              <ion-icon name="create" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="null">
+              <ion-icon name="trash" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-list>
+
+  <!-- Modal -->
+  <ion-modal [isOpen]="isModalVisible" (didDismiss)="null">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Form Koordinat</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="null">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <!-- <ion-content>
+        <app-coordinate-form [coordinate]="selectedCoordinate" (coordinateSave)="onCoordinateSave($event)">
+        </app-coordinate-form>
+      </ion-content> -->
+    </ng-template>
+  </ion-modal>
+</div>

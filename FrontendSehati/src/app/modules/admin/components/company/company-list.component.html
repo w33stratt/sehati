@@ -1,0 +1,38 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} Perusahaan</h5>
+  <button nz-button nzType="primary" routerLink="create"><i nz-icon nzType="plus" nzTheme="outline"></i> Tambah</button>
+</div>
+
+<app-company-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-company-list-filter>
+
+<nz-table #table [nzData]="companies" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  nzSize="middle" (nzQueryParams)="onQueryParamsChange($event)">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nama</th>
+      <th>NIB</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let company of table.data">
+      <td>{{company.id}}</td>
+      <td>{{company.name}}</td>
+      <td>{{company.nib}}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="{{company.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Sinkronkan dengan OSS" nzTooltipPlacement="top"
+            nzShape="circle" nzType="default" [disabled]="isSubmitting" (click)="sync(company)">
+            <span nz-icon nzType="sync" nzTheme="outline"></span>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

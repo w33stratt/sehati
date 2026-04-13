@@ -1,0 +1,29 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+    
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="cargoName">Muatan Kapal</nz-form-label>
+            <nz-form-control nzErrorTip="Muatan Kapal diperlukan">
+                <input nz-input formControlName="cargoName" id="cargoName" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="stackingStartDate">Tanggal Mulai Penumpukan</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Mulai Penumpukan Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="stackingStartDate" id="stackingStartDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="stackingEndDate">Tanggal Selesai Penumpukan</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Selesai Penumpukan Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="stackingEndDate" id="stackingEndDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>

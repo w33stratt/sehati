@@ -1,0 +1,55 @@
+@import "src/styles/variables.less";
+
+.swiper-container {
+  position: relative;
+  width: 100%;
+  margin-top: 76px;
+  margin-bottom: @space-sm;
+
+  @media (min-width: 992px) {
+    margin-top: 76px;
+  }
+
+  @media (min-width: 1200px) {
+    margin-top: 0px;
+  }
+
+  .swiper-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: cover;
+  }
+
+  .cta {
+    position: absolute;
+    left: 14%;
+    top: 27%;
+    width: clamp(250px, 35vw, 500px);
+
+    .title {
+      color: white;
+      font-family: @ff-poppins;
+      font-size: clamp(1.7rem, 3.5vw, 3.5rem);
+      font-weight: @fw-medium ;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: @space-md;
+    }
+
+    .subtitle {
+      color: white;
+      font-family: @ff-primary-web;
+      font-size: clamp(.875rem, 1.5vw, 1rem);
+      font-weight: @fw-regular;
+      line-height: 1.6;
+      opacity: 0.65;
+      margin-bottom: @space-xl;
+    }
+
+    .custom-alphabet {
+      color:#473BF0;
+    }
+  }
+}

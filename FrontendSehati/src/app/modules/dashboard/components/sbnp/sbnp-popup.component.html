@@ -1,0 +1,54 @@
+<div *ngIf="isLoading" class="loading-container">
+  <nz-spin nzSimple></nz-spin>
+</div>
+<div class="pop-container" *ngIf="!isLoading">
+  <div class="content">
+    <div class="content-pic">
+      <img
+        src="assets/images/sbnp-popup.png"
+        width="250px"
+        height="141px"
+        alt="vessel img"
+        (error)="onImageError($event)" />
+    </div>
+    <div class="content-header">
+      <div class="content-header_text">
+        <div class="title">{{ sbnp?.name || 'N/A' }}</div>
+        <div class="type">{{ sbnp?.type | titlecase }}</div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="content-body_item">
+        <div class="label">Nomor Daftar Suar Indonesia</div>
+        <div class="value">{{ sbnp?.dsiNumber || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Kategori</div>
+        <div class="value">{{ sbnp?.category | titlecase }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Pemilik (DJPL / PT)</div>
+        <div class="value">{{ sbnp?.owner || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Pelabuhan (Code)</div>
+        <div class="value">{{ sbnp?.portCode || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Distrik Navigasi (Code)</div>
+        <div class="value">{{ sbnp?.navigationDistrictCode || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Bujur (Longitude)</div>
+        <div class="value">{{ sbnp?.longitude || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Lintang (Latitude)</div>
+        <div class="value">{{ sbnp?.latitude || 'N/A' }}</div>
+      </div>
+      <!-- <div class="content-action">
+          <button class="button-cst" routerLink="/dashboard/vessel/{{vesselName}}/detail" [queryParams]="{tab:'data'}" [state]="state"><span nz-icon nzType="info-circle" nzTheme="outline"></span> Detail Kapal</button>
+        </div> -->
+    </div>
+  </div>
+</div>

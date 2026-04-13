@@ -1,0 +1,350 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lihat Izin Membangun Bangunan Instalasi di Perairan
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lihat Izin Membangun Bangunan Instalasi di Perairan
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+  <div id="container">
+    <ion-accordion-group [multiple]="true" value="permohonan">
+      <ion-accordion value="permohonan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <dasar-peninjauan [noPermohonan]="detailData?.number"
+            [waktuPermohonan]="detailData?.submissionDate"></dasar-peninjauan>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-perusahaan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dasar Perusahaan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+
+          <div class="text-container">
+            <div class="text-title">Nama Perusahaan</div>
+            <div class="text-value">{{detailData?.company?.name ?? "-"}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">NIB</div>
+            <div class="text-value">{{detailData?.company?.nib ?? "-"}}</div>
+          </div>
+          <div class="text-container">
+            <div class="text-title">Status NIB</div>
+            <div class="text-value">{{detailData?.company?.nibStatus ?? "-"}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">NPWP</div>
+            <div class="text-value">{{detailData?.company?.npwp ?? "-"}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">Tanggal Terbit NIB</div>
+            <div class="text-value">{{detailData?.company?.nibDate | date: 'dd MMMM yyyy':'id'}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">ID Daerah Perseroan</div>
+            <div class="text-value">{{detailData?.company?.region?.id}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">Provinsi</div>
+            <div class="text-value">{{detailData?.company?.region | getRegionName:1}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">Kabupaten/Kota</div>
+            <div class="text-value">{{detailData?.company?.region | getRegionName:2}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">Kecamatan</div>
+            <div class="text-value">{{detailData?.company?.region | getRegionName:3}}</div>
+          </div>
+
+          <div class="text-container">
+            <div class="text-title">Kelurahan/Desa</div>
+            <div class="text-value">{{detailData?.company?.region | getRegionName:4}}</div>
+          </div>
+        </div>
+      </ion-accordion>
+
+
+      <ion-accordion value="data-oss">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data OSS</ion-label>
+        </ion-item>
+        <app-oss-description slot="content" [entity]="detailData"></app-oss-description>
+      </ion-accordion>
+
+      <ion-accordion value="data-usaha">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Pengawas Kegiatan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+
+          <ng-container *ngFor="let data of detailData?.auditors;">
+            <div class="text-container">
+              <div class="text-title">Nama</div>
+              <div class="text-value">{{data?.auditor?.name ?? "-"}}</div>
+            </div>
+          </ng-container>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="lokasi-kegiatan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Lokasi Kegiatan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <div class="text-container">
+            <div class="text-title">Lokasi kegiatan Salvage dan/atau Pekerjaan Bawah Air</div>
+            <div class="text-value">{{detailData?.projectAddress ?? "-"}}</div>
+          </div>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-kapal">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Kapal</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <div class="text-container">
+            <div class="text-title">Data Kapal</div>
+            <div class="text-value">{{detailData?.vessels?.[0]?.name ?? "-"}}</div>
+          </div>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="dokumen-persyaratan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dokumen Persyaratan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentPersyaratan">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentPersyaratan')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="surat-pernyataan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Surat Pernyataan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentSuratPernyataan">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentSuratPernyataan')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="izin-membangun-instalasi-pipa-kabel-perairan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Izin Membangun Instalasi Pipa/Kabel di Perairan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentIzinMembangunInstalasi">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentIzinMembangunInstalasi')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="hasil-survey-teknis">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Hasil Survey Teknis</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentHasilSurvey">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentHasilSurvey')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="dokumen-teknis">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dokumen Teknis</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentTeknis">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentTeknis')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="dokumen-hasil-kajian-analisa-risiko">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dokumen Hasil Kajian Analisa Risiko (Risk Assessment)</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentHasilKajian">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentHasilKajian')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-pendukung">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Pendukung</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.documentDataPendukung">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'documentDataPendukung')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="invoice-kwitansi-surat-ijin">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Invoice, Kwitansi dan Surat Ijin</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ion-list>
+            <ion-item *ngFor="let config of documentConfigs.generated">
+              <ion-label>
+                <h2>{{ config?.title }}</h2>
+              </ion-label>
+              <ion-buttons slot="end">
+                <!-- Download Button -->
+                <ion-button fill="clear" (click)="downloadFile(config?.data?.upload, 'generated')"
+                  color="primary">
+                  <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+                </ion-button>
+
+                <!-- Preview Button -->
+                <ion-button fill="clear" color="secondary">
+                  <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+</ion-content>

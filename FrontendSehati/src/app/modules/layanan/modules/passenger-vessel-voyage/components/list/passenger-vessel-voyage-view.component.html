@@ -1,0 +1,61 @@
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description [company]="permit?.owner"></app-company-description>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Pelabuhan</h4>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Pelabuhan Tujuan"> {{ permit?.portOfOrigin?.name }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Pelabuhan Asal"> {{ permit?.portOfDestination?.name }} </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Kapal</h4>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+
+    <nz-descriptions-item nzTitle="Nama Kapal"> {{ permit?.vesselName }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Call Sign"> {{ permit?.vesselCallSign }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Gross Tonnage"> {{ permit?.vesselGrossTonnage }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Kapasitas Penumpang"> {{ permit?.vesselPassengerCapacity }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Trayek"> {{ permit?.routeNumber }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Jenis Trayek"> {{ permit?.routeType == 0 ? "Domestik" : "Internasional" }} </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Estimasi Waktu Kedatangan">
+      {{
+      permit?.estimatedArrivalDate
+      ? (permit?.estimatedArrivalDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+      : "-"
+      }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Estimasi Waktu Keberangkatan">
+      {{
+      permit?.estimatedDepartureDate
+      ? (permit?.estimatedDepartureDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+      : "-"
+      }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Waktu Kedatangan">
+      {{
+      permit?.actualArrivalDate
+      ? (permit?.actualArrivalDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+      : "-"
+      }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Waktu Keberangkatan">
+      {{
+      permit?.actualDepartureDate
+      ? (permit?.actualDepartureDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+      : "-"
+      }}
+    </nz-descriptions-item>
+    
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h3 nz-typography>Data Transit</h3>
+  <app-passenger-vessel-voyage-transit-list [passengerVesselVoyageTransits]="permit?.transits" [readOnly]="true" />
+</div>

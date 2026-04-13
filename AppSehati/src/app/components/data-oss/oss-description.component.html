@@ -1,0 +1,53 @@
+<ion-list class="ion-no-padding" lines="full" [inset]="true">
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>ID OSS</strong>
+      <ion-text>{{entity?.ossId}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>ID PROYEK</strong>
+      <ion-text>{{entity?.ossProjectId}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>ID IJIN</strong>
+      <ion-text>{{entity?.ossLicenseId}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>SEKTOR</strong>
+      <ion-text>{{entity?.ossSector}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>WILAYAH</strong>
+      <ion-text *ngIf="!projectRegion">-</ion-text>
+      <ion-text *ngIf="projectRegion">{{projectRegion | getRegionName:4}} - {{projectRegion | getRegionName:3}} - {{projectRegion | getRegionName:2}} - {{projectRegion | getRegionName:1}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>KODE KBLI</strong>
+      <ion-text>{{entity?.ossKbliId}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>DESKRIPSI KBLI</strong>
+      <ion-text>{{entity?.ossKbliDescription}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+</ion-list>

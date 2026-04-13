@@ -1,0 +1,93 @@
+<div class="header-container">
+  <h5 nz-typography>{{ signers.length }} Penandatangan</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah
+  </button>
+</div>
+
+<!-- <app-signer-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-signer-list-filter> -->
+
+<nz-table
+  #table
+  nsAutoHeightTable="-70"
+  [nzData]="signers"
+  [nzFrontPagination]="false"
+  nzShowSizeChanger
+  [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage"
+  [nzPageIndex]="query.page"
+  [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)">
+  <thead>
+    <tr>
+      <th nzColumnKey="nik" [nzSortFn]="true">NIK</th>
+      <th nzColumnKey="name" [nzSortFn]="true">Nama</th>
+      <th nzColumnKey="role" [nzSortFn]="true">Peran</th>
+      <th nzAlign="center" nzColumnKey="isPlt" [nzSortFn]="true">Pelaksana Tugas</th>
+      <th nzAlign="center" nzColumnKey="isPlh" [nzSortFn]="true">Pelaksana Harian</th>      
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let signer of table.data; let i = index">
+      <td>{{ signer.nik }}</td>
+      <td>{{ signer.name }}</td>
+      <td>{{(signer.role | camelCaseToTitle) || '-'}}</td>
+      <td nzAlign="center" class="icons-list">
+        <span
+          *ngIf="signer.isPlt"
+          nz-icon
+          [nzType]="'check-circle'"
+          [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"></span>
+        <span
+          *ngIf="!signer.isPlt"
+          nz-icon
+          [nzType]="'close-circle'"
+          [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#eb2f96'"></span>
+      </td>
+      <td nzAlign="center" class="icons-list">
+        <span
+          *ngIf="signer.isPlh"
+          nz-icon
+          [nzType]="'check-circle'"
+          [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"></span>
+        <span
+          *ngIf="!signer.isPlh"
+          nz-icon
+          [nzType]="'close-circle'"
+          [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#eb2f96'"></span>
+      </td>      
+      <td nzAlign="center">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Ubah"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            routerLink="/admin/signer/{{ signer.id }}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzDanger
+            nzTooltipTitle="Hapus"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="confirmDelete(signer)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

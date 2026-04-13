@@ -1,0 +1,47 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} Total Proses Berjalan</h5>
+  <app-layanan-task-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-layanan-task-list-filter>
+</div>
+<nz-table
+  #table
+  [nzData]="layananTasks"
+  [nzFrontPagination]="false"
+  nzShowSizeChanger
+  [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage"
+  [nzPageIndex]="query.page"
+  [nzLoading]="isLoading"
+  nzSize="small"
+  [nzScroll]="{ y: '50vh' }"
+  (nzQueryParams)="onQueryParamsChange($event)">
+  <thead>
+    <tr>
+      <th>Layanan</th>
+      <th>Nomor Permohonan</th>
+      <th>Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let layananTask of table.data">
+      <td>{{ layananTask.layananType | translateLayananType }}</td>
+      <td>{{ layananTask.number }}</td>
+      <td>{{ layananTask.status | layananTaskAllStatusTranslate: layananTask.layananType }}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <a
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Lihat"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            nzType="default"
+            (click)="view(layananTask)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </a>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

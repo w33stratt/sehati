@@ -1,0 +1,46 @@
+﻿import { SiukakStatus } from './siukakStatus';
+import { Payment } from './payment';
+import { Company } from './company';
+import { SiukakExpert } from './siukakExpert';
+import { SiukakDocument } from './siukakDocument';
+import { SiukakTransaction } from './siukakTransaction';
+import { SiukakEvaluator } from './siukakEvaluator';
+import { SiukakNote } from './siukakNote';
+import { SiukakBilling } from './siukakBilling';
+import { SiukakEsignLog } from './siukakEsignLog';
+import { SiukakChecklist } from './siukakChecklist';
+import { BaseEntity } from './baseEntity';
+
+export interface Siukak extends BaseEntity<number> { 
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    submissionDate?: Date | null;
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    lastStatus?: SiukakStatus;
+    auditDate?: Date | null;
+    ossData?: string;
+    taskId?: string;
+    evaluationPayment?: Payment;
+    fkEvaluationPaymentId?: number | null;
+    payment?: Payment;
+    fkPaymentId?: number | null;
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    companyOwnerName?: string;
+    companyOwnerAddress?: string;
+    isNc?: boolean;
+    formNumber?: string;
+    evaluatorConclusions?: string[];
+    experts?: SiukakExpert[];
+    documents?: SiukakDocument[];
+    transactions?: SiukakTransaction[];
+    evaluators?: SiukakEvaluator[];
+    notes?: SiukakNote[];
+    billings?: SiukakBilling[];
+    esignLogs?: SiukakEsignLog[];
+    checklists?: SiukakChecklist[];
+}

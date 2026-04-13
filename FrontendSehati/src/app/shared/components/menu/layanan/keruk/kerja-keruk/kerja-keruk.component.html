@@ -1,0 +1,234 @@
+<div
+  nz-submenu
+  [nzTitle]="kerjaKerukTitleTpl"
+  [nzOpen]="openMenu().kerjaKeruk"
+  (nzOpenChange)="onOpenChange('kerjaKeruk', $event)">
+  <ng-template #kerjaKerukTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Persetujuan Pekerjaan Pengerukan</span>
+      @if (taskTypeDict[LayananType.KerjaKeruk]) {
+        <nz-badge
+          *nzSpaceItem
+          nzSize="small"
+          nzStandalone
+          [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskTypeDict[LayananType.KerjaKeruk]"></nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk">
+      <span>Daftar</span>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KerjaKerukEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/assign-audit-date">
+      <nz-space>
+        <span *nzSpaceItem>Penentuan Tanggal Peninjauan</span>
+        @if (taskDetailDict[KerjaKerukTask.AssignAuditDate]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.AssignAuditDate]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KerjaKerukEvaluator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/evaluator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Evaluator</span>
+        @if (taskDetailDict[KerjaKerukTask.EvaluatorApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.EvaluatorApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KerjaKerukCoordinator, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/coordinator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Koordinator</span>
+        @if (taskDetailDict[KerjaKerukTask.CoordinatorApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.CoordinatorApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KerjaKerukKasubdit, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/kasubdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kepala Sub Direktorat</span>
+        @if (taskDetailDict[KerjaKerukTask.KasubditApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.KasubditApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KerjaKerukDirektur, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/direktur-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Direktur</span>
+        @if (taskDetailDict[KerjaKerukTask.DirekturApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.DirekturApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.KabagHukumHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/kabag-hukum-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Kabag Hukum</span>
+        @if (taskDetailDict[KerjaKerukTask.KabagHukumApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.KabagHukumApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.SesditHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/sesdit-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Sekretaris Direktorat</span>
+        @if (taskDetailDict[KerjaKerukTask.SesditApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.SesditApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+
+  <div
+    nz-menu-item
+    routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.DirjenHubla, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+    }">
+    <a routerLink="/layanan/keruk/kerja-keruk/dirjen-approval">
+      <nz-space>
+        <span *nzSpaceItem>Persetujuan Dirjen</span>
+        @if (taskDetailDict[KerjaKerukTask.DirjenApproval]) {
+          <nz-badge
+            *nzSpaceItem
+            nzStandalone
+            nzSize="small"
+            [nzStyle]="{ backgroundColor: '#fa541c' }"
+            [nzCount]="taskDetailDict[KerjaKerukTask.DirjenApproval]"></nz-badge>
+        }
+      </nz-space>
+    </a>
+  </div>
+</div>

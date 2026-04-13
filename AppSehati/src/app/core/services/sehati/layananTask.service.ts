@@ -1,0 +1,98 @@
+﻿import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import urlJoin from 'proper-url-join';
+import { EnvironmentService } from '@app/core/services/environment.service';
+import { Query } from '@app/core/models/query';
+import { HttpClientRequestHelper as RequestHelper } from '@app/core/helpers/httpclient-request';
+import { LayananTask } from '@app/core/models/gen/layananTask';
+import { CrudServiceAsync } from '@app/core/services/crud';
+
+@Injectable({ providedIn: 'root' })
+export class LayananTaskService implements CrudServiceAsync<LayananTask, number> {
+    
+    private serverUrl: string;
+
+    constructor(
+        private environmentService: EnvironmentService,
+        private httpClient: HttpClient) {        
+        this.serverUrl = this.environmentService.getServiceSehatiUrl();
+    }
+    
+    public createOrUpdateAsync(model: LayananTask): Observable<number> {
+        if (!model['id']) {
+            return this.createAsync(model);
+        } else if (model['id']) {
+            return this.updateAsync(model);
+        }
+    }
+
+    public createAsync(model: LayananTask): Observable<number> {
+        return this.postAsync(model);
+    }
+
+    public updateAsync(model: LayananTask): Observable<number> {
+        return this.putAsync(model);
+    }
+    
+    public getAllAsync(query?: Query): Observable<LayananTask[]> {
+        let request = RequestHelper.getRequest(
+            null,
+            query,
+            false
+        );
+        
+        return this.httpClient.request<LayananTask[]>('GET', urlJoin(this.serverUrl, `layanan-task`, ``), request);
+    }
+    
+    public countAsync(query?: Query): Observable<number> {
+        let request = RequestHelper.getRequest(
+            null,
+            query,
+            false
+        );
+        
+        return this.httpClient.request<number>('GET', urlJoin(this.serverUrl, `layanan-task`, `count`), request);
+    }
+    
+    public getAsync(id: number, query?: Query): Observable<LayananTask> {
+        let request = RequestHelper.getRequest(
+            null,
+            query,
+            false
+        );
+        
+        return this.httpClient.request<LayananTask>('GET', urlJoin(this.serverUrl, `layanan-task`, `${id.toString()}`), request);
+    }
+    
+    public postAsync(model: LayananTask): Observable<number> {
+        let request = RequestHelper.getRequest(
+            model,
+            null,
+            false
+        );
+        
+        return this.httpClient.request<number>('POST', urlJoin(this.serverUrl, `layanan-task`, ``), request);
+    }
+    
+    public putAsync(model: LayananTask): Observable<number> {
+        let request = RequestHelper.getRequest(
+            model,
+            null,
+            false
+        );
+        
+        return this.httpClient.request<number>('PUT', urlJoin(this.serverUrl, `layanan-task`, ``), request);
+    }
+    
+    public deleteAsync(id: number): Observable<number> {
+        let request = RequestHelper.getRequest(
+            null,
+            null,
+            false
+        );
+        
+        return this.httpClient.request<number>('DELETE', urlJoin(this.serverUrl, `layanan-task`, `${id.toString()}`), request);
+    }
+    
+}

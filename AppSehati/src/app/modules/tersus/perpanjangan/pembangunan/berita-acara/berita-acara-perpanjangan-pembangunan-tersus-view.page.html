@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lihat Berita Acara</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" >
+ 
+  <div class="padding-horizontal"><h4>Dasar Peninjauan</h4></div>
+  <ion-card  class="header-view">
+    <span class="header-view-title">No Permohonan</span>
+    <h3>{{beritaAcara?.number || '-'}}</h3>
+    <div class="flex-hero-between">
+      <div class="header-item">
+        <span class="header-item-title">Waktu Permohonan</span>
+        <h5 class="header-item-value">{{ beritaAcara?.submissionDate ? (beritaAcara?.submissionDate | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}</h5>
+      </div>
+      <div class="header-item">
+        <span class="header-item-title">Tanggal Peninjauan Lapangan</span>
+        <h5 class="header-item-value">{{ beritaAcara?.auditDate ? (beritaAcara?.auditDate | date: 'dd MMMM yyyy':'id') : '-' }}</h5>
+      </div>
+      <div class="header-item">
+        <span class="header-item-title">Tanggal Usulan Peninjauan Lapangan</span>
+        <h5 class="header-item-value">{{ beritaAcara?.auditPlanDate ? (beritaAcara?.auditPlanDate | date: 'dd MMMM yyyy':'id') : '-' }}</h5>
+      </div>
+    </div>
+  </ion-card>
+
+  
+  <ion-item-divider></ion-item-divider>
+  <ion-accordion-group [multiple]="true">
+  <ion-accordion value="first">
+    <ion-item slot="header" color="light">
+      <ion-label class="accordion-title">Data Perusahaan</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">
+      <data-perusahaan namaPerusahaan="{{beritaAcara?.company?.name}}" nib="{{beritaAcara?.company?.nib}}" provinsi="{{beritaAcara?.company?.region | getRegionName:1}}" kabupaten="{{beritaAcara?.company?.region | getRegionName:2}}"
+        kecamatan="{{beritaAcara?.company?.region | getRegionName:3}}" kelurahan="{{beritaAcara?.company?.region | getRegionName:4}}">
+        </data-perusahaan>
+    </div>
+  </ion-accordion>
+  <ion-accordion value="second">
+    <ion-item slot="header" color="light">
+      <ion-label class="accordion-title">Personil Perusahaan yang melakukan Peninjauan</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">
+      <ng-container *ngFor="let person of beritaAcara?.companyRepresentatives;">
+      <personil-perusahaan nama="{{person}}">
+      </personil-perusahaan>
+    </ng-container>
+    </div>
+  </ion-accordion>
+
+  <ion-accordion value="third">
+    <ion-item slot="header" color="light">
+      <ion-label class="accordion-title">Hasil Evaluasi</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">
+      <ng-container *ngFor="let conclusion of beritaAcara?.portAuthorityConclusions;">
+      <hasil-evaluasi deskripsi1="{{conclusion}}">
+      </hasil-evaluasi>
+    </ng-container>
+    </div>
+  </ion-accordion>
+
+  <ion-accordion value="fourth">
+    <ion-item slot="header" color="light">
+      <ion-label class="accordion-title">Dokumen Berita Acara</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">
+      <ng-container *ngFor="let conclusion of beritaAcara?.portAuthorityConclusions;">
+        <dokumen-berita-acara></dokumen-berita-acara>
+    </ng-container>
+    </div>
+  </ion-accordion>
+
+  <!-- <app-tersus-view *ngIf="permit?.tersus" [tersus]="permit?.tersus" [documentTypes]="tersusDocumentTypes"></app-tersus-view> -->
+  <app-tersus-view *ngIf="beritaAcara?.tersus" [tersus]="beritaAcara?.tersus"></app-tersus-view>
+</ion-accordion-group>
+  </ion-content>

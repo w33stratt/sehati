@@ -1,0 +1,9 @@
+<nz-comment [nzAuthor]="message.author" [nzDatetime]="message.createdAt | date: 'dd-MMM-YYYY HH:mm:ss'"
+  [class.action-item-reject]="message.status === 777" [class.action-item-revise]="message.status === 888"
+  [class.action-item-success]="message.status === 999"
+  [class.action-item-action]="message.isAction && message.status !== 777 && message.status !== 888"
+  [style]="'margin-top: 5px;'">
+  <nz-comment-content>
+    <p>{{message.note}}</p>
+  </nz-comment-content>
+</nz-comment>

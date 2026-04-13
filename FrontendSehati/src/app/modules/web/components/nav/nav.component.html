@@ -1,0 +1,77 @@
+<div class="nav">
+  <div class="navbar" [class.transparent]="!isNavbarVisible" [class.colored]="isNavbarVisible">
+    <div class="container-liquid">
+      <div class="item">
+        <div class="logo" routerLink="/">
+          <img width="auto" height="68" src="assets/images/logo-hub-maritim/LogoMaritimHUB-JPG.jpg" alt="logo">
+          <!-- <div class="logo-text">Maritimhub</div> -->
+        </div>
+        <div class="button">
+          <div class="list-btn">
+            <a class="btn" routerLink="/" routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }">Beranda</a>
+            <a class="btn" routerLink="/services" routerLinkActive="active">Layanan</a>
+            <a class="btn" routerLink="/verify-document" routerLinkActive="active">Verifikasi Dokumen</a>
+            <!-- <a class="btn" routerLink="/about-us" routerLinkActive="active">Tentang</a> -->
+            <a class="btn" routerLink="/contact-us" routerLinkActive="active">Kontak</a>
+            <a class="btn" routerLink="/guides" routerLinkActive="active">Panduan</a>
+            <a class="btn" routerLink="/api-doc" routerLinkActive="active">API</a>
+            <a class="btn" href="{{ckanUrl}}" target="_blank">Data</a>
+            <a class="btn" routerLink="/faq" routerLinkActive="active">FAQ</a>
+            <a class="btn" routerLink="/vessel-schedule" routerLinkActive="active">Jadwal Kapal</a>
+
+            <button *ngIf="user$ | async" nz-button nzType="default" nzValue="large" nzShape="round" nzGhost nz-tooltip nzTooltipTitle="Akun" class="custom-account-btn" (click)="login()">
+              <span nz-icon nzType="user" nzTheme="outline"></span>
+            </button>
+            <button *ngIf="!(user$ | async)" nz-button nzType="default" nzValue="large" nzShape="round" nzGhost nz-tooltip nzTooltipTitle="Masuk" class="custom-login-btn" (click)="login()">
+              <span nz-icon nzType="login" nzTheme="outline"></span>
+            </button>
+          </div>
+        </div>
+        <div class="mobile-button" (click)="open()">
+          <span nz-icon [nzType]="isSidebarVisible ? 'menu-unfold' : 'menu-fold'" nzTheme="outline"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>
+
+<!-- FAB -->
+<!-- <a class="fab-button slide-in-bottom" href="https://wa.me/6282140067986" target="_blank"
+  aria-label="fab button chat help">
+  <span class="fab-icon"><span nz-icon nzType="whats-app" nzTheme="outline"></span></span>
+</a> -->
+
+<!-- sidebar -->
+<div class="sidenav bg-gradient-primary-minimal shadow" [class]="isSidebarVisible ? 'sidenav-open' : ''">
+  <div class="sidenav-wrapper">
+    <!-- <div class="header-title">
+      <h6 class="primary-font">Menu</h6>
+    </div> -->
+    <!-- <a href="javascript:void(0)" class="closebtn" (click)="close()">&times;</a> -->
+    <a class="border-bottom" routerLinkActive="active" routerLink="/" [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()">Beranda</a>
+    <a class="border-bottom" routerLinkActive="active" routerLink="/services" (click)="close()">Layanan</a>
+    <a class="border-bottom" routerLinkActive="active" routerLink="/verify-document" (click)="close()">Verifikasi Dokumen</a>
+    <!-- <a class="border-bottom" routerLinkActive="active" routerLink="/about-us" (click)="close()">Tentang</a> -->
+    <a class="border-bottom" routerLinkActive="active" routerLink="/contact-us" (click)="close()">Kontak</a>
+    <a class="border-bottom" routerLinkActive="active" routerLink="/guides" (click)="close()">Panduan</a>
+    <a class="border-bottom" routerLinkActive="active" routerLink="/api-doc" (click)="close()">API</a>
+    <a class="border-bottom" href="{{ckanUrl}}" target="_blank" (click)="close()">Data</a>
+    <a class="border-bottom" routerLinkActive="active" routerLink="/faq" (click)="close()">FAQ</a>
+    <a class="border-bottom"  routerLinkActive="active" routerLink="/vessel-schedule" (click)="close()">Jadwal Kapal</a>
+
+    <button *ngIf="user$ | async" nz-button nzBlock nzType="primary" nzValue="large" nzShape="round" role="button" (click)="login()"><span nz-icon
+      nzType="user" nzTheme="outline"></span>Akun</button>
+
+    <button *ngIf="!(user$ | async)" nz-button nzBlock nzType="primary" nzValue="large" nzShape="round" role="button" (click)="login()"><span nz-icon nzType="login" 
+      nzTheme="outline"></span>Login</button>
+    
+  </div>
+</div>

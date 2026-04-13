@@ -1,0 +1,53 @@
+<div class="header-container">
+  <div nz-flex nzGap="middle" nzAlign="flex-start" nzJustify="space-between" nzWrap="wrap">
+    <h5 nz-typography [style]="'margin-bottom: 0px'">
+      {{ totalTaskCount }} Total Tugas
+    </h5>
+  </div>
+</div>
+
+<app-task-list-filter [filter]="query" (filterChange)="onFilterChange($event)" />
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger  [nzPageSize]="query.perPage"
+[nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small" [nzScroll]="{ y: '45vh' }" (nzQueryParams)="onQueryParamsChange($event)">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="100px"></th>
+      <th nzColumnKey="type">Layanan</th>
+      <th nzColumnKey="number">Nomor Permohonan</th>
+      <th nzColumnKey="creationTime" [nzSortFn]="true">Tanggal Penugasan</th>
+      <th nzColumnKey="lastStatus">Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td nzAlign="center">
+        <div class="circle" [class]="(entity.creationDate | layananTaskColorTranslate)?.split(' ')[0]"></div>
+        <div>{{ (entity.creationDate | layananTaskColorTranslate)?.split(' ').slice(1).join(' ') }}</div>
+      </td>
+      <td>{{+(entity.variables | filterBy: ['name']: 'type' | pluck:'value')[0] | translateLayananType}}</td>
+      <td>{{(entity.variables | filterBy: ['name']: 'number' | pluck:'value')[0]}}</td>
+      <td>{{entity.creationDate | date: 'dd MMM yyyy HH:mm':null:'id'}}</td>
+      <td>{{entity.taskDefinitionId | layananTaskTranslate }}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+        </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<div class="button-container">
+  <button [disabled]="position === 1" (click)="prev()" nz-button nzType="default" class="fixed-size-button">
+    <i nz-icon nzType="left" nzTheme="outline"></i> Sebelumnya
+  </button>
+  <button [disabled]="entities.length < query.perPage" (click)="next()" nz-button nzType="default"
+    class="fixed-size-button">
+    Selanjutnya <i nz-icon nzType="right" nzTheme="outline"></i>
+  </button>
+</div>

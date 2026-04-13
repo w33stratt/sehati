@@ -1,0 +1,100 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati;User Id=postgres;Password=",
+    "HangfireConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati;User Id=postgres;Password="
+  },
+  "BasePath": "/",
+  "Host": "http://localhost:5050",
+  "FrontendHost": "http://localhost:4200",
+  "ApiKey": "microvacmicrovac",
+  "Enviroment": "Development",
+  "DjplOidc": {
+    "Host": "https://keycloak.microvac.co.id",
+    "Realm": "djpl",
+    "Authority": "https://keycloak.microvac.co.id/realms/djpl",
+    "Sehati": {
+      "ClientId": "sehati",
+      "ClientSecret": ""
+    },
+    "SehatiApi": {
+      "ClientId": "sehati-api",
+      "ClientSecret": ""
+    }
+  },
+  "Cors": {
+    "AllowOrigins": []
+  },
+  "Zeebe": {
+    "Host": "zeebe.microvac.co.id",
+    "RestHost": "https://zeebe-rest.microvac.co.id",
+    "ClientId": "service-sehati",
+    "ClientSecret": "",
+    "Authority": "https://keycloak.microvac.co.id/realms/camunda-platform",
+    "TokenEndpoint": "https://keycloak.microvac.co.id/realms/camunda-platform/protocol/openid-connect/token"
+  },
+  "Tasklist": {
+    "Host": "https://camunda.microvac.co.id/tasklist",
+    "ClientId": "service-sehati",
+    "ClientSecret": "",
+    "Authority": "https://keycloak.microvac.co.id/auth/realms/camunda-platform",
+    "TokenEndpoint": "https://keycloak.microvac.co.id/realms/camunda-platform/protocol/openid-connect/token"
+  },
+  "Simponi": {
+    "Wso2": {
+      "Host": "https://sehatidev.hubla.dephub.go.id",
+      "ClientId": "Z8GHOQng_Y4FQKKtRaLjX8ZSlfca",
+      "ClientSecret": "",
+      "Version": "v2"
+    }
+  },
+  "ServiceDocument": {
+    "Host": "http://localhost:5052",
+    "ApiKey": "microvacmicrovac"
+  },
+  "ServiceExternal": {
+    "Host": "http://localhost:5053",
+    "ApiKey": "microvacmicrovac"
+  },
+  "ServiceJob": {
+    "Host": "http://localhost:5055",
+    "ApiKey": "microvacmicrovac"
+  },
+  "Oss": {
+    "Host": "https://gw-oss-dev.dephub.go.id/api/v431",
+    "UserName": "sehati",
+    "Password": ""
+  },
+  "RabbitMq": {
+    "Host": "rmq.microvac.co.id",
+    "Prefix": "pati",
+    "UserName": "sehati_external",
+    "Password": ""
+  },
+  "Whatsapp": {
+    "ChannelIntegrationId": "77d6a395-b74b-4a9b-a6aa-ccd62a72e2f4",
+    "Templates": {
+      "DjplPublicSubmitted": "b1d882b4-c2b0-4ecb-8337-8a3125a3ce51",
+      "DjplPublicInvoice": "70c226be-bcca-41e5-abfb-905bc4a40d5a",
+      "DjplPublicApproved": "347c00a3-7263-448a-adde-81578e164973",
+      "DjplInternalTask": "af406954-783e-4bd5-bdca-025fa96efea8"
+    }
+  },
+  "Captcha": {
+    "ServerKey": ""
+  },
+  "Security": {
+    "PublicKey": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBbTN0NDFtV3JYZ3h6SE9ENUV4RlUNCmZvM3g3d09TQWJlUGEwSkl3cXZPeVRSWnVNNXpWK0ZxT3JnazlvWElvcjJ0cGZueXZlZkFmbllaaEN3ZGxuNEwNCjdQZVlxc1FIWjVjamdLVjZselkzNjgyQU5pVGduaDczSHNvYjIwdm82QjRwcVdKQ1Zjc2hxbndPSEVrTFRjczENCmhaUXRKSWJqckJEbU9vZWlYVmk1ejNscXA4ZWFIZHhOSkVPdUdSdUo0ek8wQjF0YWdJSmlrdkttTmpPNHFlOTUNCjBSUGE5ZW9FaHVwZ0xoV01MdHVCdzhvYU11N0dyR0E3WFZpdmNraXBxMmRLa2hjNkljM2xHZHVpalkvMmFDTFANCkxCenRYd0lVdWszbDQ1ajd2cjJRbXkwMDM5UUFnSUtkYU1uNGxnQmpuQnI1cUdoQ2ZpNXFYWHhNdGs3UHFrR2UNCmNRSURBUUFCDQotLS0tLUVORCBQVUJMSUMgS0VZLS0tLS0NCg==",
+    "PrivateKey": "",
+    "ExpiresInHour": 24
+  },
+  "Logs": {
+    "ElasticSearch": {
+      "Host": "http://localhost:9200",
+      "DataSet": "service_sehati",
+      "Authentication": "Basic",
+      "Username": "",
+      "Password": "",
+      "ApiKey": ""
+    }
+  }
+}

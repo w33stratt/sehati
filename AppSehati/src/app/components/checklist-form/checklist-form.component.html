@@ -1,0 +1,58 @@
+<ion-content>
+  <div class="content">
+    <h4>Form Checklist</h4>
+
+    <!-- Form starts -->
+    <form [formGroup]="checklistsForm" [attr.inert]="inert ? inert : null">
+      <!-- FormArray for checklists -->
+      <ion-list formArrayName="checklists">
+        <!-- Iterate over FormArray items -->
+        <ion-grid *ngFor="let checklistForm of checklistsFormArray.controls; let i = index;" [formGroupName]="i">
+          <!-- Ion-row to structure the elements -->
+          <ion-row>
+            <!-- Checklist Label -->
+            <ion-col size="9">
+              <p>{{ layananChecklists[i].label }}</p>
+            </ion-col>
+            <!-- Switch Control for 'isValid' -->
+            <ion-col size="3" class="right-align">
+              <ion-toggle formControlName="isValid"></ion-toggle>
+            </ion-col>
+          </ion-row>
+          <!-- Textarea for Notes -->
+          <ion-row size="12">
+            <ion-col>
+              <ion-item>
+                <ion-textarea formControlName="note" placeholder="Catatan"></ion-textarea>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <!-- Checked and Unchecked templates (for switches, if needed) -->
+        <ng-template #checkedTemplate>
+          <ion-icon name="checkmark-circle"></ion-icon>
+        </ng-template>
+        <ng-template #unCheckedTemplate>
+          <ion-icon name="close-circle"></ion-icon>
+        </ng-template>
+      </ion-list>
+
+      <div class="button-footer">
+        <ion-grid>
+          <!-- Conditional buttons if not inert -->
+          <ion-row class="ion-margin-top">
+            <ion-col class="ion-text-end">
+              <!-- Button to go back -->
+              <ion-button fill="outline" (click)="back()">Kembali</ion-button>
+              <!-- Submit Button -->
+              <ion-button [disabled]="isSubmitting" (click)="onSubmit()">Simpan</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </form>
+
+
+  </div>
+</ion-content>

@@ -1,0 +1,30 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="subCategory">Sub Kategori</nz-form-label>
+            <nz-form-control nzErrorTip="Sub Kategory Diperlukan">
+                <nz-select formControlName="subCategory" id="subCategory" nzPlaceHolder="Pilih Sub Kategori">
+                    <nz-option [nzValue]="EblankoBerthingSubCategory.Pandu" nzLabel="PANDU"></nz-option>
+                    <nz-option [nzValue]="EblankoBerthingSubCategory.Tunda" nzLabel="TUNDA"></nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="startDate">Tanggal Mulai</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Mulai Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="startDate" id="startDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="endDate">Tanggal Selesai</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Selesai Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="endDate" id="endDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+</div>

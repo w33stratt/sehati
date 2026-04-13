@@ -1,0 +1,48 @@
+﻿import { PemanfaatanGarisPantaiCategories } from './pemanfaatanGarisPantaiCategories';
+import { PemanfaatanGarisPantaiStatus } from './pemanfaatanGarisPantaiStatus';
+import { Company } from './company';
+import { Region } from './region';
+import { Port } from './port';
+import { SatuanKerja } from './satuanKerja';
+import { PemanfaatanGarisPantaiDocument } from './pemanfaatanGarisPantaiDocument';
+import { PemanfaatanGarisPantaiTransaction } from './pemanfaatanGarisPantaiTransaction';
+import { PemanfaatanGarisPantaiEvaluator } from './pemanfaatanGarisPantaiEvaluator';
+import { PemanfaatanGarisPantaiNote } from './pemanfaatanGarisPantaiNote';
+import { PemanfaatanGarisPantaiEsignLog } from './pemanfaatanGarisPantaiEsignLog';
+import { PemanfaatanGarisPantaiChecklist } from './pemanfaatanGarisPantaiChecklist';
+import { PemanfaatanGarisPantaiDock } from './pemanfaatanGarisPantaiDock';
+import { BaseEntity } from './baseEntity';
+
+export interface PemanfaatanGarisPantai extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    category?: PemanfaatanGarisPantaiCategories;
+    submissionDate?: Date | null;
+    lastStatus?: PemanfaatanGarisPantaiStatus;
+    personInCharge?: string;
+    businessType?: string;
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    company?: Company;
+    fkCompanyId?: string;
+    companyRepresentatives?: string[];
+    owner?: Company;
+    fkOwnerId?: string;
+    projectRegion?: Region;
+    fkProjectRegionId?: string;
+    projectAddress?: string;
+    port?: Port;
+    fkPortId?: string;
+    portAuthority?: SatuanKerja;
+    fkPortAuthority?: string;
+    documents?: PemanfaatanGarisPantaiDocument[];
+    transactions?: PemanfaatanGarisPantaiTransaction[];
+    evaluators?: PemanfaatanGarisPantaiEvaluator[];
+    notes?: PemanfaatanGarisPantaiNote[];
+    esignLogs?: PemanfaatanGarisPantaiEsignLog[];
+    checklists?: PemanfaatanGarisPantaiChecklist[];
+    docks?: PemanfaatanGarisPantaiDock[];
+}

@@ -1,0 +1,80 @@
+<ion-list class="ion-no-padding" lines="full" [inset]="true">
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>ID OSS</strong>
+      <ion-text>{{entity?.ossId}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>NAMA</strong>
+      <ion-text>{{entity?.name}}</ion-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>NIB</strong>
+      <ion-text>{{entity?.nib}}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>TANGGAL TERBIT NIB</strong>
+      <ion-text>{{ entity?.nibDate | date: 'dd-MM-yyyy' }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>KODE WILAYAH</strong>
+      <ion-text>{{ entity?.regionId }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>EMAIL</strong>
+      <ion-text>{{ entity?.email }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>NOMOR TELEPON</strong>
+      <ion-text>{{ entity?.phoneNumber }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>ALAMAT</strong>
+      <ion-text>{{ entity?.address }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>TOTAL MODAL DASAR</strong>
+      <ion-text>{{ entity?.totalBasicCapital | currency: 'Rp. ' }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>TOTAL MODAL DISETOR</strong>
+      <ion-text>{{ entity?.totalSubscribedCapital | currency: 'Rp. ' }}</ion-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item class="ion-no-padding">
+    <ion-label>
+      <strong>TOTAL MODAL DALAM UANG</strong>
+      <ion-text>{{ entity?.totalCapitalInCash | currency: 'Rp. ' }}</ion-text>
+    </ion-label>
+  </ion-item>
+
+</ion-list>
+

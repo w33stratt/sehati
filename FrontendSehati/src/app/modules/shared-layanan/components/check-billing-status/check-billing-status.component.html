@@ -1,0 +1,60 @@
+<!-- {{ responseObj | json }} -->
+<div class="container">
+  <div class="content flex-center">
+    <div class="result-container">
+      <ng-container *ngIf="responseObj?.responseMessage === 'Sukses'">
+      <!-- <ng-container> -->
+        <nz-result
+          nzStatus="success"
+          nzTitle="Pembayaran Sudah Lunas"
+          nzSubTitle="Pembayaran Anda telah lunas. Terima kasih atas kepercayaan Anda."
+          class="custom-result">
+          <div nz-result-content>
+            <nz-descriptions [nzColumn]="2" nzBordered nzLayout="vertical" nzSize="small">
+              <nz-descriptions-item nzTitle="Nomor Invoice"><strong>{{responseObj?.requestData?.invoiceNo || "Tidak ada Data"}}</strong></nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Kode Billing"><strong>{{responseObj?.requestData?.kodeBillingSimponi || "Tidak ada Data"}}</strong></nz-descriptions-item>
+              <nz-descriptions-item nzTitle="NTPN"><strong>{{responseObj?.responseData?.ntpn || "Tidak ada Data"}}</strong></nz-descriptions-item>
+              <nz-descriptions-item nzTitle="NTB"><strong>{{responseObj?.responseData?.ntb || "Tidak ada Data"}}</strong></nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Waktu Bayar"><strong>{{responseObj?.responseData?.trxDate ? (responseObj.responseData.trxDate | date: 'dd MMMM yyyy HH:mm':null:'id') : 'Tidak ada Data'}}</strong></nz-descriptions-item>
+            </nz-descriptions>
+          </div>
+          <div nz-result-extra>
+            <button nz-button nzType="default" routerLink="/layanan/home">Beranda Pelayanan</button>
+            <button nz-button nzType="primary" routerLink="/admin/billing/check">Cek Billing Lainya</button>
+          </div>
+        </nz-result>
+      </ng-container>
+
+      <ng-container *ngIf="responseObj?.responseMessage === 'Gagal'">
+      <!-- <ng-container> -->
+        <nz-result
+          nzTitle="Pembayaran Belum Lunas"
+          nzStatus="error"
+          nzSubTitle="Dengan hormat, kami informasikan bahwa pembayaran Anda saat ini masih belum terselesaikan. Kami mohon kesediaan Anda untuk segera melunasi sesuai ketentuan."
+          class="custom-result-error">
+          <div nz-result-extra>
+            <button nz-button nzType="default" routerLink="/layanan/home">Beranda Pelayanan</button>
+            <button nz-button nzType="primary" routerLink="/admin/billing/check">Cek Billing Lainya</button>
+          </div>
+        </nz-result>
+      </ng-container>
+
+      <ng-container *ngIf="isLoading">
+        <div class="loading-container">
+          <nz-spin [nzSize]="'large'"></nz-spin>
+          <div class="loading-text">Memuat...</div>
+        </div>
+      </ng-container>
+
+      <div [hidden]="!errorMessage">
+        <nz-result nzStatus="warning" [nzTitle]="errorMessage" nzSubTitle="Mohon maaf, saat ini kami tidak dapat memproses permintaan Anda. Silakan coba kembali beberapa saat lagi.">
+          <div nz-result-extra>
+            <button nz-button nzType="default" routerLink="/layanan/home">Beranda Pelayanan</button>
+            <button nz-button nzType="primary" routerLink="/admin/billing/check">Cek Billing Lainya</button>
+          </div>
+        </nz-result>
+      </div>
+
+    </div>
+  </div>
+</div>

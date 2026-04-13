@@ -1,0 +1,34 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="berthingLocation">Sandar di Kade/Terminal</nz-form-label>
+            <nz-form-control nzErrorTip="Tipe Diperlukan">
+                <nz-select formControlName="berthingLocation" id="berthingLocation">
+                    <nz-option [nzValue]="EblankoBerthingLocation.Tersus" nzLabel="TERSUS"></nz-option>
+                    <nz-option [nzValue]="EblankoBerthingLocation.Tuks" nzLabel="TUKS"></nz-option>
+                    <nz-option [nzValue]="EblankoBerthingLocation.Umum" nzLabel="Pelabuhan Umum"></nz-option>
+                    <nz-option [nzValue]="EblankoBerthingLocation.ShipToShip" nzLabel="STS"></nz-option>
+                    <nz-option [nzValue]="EblankoBerthingLocation.FloatingCrane" nzLabel="Floating Crane"></nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="startDate">Mulai Kegiatan B/M</nz-form-label>
+            <nz-form-control nzErrorTip="Mulai Kegiatan B/M Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="startDate" id="startDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="endDate">Selesai Kegiatan B/M</nz-form-label>
+            <nz-form-control nzErrorTip="Selesai Kegiatan B/M Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="endDate" id="endDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@import 'src/styles/variables.less';
+
+.bg {
+    height: 100%;
+    background-color: @c-grey-100;
+}
+
+.container {
+    height: inherit;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login {
+    .scale-in-ver-center();
+    .shadow-0();
+
+    min-width: 400px;
+    padding: 2rem;
+    background-color: @grey-200;
+    border-radius: 8px;
+
+    .logo {
+        margin-bottom: .2rem;
+        img {
+            width: 72px;
+        }
+    }
+
+}
+
+.forget-password {
+    margin-bottom: 1rem;
+}
+
+.feature {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}

@@ -1,0 +1,29 @@
+<ul nz-submenu [nzTitle]="passengerVesselVoyageTitleTpl" [nzOpen]="openMenu().layanan && openMenu().eblanko"
+  (nzOpenChange)="onOpenChange('passenger-vessel-voyage', $event)" *hasRole="[
+    SehatiRole.Company,
+    SehatiRole.Administrator,
+  ]">
+  <ng-template #passengerVesselVoyageTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>Jadwal Keberangkatan Kapal</span>
+      @if (taskTypeDict[LayananType.PassengerVesselVoyage]) {
+      <nz-badge *nzSpaceItem nzSize="small" nzStandalone [nzStyle]="{ backgroundColor: '#fa541c' }"
+        [nzCount]="taskTypeDict[LayananType.PassengerVesselVoyage]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Company, SehatiRole.Administrator]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/passenger-vessel-voyage">
+      <span>Daftar</span>
+    </a>
+  </li>
+</ul>

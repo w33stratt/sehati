@@ -1,0 +1,82 @@
+<div class="wrapper">
+  <ul nz-menu nzMode="inline" nzTheme="dark" [nzInlineCollapsed]="isCollapsed" nzSelectable="false">
+    <li
+      nz-menu-item
+      nz-tooltip
+      nz-tooltip="Pelabuhan"
+      nzTooltipTitle="Dashboard Pelabuhan"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('04a17857-30d2-4b90-9b3a-b471993f2c9d', 'Pelabuhan')">
+      <span nz-icon nzType="bar-chart"></span>
+      <span>Dashboard Pelabuhan</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip
+      nzTooltipTitle="Dashboard Kapal"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('4ce8e8dc-da5d-49c7-a6eb-48513fd280b5', 'Kapal')">
+      <span nz-icon nzType="area-chart"></span>
+      <span>Dashboard Kapal</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip="Pelaut"
+      nz-tooltip
+      nzTooltipTitle="Dashboard Pelaut"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('8d602acb-4b68-4674-8913-f073e282c085', 'Pelaut')">
+      <span nz-icon nzType="user"></span>
+      <span>Dashboard Pelaut</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip
+      nzTooltipTitle="Dashboard SBNP"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('21c8051a-2797-49f0-97e9-89019893d82d', 'SBNP')">
+      <span nz-icon nzType="dot-chart" nzTheme="outline"></span>
+      <span>Dashboard SBNP</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip
+      nzTooltipTitle="Dashboard Analisis Satuan Kerja"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('2af8c24f-73aa-452e-9741-17bbfb569800', 'Analisis Satuan Kerja')">
+      <span nz-icon nzType="pie-chart" nzTheme="outline"></span>
+      <span>Dashboard Analisis Satuan Kerja</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip
+      nzTooltipTitle="Dashboard Analisis Pelabuhan"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('91654bb7-7a3c-4c0b-ada6-847a79253bae', 'Analisis Pelabuhan')">
+      <span nz-icon nzType="radar-chart" nzTheme="outline"></span>
+      <span>Dashboard Analisis Pelabuhan</span>
+    </li>
+    <li
+      nz-menu-item
+      nz-tooltip
+      nzTooltipTitle="Dashboard Analisis Terminal Pelabuhan"
+      nzTooltipPlacement="top"
+      (click)="showDashboardModal('cc6e5f6c-41ca-423a-85b9-3a1d6e75a9d1', 'Analisis Terminal Pelabuhan')">
+      <span nz-icon nzType="heat-map" nzTheme="outline"></span>
+      <span>Dashboard Analisis Terminal Pelabuhan</span>
+    </li>
+    <li
+    nz-menu-item
+    nz-tooltip
+    nzTooltipTitle="Dashboard Analisis Jadwal Kapal"
+    nzTooltipPlacement="top"
+    (click)="showDashboardModal('da60a5e8-163c-49ed-881e-0c675dfaba65', 'Analisis Jadwal Kapal')">
+    <span nz-icon nzType="schedule" nzTheme="outline"></span>
+    <span>Dashboard Analisis Jadwal Kapal</span>
+    </li>
+    <!-- <li nz-menu-item (click)="isCollapsed = !isCollapsed" nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle">
+        <span nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></span>
+        <span>Sembunyikan</span>
+      </li> -->
+  </ul>
+</div>

@@ -1,0 +1,78 @@
+@import "src/styles/variables.less";
+
+:host {
+  background-color: #E7F8FF;
+  display: block;
+}
+
+.ornament {
+  &_item {
+    background-image: none;
+    
+    @media (min-width: 768px) {
+      background-image:
+        url('/assets/images/component-ornament/circle-dot-ornament.webp');
+      background-repeat: no-repeat;
+      background-position: 100% 0%;
+      }
+  }
+}
+
+.faq {
+  position: relative;
+  .block-sm();
+
+  .title {
+    margin-bottom: @space-lg;
+
+    h3 {
+      .heading-font(@fs-h1, @fw-semi-bold, 20px);
+      text-align: center;
+    }
+
+    p {
+      margin: auto;
+      max-width: 690px;
+      text-align: center;
+    }
+  }
+
+  .filter-wrapper {
+    margin-bottom: @space-xl
+  }
+
+  .filter-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.collapse-wrapper {
+  max-width: 850px;
+  margin-right: auto;
+  margin-left: auto;
+
+  .style-wrapper {
+    border-radius: 8px;
+    margin-bottom: @space-xxl;
+  }
+}
+
+.style-panel {
+  .heading-font(@fs-lg, @fw-medium, 0px,);
+  font-family: @ff-poppins;
+}
+
+::ng-deep.ant-collapse-icon-position-end > .ant-collapse-item > .ant-collapse-header {
+  padding: 16px 16px;
+}
+
+.container-box {
+  padding: @space-xl;
+  border-radius: 8px;
+  margin-bottom: @space-xxxl;
+}
+
+.bg-white {
+  background-color: fade(white, 58%);
+}

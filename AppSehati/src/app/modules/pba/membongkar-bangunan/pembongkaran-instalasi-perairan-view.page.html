@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Lihat Pembongkaran Instalasi Perairan
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lihat Pembongkaran Instalasi Perairan</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <ion-accordion-group [multiple]="true" value="dasar-peninjauan">
+      <ion-accordion value="dasar-peninjauan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <dasar-peninjauan [noPermohonan]="permit?.number"
+            [waktuPermohonan]="permit?.submissionDate"></dasar-peninjauan>
+        </div>
+      </ion-accordion>
+      <ion-accordion value="data-perusahaan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Perusahaan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <data-perusahaan [namaPerusahaan]="permit?.company?.name" [nib]="permit?.company?.nib"
+            [provinsi]="permit?.company?.region?.parent?.name"
+            [kabupaten]="permit?.company?.region?.name"></data-perusahaan>
+        </div>
+      </ion-accordion>
+      <!-- <ion-accordion value="data-oss">
+        <ion-item slot="header" color="light">
+          <ion-label>Data OSS</ion-label>
+        </ion-item>
+        <app-oss-description slot="content" [entity]="ba"></app-oss-description>
+      </ion-accordion> -->
+      
+      <!-- <app-tuks-view *ngIf="permit?.tuks" [tuks]="permit?.tuks"></app-tuks-view> -->
+    </ion-accordion-group>
+  </div>
+</ion-content>

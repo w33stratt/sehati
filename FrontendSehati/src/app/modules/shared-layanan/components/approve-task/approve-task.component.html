@@ -1,0 +1,87 @@
+<form nz-form [formGroup]="approvalForm" nzLayout="vertical" [inert]="isSubmitting">
+  <nz-form-item *ngIf="approvalAction | hasFlag: ApprovalAction.Passphrase">
+    <nz-form-label nzFor="passphrase">Passphrase TTE</nz-form-label>
+    <nz-form-control [nzErrorTip]="passphraseError">
+      <nz-input-group [nzSuffix]="passphraseSuffixTpl">
+        <input
+          nz-input
+          type="{{ showPassphrase ? 'text' : 'password' }}"
+          [autocomplete]="'off'"
+          formControlName="passphrase" />
+      </nz-input-group>
+      <ng-template #passphraseSuffixTpl>
+        <span
+          nz-icon
+          [nzType]="showPassphrase ? 'eye-invisible' : 'eye'"
+          (click)="showPassphrase = !showPassphrase"></span>
+      </ng-template>
+      <ng-template #passphraseError let-control>
+        <ng-container *ngIf="control.errors.required">Passphrase diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzFor="note">Catatan</nz-form-label>
+    <nz-form-control [nzErrorTip]="noteError">
+      <textarea nz-input rows="2" formControlName="note" nzAutoSize></textarea>
+      <ng-template #noteError let-control>
+        <ng-container *ngIf="control.errors.required">Catatan diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-divider></nz-divider>
+
+  <div nz-flex [nzJustify]="'space-between'">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Kembali</button>
+    </nz-space>
+    <nz-space>
+      @if (approvalAction | hasFlag: ApprovalAction.Revise) {
+        <button
+          *nzSpaceItem
+          nz-button
+          nzType="default"
+          [disabled]="isSubmitting"
+          (click)="confirmAction(ApprovalStatus.Revise)">
+          {{ customButtonLabel?.revise ?? 'Revisi' }}
+        </button>
+      }
+
+      @if (approvalAction | hasFlag: ApprovalAction.Return) {
+        <button
+          *nzSpaceItem
+          nz-button
+          nzType="default"
+          [disabled]="isSubmitting"
+          (click)="confirmAction(ApprovalStatus.Return)">
+          {{ customButtonLabel?.return ?? 'Kembalikan' }}
+        </button>
+      }
+
+      @if (approvalAction | hasFlag: ApprovalAction.Reject) {
+        <button
+          *nzSpaceItem
+          nz-button
+          nzType="primary"
+          nzDanger
+          nzGhost
+          [disabled]="isSubmitting"
+          (click)="confirmAction(ApprovalStatus.Reject)">
+          {{ isRejectOnly ? 'Batalkan' : (customButtonLabel?.reject ?? 'Tolak') }}
+        </button>
+      }
+
+      @if(!isRejectOnly){
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSave(ApprovalStatus.Approve)">
+          {{ customButtonLabel?.approve ?? 'Setujui' }}
+        </button>
+      }
+
+      @if (isSubmitting) {
+        <nz-spin class="spinner"></nz-spin>
+      }
+    </nz-space>
+  </div>
+</form>

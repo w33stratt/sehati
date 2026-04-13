@@ -1,0 +1,26 @@
+<ion-accordion value="view-pengawas-upt-tuks">
+  <!-- Accordion header -->
+  <ion-item slot="header" color="light">
+    <ion-label class="accordion-title">Pengawas UPT</ion-label>
+  </ion-item>
+
+  <!-- Accordion collapsible content -->
+
+  <ion-list slot="content">
+    <ion-item >
+      <ion-grid>
+    <ion-row class="tersus-row">
+      <ion-col class="tersus-kode-col">
+        <ion-label class="tersus-title">Penyelenggara Pelabuan</ion-label>
+        <div><strong>{{authorityName}}</strong></div>
+      </ion-col>
+      <ion-col class="tersus-judul-col">
+        <ion-label class="tersus-title">Distrik Navigasi</ion-label>
+        <div><strong>{{distrikName}}</strong></div>
+      </ion-col>
+    </ion-row>
+    </ion-grid>
+    </ion-item>
+  </ion-list>
+
+</ion-accordion>

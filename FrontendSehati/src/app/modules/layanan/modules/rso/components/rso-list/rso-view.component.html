@@ -1,0 +1,88 @@
+<h4 nz-typography>Permohonan</h4>
+<div class="header-view">
+  <span class="header-view-title">Nomor Permohonan</span>
+  <h3 nz-typography>{{ permit?.number || "-" }}</h3>
+  <div class="flex-hero-between">
+    <div class="header-item">
+      <span class="header-item-title">Waktu Permohonan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">
+        {{
+        permit?.submissionDate
+        ? (permit?.submissionDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+        : "-"
+        }}
+      </h5>
+    </div>
+  </div>
+</div>
+<nz-divider></nz-divider>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Umum</h4>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Jenis Permohonan">
+      {{ permit?.category | rsoCategoryTranslate }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nomor Pengesahan Badan Hukum">
+      {{ permit?.legalEntityValidation || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Pengesahan Badan Hukum">
+      {{ permit?.legalEntityApprovalName || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tanggal Pengesahan Badan Hukum">
+      {{
+      permit?.legalEntityApprovalDate
+      ? (permit?.legalEntityApprovalDate | date : "dd MMMM yyyy" : "" : "id")
+      : "-"
+      }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nama Penanggung Jawab">
+      {{ permit?.personInCharge || "-" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="KBLI">
+      {{ permit?.kbli?.id }} - {{ permit?.kbli?.title }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Tenaga Ahli</h4>
+  <app-rso-expert-list [showAction]="false" title="Tenaga Ahli" [experts]="permit?.experts"></app-rso-expert-list>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description [company]="permit?.company"></app-company-description>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Nama Pimpinan Perusahaan">
+      {{ permit?.companyLeaderName || "-" }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Dokumen RSO</h4>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    @for(config of documents; track config.title) {
+    <nz-descriptions-item nzTitle="{{ config?.title }}">
+      <ng-container *ngIf="config?.data?.upload; else noData">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload)">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </ng-container>
+      <ng-template #noData>
+        <strong>Dokumen belum diunggah</strong>
+      </ng-template>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</div>

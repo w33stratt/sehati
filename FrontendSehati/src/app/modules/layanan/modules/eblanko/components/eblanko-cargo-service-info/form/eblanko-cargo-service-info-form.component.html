@@ -1,0 +1,55 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="type">Jenis Jasa</nz-form-label>
+        <nz-form-control>
+            <nz-select formControlName="type" id="type">
+                <nz-option [nzValue]="EblankoCargoServiceType.Dock" nzLabel="Dermaga"></nz-option>
+                <nz-option [nzValue]="EblankoCargoServiceType.Stack" nzLabel="Penumpukan"></nz-option>
+                <nz-option [nzValue]="EblankoCargoServiceType.ShipToShip" nzLabel="Ship To Ship"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="type">Jenis Barang</nz-form-label>
+        <nz-form-control nzErrorTip="Jenis Barang Diperlukan">
+            <input nz-input formControlName="cargoType" id="cargoType" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="quantity">Jumlah</nz-form-label>
+        <nz-form-control nzErrorTip="Jumlah Diperlukan">
+            <input nz-input formControlName="quantity" id="quantity" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="unit">Satuan</nz-form-label>
+        <nz-form-control nzErrorTip="Satuan Diperlukan">
+            <input nz-input formControlName="unit" id="unit" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="destinationType">Export / Import</nz-form-label>
+        <nz-form-control>
+            <nz-select formControlName="destinationType" id="destinationType">
+                <nz-option [nzValue]="EblankoCargoDestinationType.Export" nzLabel="Export"></nz-option>
+                <nz-option [nzValue]="EblankoCargoDestinationType.Import" nzLabel="Import"></nz-option>
+                <nz-option [nzValue]="EblankoCargoDestinationType.Domestic" nzLabel="Dalam Negeri"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

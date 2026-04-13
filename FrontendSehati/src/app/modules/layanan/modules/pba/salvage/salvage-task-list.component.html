@@ -1,0 +1,160 @@
+<div class="header-container">
+  <h5 nz-typography>
+    {{ entities.length }} Sertifikat Standar Kegiatan Salvage dan atau Pekerjaan Bawah Air
+  </h5>
+</div>
+
+<app-salvage-list-filter
+  [filter]="query"
+  (filterChange)="onFilterChange($event)"></app-salvage-list-filter>
+
+<nz-table
+  #table
+  [nzData]="entities"
+  [nzFrontPagination]="false"
+  nzShowSizeChanger
+  [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage"
+  [nzPageIndex]="query.page"
+  [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  [nzScroll]="{ x: 'max-content', y: '70vh' }">
+  <thead>
+    <tr>
+      <th nzColumnKey="number" [nzSortFn]="true">Nomor Permohonan</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzAlign="center" nzColumnKey="lastStatus">Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? '..' + (entity.number | slice: -11) : '-' }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.company?.name ?? '-' }}</td>
+      <td>
+        {{ entity.submissionDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id' }}
+      </td>
+
+      <td nzAlign="center" nzBreakWord>
+        <div
+          class="status"
+          [ngClass]="['status', entity.lastStatus | salvageStatusColor]"
+          (click)="showProgressTrackerStatusModal(entity)"
+          [style.cursor]="'pointer'">
+          <span>{{ entity.lastStatus | translateSalvageStatus }}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Lihat"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            nzType="default"
+            (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          <a
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Preview"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            nzType="default"
+            (click)="showPreviewModal(entity)">
+            <i nz-icon nzType="monitor" nzTheme="outline"></i>
+          </a>
+
+          @if (entity.lastStatus !== null) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Catatan"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              nzType="default"
+              (click)="openNoteSidebar(entity.id)">
+              <i nz-icon nzType="message" nzTheme="outline"></i>
+            </button>
+          }
+          @if (task === SalvageTask.EvaluatorApproval) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Form Evaluator"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              [nzType]="entity.activityImplementation ? 'primary' : 'default'"
+              (click)="showEvaluatorFormModal(entity)">
+              <span nz-icon nzType="unordered-list" nzTheme="outline"></span>
+            </button>
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Waktu Berlaku Izin"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              [nzType]="entity.permitExpiredMonths ? 'primary' : 'default'"
+              (click)="showPermitExpiredMonthsModal(entity)">
+              <i nz-icon nzType="calendar" nzTheme="outline"></i>
+            </button>
+          }
+
+          @if (
+            entity.lastStatus !== SalvageStatus.Finished &&
+            entity.lastStatus !== SalvageStatus.Rejected
+          ) {
+            <a
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzTooltipTitle="Checklist"
+              nzTooltipPlacement="top"
+              nzShape="circle"
+              nzType="default"
+              routerLink="{{ entity.id }}/checklist">
+              <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+            </a>
+          }
+
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzTooltipTitle="Kirim"
+            nzTooltipPlacement="top"
+            nzShape="circle"
+            nzType="primary"
+            (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer
+  [nzVisible]="isSidebarVisible"
+  [nzWidth]="400"
+  (nzOnClose)="closeNoteSidebar()"
+  [nzClosable]="false">
+  <app-note-view
+    [id]="selectedEntityId"
+    [getAllFn]="getAllNoteFn"
+    [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

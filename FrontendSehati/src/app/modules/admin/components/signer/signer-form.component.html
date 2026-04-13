@@ -1,0 +1,65 @@
+<div class="container-form">
+  <h3 nz-typography>Penandatangan</h3>
+  <form nz-form [formGroup]="signerForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="nik">NIK</nz-form-label>
+      <nz-form-control [nzErrorTip]="nikError">
+        <input type="text" nz-input formControlName="nik" />
+        <ng-template #nikError let-control>
+          <ng-container *ngIf="control.errors.required">NIK diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">Nama</nz-form-label>
+      <nz-form-control [nzErrorTip]="nameError">
+        <input type="text" nz-input formControlName="name" />
+        <ng-template #nameError let-control>
+          <ng-container *ngIf="control.errors.required">Nama diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzFor="isPlt">Pelaksana Tugas</nz-form-label>
+      <nz-form-control [nzErrorTip]="isPltError">
+        <nz-switch formControlName="isPlt"></nz-switch>
+        <ng-template #isPltError let-control>
+          <ng-container *ngIf="control.errors.required">Pelaksana Tugas diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzFor="isPlh">Pelaksana Harian</nz-form-label>
+      <nz-form-control [nzErrorTip]="isPlhError">
+        <nz-switch formControlName="isPlh"></nz-switch>
+        <ng-template #isPlhError let-control>
+          <ng-container *ngIf="control.errors.required">Pelaksana Harian diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzFor="role">Peran</nz-form-label>
+      <nz-form-control [nzErrorTip]="roleError">
+        <nz-select formControlName="role" nzPlaceHolder="Pilih Peran" nzAllowClear nzShowSearch>
+          <nz-option *ngFor="let sehatiRole of sehatiRoles" [nzValue]="sehatiRole" [nzLabel]="sehatiRole | camelCaseToTitle"></nz-option>          
+        </nz-select>
+        <ng-template #roleError let-control>
+          <ng-container *ngIf="control.errors.required">Peran diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+</div>

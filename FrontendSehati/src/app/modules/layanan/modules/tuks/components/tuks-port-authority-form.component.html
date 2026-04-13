@@ -1,0 +1,18 @@
+<app-tuks-form [tuksForm]="tuksForm" [tuksEnabledProperty]="tuksEnabledProperty"
+  [documentTypes]="tuksDocumentTypes" [update$]="updateTuks$">
+</app-tuks-form>
+
+<nz-divider></nz-divider>
+
+<app-submit-button [isSubmitting]="isSubmitting" (backClicked)="onCancel()" (submitClicked)="onSubmit()" />
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="800" (nzOnClose)="closeSidebar()" [nzClosable]="true">
+  <app-tuks-view [tuks]="sourceTuks" [isSideBar]="true" *nzDrawerContent></app-tuks-view>
+</nz-drawer>
+
+<div class="slider-btn" (click)="openSidebar()">
+  <div class="wrapper">
+    <span nz-icon nzType="double-left" nzTheme="outline" nzSize="large"></span>
+    <h5 class="rotate">Lihat Data Sebelumnya</h5>
+  </div>
+</div>

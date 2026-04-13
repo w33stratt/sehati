@@ -1,0 +1,38 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="payerName">Nama Wajib Bayar</nz-form-label>
+            <nz-form-control nzErrorTip="Nama Wajib Bayar Diperlukan">
+                <input nz-input formControlName="payerName" id="payerName" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="payerPhoneNumber">Nomor Telepon Wajib Bayar</nz-form-label>
+            <nz-form-control nzErrorTip="Nomor Telepon Wajib Bayar Diperlukan">
+                <input nz-input formControlName="payerPhoneNumber" id="payerPhoneNumber" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="payerAddress">Alamat Wajib Bayar</nz-form-label>
+            <nz-form-control nzErrorTip="Alamat Wajib Bayar Diperlukan">
+                <input nz-input formControlName="payerAddress" id="payerAddress" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+            <nz-form-label nzRequired nzFor="payerNpwp">NPWP</nz-form-label>
+            <nz-form-control nzErrorTip="NPWP Diperlukan">
+                <input nz-input formControlName="payerNpwp" id="payerNpwp" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    
+</div>

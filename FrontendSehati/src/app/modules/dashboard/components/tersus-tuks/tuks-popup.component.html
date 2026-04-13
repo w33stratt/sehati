@@ -1,0 +1,53 @@
+<div *ngIf="isLoading" class="loading-container">
+  <nz-spin nzSimple></nz-spin>
+</div>
+
+<div class="pop-container" *ngIf="!isLoading">
+  <div class="content">
+    <div class="content-pic">
+      <!-- TODO static to Dynamic data -->
+      <img src="assets/images/tanjuk-priok-img.png" [fallback]="'assets/images/no-image/no-image-medium.jpg'" [hidden]="loadError" width="250" height="141" alt="" />
+      <img *ngIf="loadError" [src]="fallback" width="250" height="141" alt="error" />
+    </div>
+    <div class="content-header">
+      <div class="content-header_img">
+        <img src="assets/images/Bendera-Indonesia.png" alt="flag">
+      </div>
+      <div class="content-header_text">
+        <div class="title">{{(tuks?.companyName | appTruncate:40) || 'N/A'}}</div>
+        <div class="type">{{tuks?.type}}</div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="content-body_item">
+        <div class="label">No Izin</div>
+        <div class="value">{{tuks?.permitNumber || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Tgl Izin</div>
+        <div class="value">{{(tuks?.permitDate | date:'dd/MM/yyyy') || 'N/A' }}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Tgl Izin Kadaluarsa</div>
+        <div class="value">{{(tuks?.permitExpireDate | date:'dd/MM/yyyy') || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Kabupaten</div>
+        <div class="value">{{tuks?.administrativeLevel2Name}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Kode Pelabuhan</div>
+        <div class="value">{{tuks?.portCode || 'N/A'}}</div>
+      </div>
+    </div>
+    <div class="content-action">
+      <button class="button-cst" routerLink="/dashboard/tersus-tuks/{{tuksId}}/detail">
+        Detail
+      </button>
+    </div>
+    <div class="content-info">
+      <!-- TODO static to Dynamic data -->
+      <div>Data diperbarui: <strong>Pukul 01:00 WIB</strong><br> jika ada perubahan</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="sub-header">
+  <div class="container sub-header_title">
+    <h2>Video Tutorial</h2>
+  </div>
+</div>
+
+<div class="container video-section">
+  <div nz-flex>
+    <div>
+      <nz-anchor nzOffsetTop="100" nzBounds="25">
+        <nz-link *ngFor="let tutorial of videos" [nzHref]="'#video-'+tutorial.id" [nzTitle]="tutorial.name"></nz-link>
+      </nz-anchor>
+    </div>
+    <div [style]="'width: 100%; padding: 0 50px'">
+      <div nz-flex [nzVertical]="true">
+        <div *ngFor="let tutorial of videos" class="video-tutorial-items" [id]="'video-'+tutorial.id">
+          <h3 nz-typography>{{ tutorial.name }}</h3>
+          <video [src]="servicePortalUrl + '/api/v1/tutorial/download/' + tutorial?.video?.url" controls></video>
+          <nz-divider [nzText]="'AKHIR '+tutorial.name"></nz-divider>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

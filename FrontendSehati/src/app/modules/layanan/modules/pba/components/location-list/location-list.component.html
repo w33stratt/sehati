@@ -1,0 +1,103 @@
+<div class="button-table">
+  <button nz-button nzType="primary" (click)="toggleModal(true)">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="data" [nzShowPagination]="true" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Keterangan Area</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of table.data; let i = index">
+      <td>{{ item.description }}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzTooltipTitle="Ubah"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="editAt(i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzDanger
+            nzTooltipTitle="Hapus"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="handleCancelForm()">
+  <ng-template #modalTitle>Form Area</ng-template>
+  <ng-template #modalContent>
+    <form nzLayout="vertical" [formGroup]="formLocation">
+      <div nz-row [nzGutter]="24">
+        <div nz-col nzSpan="24">
+          <nz-form-item [style]="'display: block'">
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="description">
+              Keterangan Area
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="descriptionError">
+              <input nz-input formControlName="description" type="text" />
+              <ng-template #descriptionError let-control>
+                <ng-container *ngIf="control.errors.required">Keterangan Area</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="24">
+          <nz-form-item [style]="'display: block'">
+            <app-coordinate-list
+              title="Koordinat"
+              [coordinates]="getFormArea.coordinates.value"
+              (coordinatesChange)="onChangeCoordinate($event)" />
+            <nz-alert
+              *ngIf="
+                getFormArea.coordinates.touched &&
+                (getFormArea.coordinates.errors?.required ||
+                  getFormArea.coordinates.errors?.minLength)
+              "
+              nzType="error"
+              [nzMessage]="missingCoordinateMessage"
+              nzShowIcon>
+              <ng-template #missingCoordinateMessage>Harap lengkapi Koordinat</ng-template>
+            </nz-alert>
+          </nz-form-item>
+        </div>
+      </div>
+      <nz-divider />
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Batal
+          </button>
+          <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">Simpan</button>
+        </nz-space>
+      </div>
+    </form>
+  </ng-template>
+</nz-modal>

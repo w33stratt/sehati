@@ -1,0 +1,73 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+    <nz-form-label nzRequired>PNBP</nz-form-label>
+    <div [style]="'display: flex; gap: 10px;'">
+        <button *ngIf="showGenerateButton" nz-button nzType="default" (click)="generate()">
+            <i nz-icon nzType="tool" nzTheme="outline"></i> Generate Billing
+        </button>
+        <button nz-button nzType="primary" (click)="add()">
+            <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+        </button>
+    </div>
+</div>
+
+<ng-template #footerTemplate>
+    <div [style]="'display: flex; justify-content: end; gap: 10px;'">
+        <span>Total Billing</span>
+        <span [style]="'font-weight:bold'">{{ totalBilling | dotNumberFormat }}</span>
+    </div>
+</ng-template>
+
+<nz-table [nzFooter]="footerTemplate" [nzScroll]="{ x: '1280px', y: '40vh' }">
+    <thead>
+        <tr>
+            <th>Kode Tarif</th>
+            <th>Deskripsi</th>
+            <th>Satuan</th>
+            <th>Tarif Dasar</th>
+            <th>Volume</th>
+            <th>Nominal/Presentase</th>
+            <th>Total</th>
+            <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let perData of paymentDetails; let i = index">
+            <td>{{ perData.tariff.code }}</td>
+            <td>{{ perData.tariff.description }}</td>
+            <td>{{ perData.unit ?? '-' }}</td>
+            <td>{{ perData.basicRate }}</td>
+            <td>{{ perData.volume | dotNumberFormat }}</td>
+            <td>
+                <ng-container *ngIf="perData.tariff?.percentage === 0">
+                    {{ perData.tariff.currencyCode | currencyCode }}
+                    {{ perData.tariff.nominal | dotNumberFormat }}
+                </ng-container>
+                <ng-container *ngIf="perData.tariff?.percentage > 0">
+                    {{ perData.tariff.percentage | dotNumberFormat }}%
+                </ng-container>
+            </td>
+            <td>{{ perData.total | dotNumberFormat }}</td>
+            <td nzAlign="right" *ngIf="!readOnly">
+                <nz-space>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+                        nzTooltipPlacement="top" (click)="editAt(i)">
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+                        nzShape="circle" (click)="deleteAt(i)">
+                        <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                </nz-space>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+    [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+    <ng-template #modalTitle>Form PNBP</ng-template>
+    <ng-template #modalContent>
+        <app-eblanko-pnbp-form [paymentDetail]="selectedPaymentDetail"
+            (paymentDetailSave)="onPaymentDetailSave($event)" />
+    </ng-template>
+</nz-modal>

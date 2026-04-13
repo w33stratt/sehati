@@ -1,0 +1,81 @@
+<div class="container-form">
+  <h3 nz-typography>Dokumen TTE</h3>
+  <form nz-form [formGroup]="documentForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">Nama Dokumen</nz-form-label>
+      <nz-form-control [nzErrorTip]="nameError">
+        <input nz-input formControlName="name" />
+        <ng-template #nameError let-control>
+          <ng-container *ngIf="control.errors.required">Nama dokumen diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="description">Deskripsi Dokumen</nz-form-label>
+      <nz-form-control [nzErrorTip]="descriptionError">
+        <textarea nz-input nzAutoSize formControlName="description" rows="5"></textarea>
+        <ng-template #descriptionError let-control>
+          <ng-container *ngIf="control.errors.required">Deskripsi dokumen diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired [nzLg]="12" [nzMd]="24" [nzSm]="24" nzLabelAlign="left" nzRequired nzFor="document">
+        Upload Dokumen
+      </nz-form-label>
+      <nz-form-control>
+        <ng-container>
+          <nz-upload [nzAccept]="'.pdf'" [nzFileType]="'application/pdf'"
+            [nzCustomRequest]="uploadDocument" [nzShowUploadList]="false">
+            <button nz-button nzType="default" class="full-width-button">
+              <i nz-icon nzType="upload"></i>
+              Unggah Dokumen
+            </button>
+          </nz-upload>
+        </ng-container>
+        <div>
+          <a *ngIf="f.document.value" (click)="downloadDocument(f.document.value)">
+            {{f.document.value.name}}
+          </a>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *hasRole="[SehatiRole.Administrator]">
+      <nz-form-label nzRequired nzFor="fkSenderId">Pengirim Dokumen</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkSenderIdError">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkSenderId" id="fkSenderId" nzPlaceHolder="Pilih Pengirim"
+          (nzOnSearch)="onSearchSender($event)">
+          <nz-option [nzValue]="sender.id" [nzLabel]="sender.nip + '-' + sender.name" *ngFor="let sender of senders"></nz-option>
+        </nz-select>
+        <ng-template #fkSenderIdError let-control>
+          <ng-container *ngIf="control.errors.required">Pengirim diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkReceiverId">Penerima Dokumen</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkReceiverIdError">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkReceiverId" id="fkReceiverId" nzPlaceHolder="Pilih Penerima"
+          (nzOnSearch)="onSearchReceiver($event)">
+          <nz-option [nzValue]="receiver.id" [nzLabel]="receiver.nip + '-' + receiver.name" *ngFor="let receiver of receivers"></nz-option>
+        </nz-select>
+        <ng-template #fkReceiverIdError let-control>
+          <ng-container *ngIf="control.errors.required">Penerima dokumen diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+</div>

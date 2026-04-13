@@ -1,0 +1,94 @@
+<div class="container-form">
+  <h3 nz-typography>Informasi Tutorial</h3>
+  <form nz-form [formGroup]="tutorialForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="name">Judul</nz-form-label>
+      <nz-form-control [nzErrorTip]="nameError">
+        <input type="text" nz-input formControlName="name" />
+        <ng-template #nameError let-control>
+          <ng-container *ngIf="control.errors.required">Judul diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="video">
+        Unggah Video Tutorial
+      </nz-form-label>
+      <nz-form-control>
+        <ng-container>
+          <nz-upload [nzAccept]="'.mp4,.avi,.mpeg,.ogv,.webm,.3gp'"
+            [nzFileType]="'video/x-msvideo,video/mp4,video/mpeg,video/ogg,video/webm,video/3gpp'"
+            [nzCustomRequest]="uploadVideoTutorial" [nzShowUploadList]="true" [(nzFileList)]="videoFileList">
+            <button nz-button nzType="default">
+              <i nz-icon nzType="upload"></i>
+              Unggah File
+            </button>
+          </nz-upload>
+        </ng-container>
+        <div [style]="'margin-top: 0.5rem;'">
+          <a *ngIf="f.video.value" (click)="download(f.video.value)">
+            {{f.video.value.name}}
+          </a>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="video">
+        Unggah Video Thumbnail
+      </nz-form-label>
+      <nz-form-control>
+        <ng-container>
+          <nz-upload [nzAccept]="'.jpg,.jpeg,.png,.webp'"
+            [nzFileType]="'image/jpeg,image/png,image/webp'" [nzCustomRequest]="uploadVideoThumbnail"
+            [nzCustomRequest]="uploadVideoThumbnail" [nzShowUploadList]="true" [(nzFileList)]="thumbnailFileList">
+            <button nz-button nzType="default">
+              <i nz-icon nzType="upload"></i>
+              Unggah File
+            </button>
+          </nz-upload>
+        </ng-container>
+        <div [style]="'margin-top: 0.5rem;'">
+          <a *ngIf="f.thumbnail.value" (click)="download(f.thumbnail.value)">
+            {{f.thumbnail.value.name}}
+          </a>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="order">
+        Urutan
+      </nz-form-label>
+      <nz-form-control [nzErrorTip]="orderError">
+        <nz-input-number formControlName="order" [nzMin]="1"></nz-input-number>
+        <ng-template #orderError let-control>
+          <ng-container *ngIf="control.errors.required">Order (Urutkan) diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="isPublished">
+        Status
+      </nz-form-label>
+      <nz-form-control [nzErrorTip]="isPublishedError">
+        <nz-switch formControlName="isPublished"></nz-switch>
+        <ng-template #isPublishedError let-control>
+          <ng-container *ngIf="control.errors.required">Status diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+
+</div>

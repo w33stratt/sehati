@@ -1,0 +1,51 @@
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2em 1em;
+    gap: .5em;
+  }
+  
+  .card {
+    background: rgba(255,255,255,0.5);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1);
+  
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+  
+      .card-title {
+        span {
+          font-size: 12px;
+        }
+      }
+  
+      .card-icon {
+        .avatar-group {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: flex-start;          
+        }
+      
+        nz-avatar {
+          margin-bottom: 4px;
+          margin-right: -2px; 
+        }
+      }
+      
+    }
+  
+    .card-body {
+      span {
+        font-size: 16px;
+      }
+    }
+  }
+  

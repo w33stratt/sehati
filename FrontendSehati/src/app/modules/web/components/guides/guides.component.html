@@ -1,0 +1,52 @@
+<app-header title="Panduan" img="assets/images/background/BG_guides.webp"></app-header>
+
+<div class="ornament">
+  <div class="ornament_item">
+    <div class="container">
+      <div class="guides">
+        <div class="guides-header">
+          <!-- <div class="guides-header_title">
+            <h3>Video Panduan</h3>
+          </div> -->
+          <div class="guides-header_sub-title">
+            <p>Kami menyediakan berbagai video tutorial yang akan membantu Anda memahami dan memanfaatkan semua fitur aplikasi Sehati secara efektif</p>
+          </div>
+        </div>
+        <div class="guides_list">
+          <div class="grid-container">
+            @if(!isLoading) {
+              @for (item of videos; track item;) {
+                <div class="grid-item" (click)="openModal(item)">
+                  <div class="grid-item-wrapper">
+                    <!-- <img src="{{servicePortalUrl + '/tutorial/download/' + item.thumbnail?.url}}" alt="this is thumbnail" class="grid-item-wrapper_img"> -->
+                    <img
+                      [src]="item.thumbnail?.url ? (servicePortalUrl + '/tutorial/download/' + item.thumbnail?.url) : 'assets/images/no-image/no-image-medium.jpg'"
+                      alt="this is thumbnail" class="grid-item-wrapper_img" (error)="handleError($event)">
+                    <div class="overlay">
+                      <div class="icon">
+                        <i nz-icon nzType="play-circle" nzTheme="outline" class=""></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="grid-item_title">{{item.name}}</p>
+                </div>
+                }
+              } @if (isLoading) {
+                <ng-container *ngFor="let skeleton of skeletonArray">
+                  <nz-skeleton-element 
+                    nzType="image" 
+                    [nzActive]="true" 
+                    [nzParagraph]="{ rows: 12 }"
+                    [style]="'width: 100%; height: auto;'">
+                  </nz-skeleton-element>
+                </ng-container>
+              }
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>  
+</div>
+
+<app-call-to-action></app-call-to-action>

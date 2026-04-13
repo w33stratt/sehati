@@ -1,0 +1,44 @@
+<ng-container *ngIf="templateType === 'slimCard'">
+  <ng-container *ngTemplateOutlet="slimCard"></ng-container>
+</ng-container>
+
+<ng-template #slimCard>
+  <div class="card flex-container" [class]="layananCategoryConfig?.color + '-color'">
+    <div class="col" (click)="goToList()">
+      <div class="card-header">
+        <div class="card-header_category">
+          <nz-tag [style]="'font-size: 10px; border-radius: 32px;'"
+            nzColor="{{layananCategoryConfig?.color}}">{{layananCategoryConfig?.name}}</nz-tag>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="">
+          <div class="card-body_title">
+            {{layananTypeConfig?.label}}
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-container *hasRole="[SehatiRole.Company, SehatiRole.Administrator]">
+      <div class="col" [class]="layananCategoryConfig?.color + '-bg-color'" *ngIf="layananTypeConfig?.createUrl"
+        routerLink="{{layananTypeConfig?.createUrl}}">
+        <div class="card-action">
+          <div class="card-action_btn flex-center" [class]="layananCategoryConfig?.color + '-bg-btn-color'">
+            <span nz-icon nzType="plus" nzTheme="outline"></span>
+          </div>
+          <div class="card-action_text"><strong>Permohonan</strong></div>
+        </div>
+      </div>
+      <div class="col" [class]="layananCategoryConfig?.color + '-bg-color'" *ngIf="!layananTypeConfig?.createUrl">
+        <a href="https://oss.go.id" target="_blank" rel="noopener noreferrer" class="h-100 no-a-style">
+          <div class="card-action">
+            <div class="card-action_btn flex-center" [class]="layananCategoryConfig?.color + '-bg-btn-color'">
+              <span nz-icon nzType="global" nzTheme="outline"></span>
+            </div>
+            <div class="card-action_text"><strong>Ajukan di OSS</strong></div>
+          </div>
+        </a>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>

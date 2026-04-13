@@ -1,0 +1,77 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24" nzXl="24">
+            <nz-form-item>
+                <nz-form-label nzFor="vehicleType">Jenis Kendaraan</nz-form-label>
+                <input nz-input formControlName="vehicleType" id="vehicleType" />
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="ticketNumber">No Karcis</nz-form-label>
+                <nz-form-control nzErrorTip="No Karcis Diperlukan">
+                    <input nz-input formControlName="ticketNumber" id="ticketNumber" />
+                </nz-form-control>
+            </nz-form-item>
+        </div> 
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="category">Golongan</nz-form-label>
+                <nz-form-control nzErrorTip="Golongan Diperlukan">
+                    <input nz-input formControlName="category" id="category" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzFor="entryTime">Waktu Masuk</nz-form-label>
+                <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="entryTime" id="entryTime" />
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzFor="exitTime">Waktu Keluar</nz-form-label>
+                <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm:ss' }" [style]="'width: 100%'" nz-input formControlName="exitTime" id="exitTime" />
+            </nz-form-item>
+        </div>
+    </div>
+    
+    <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="parkingFee">Biaya Parkir</nz-form-label>
+                <nz-form-control nzErrorTip="Biaya Parkir Diperlukan">
+                    <input nz-input formControlName="parkingFee" id="parkingFee" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+            <nz-form-item>
+                <nz-form-label nzRequired nzFor="fivePercentParkingFee">5% Biaya Parkir</nz-form-label>
+                <nz-form-control nzErrorTip="5% Biaya Parkir Diperlukan">
+                    <input nz-input formControlName="fivePercentParkingFee" id="fivePercentParkingFee" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <div class="flex-hero-right">
+        <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">
+                Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="onSave()">
+                Simpan
+            </button>
+        </nz-space>
+    </div>
+</form>

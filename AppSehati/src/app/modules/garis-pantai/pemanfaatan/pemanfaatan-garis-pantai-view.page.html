@@ -1,0 +1,213 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lihat Pemanfaatan Garis Pantai</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lihat Pemanfaatan Garis Pantai</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <ion-accordion-group [multiple]="true" value="permohonan">
+      <ion-accordion value="permohonan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <dasar-peninjauan [noPermohonan]="permit?.number"
+            [waktuPermohonan]="permit?.submissionDate"></dasar-peninjauan>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-umum">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Umum</ion-label>
+        </ion-item>
+        <div slot="content">
+          <app-pemanfaatan-garis-pantai-details [entity]="permit"></app-pemanfaatan-garis-pantai-details>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="second">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Perusahaan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <data-perusahaan namaPerusahaan="{{permit?.company?.name}}" nib="{{permit?.company?.nib}}"
+            provinsi="{{permit?.company?.region | getRegionName:1}}"
+            kabupaten="{{permit?.company?.region | getRegionName:2}}"
+            kecamatan="{{permit?.company?.region | getRegionName:3}}"
+            kelurahan="{{permit?.company?.region | getRegionName:4}}">
+          </data-perusahaan>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="personil-perusahaan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Personil Perusahaan yang melakukan Peninjauan</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <ng-container *ngFor="let person of permit?.companyRepresentatives;">
+            <personil-perusahaan nama="{{person}}">
+            </personil-perusahaan>
+          </ng-container>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="data-dermaga">
+
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Data Dermaga</ion-label>
+        </ion-item>
+
+        <div class="ion-padding" slot="content">
+          <ng-container *ngFor="let dock of permit?.docks">
+            <ion-card class="custom-card">
+              <ion-card-header>
+                <ion-card-title>{{ dock?.dock?.name }}</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <ion-grid>
+                  <!-- Description Items -->
+                  <ion-row class="description-item">
+                    <ion-col size="6" class="label">Nama Dermaga</ion-col>
+                    <ion-col size="6"><strong>{{ dock?.dock?.name }}</strong></ion-col>
+                  </ion-row>
+                  <ion-row class="description-item">
+                    <ion-col size="6" class="label">Tipe Dermaga</ion-col>
+                    <ion-col size="6"><strong>{{ dock?.dock?.type?.name }}</strong></ion-col>
+                  </ion-row>
+
+                  <!-- Dynamic Dock Info Items -->
+                  <ng-container *ngFor="let info of dock?.dock?.infos">
+                    <ion-row class="description-item">
+                      <ion-col size="6" class="label">{{ dockInfoDict[info.key]?.label }}</ion-col>
+                      <ion-col size="6">
+                        <strong>{{ info.stringValue || info.numberValue }}</strong>
+                      </ion-col>
+                    </ion-row>
+                  </ng-container>
+
+                </ion-grid>
+
+                <!-- Coordinate List Section -->
+                <div class="coordinate-section">
+                  <h4 ion-text color="primary"><strong>Titik Koordinat Dermaga</strong></h4>
+
+                  <app-view-coordinate-list [coordinates]="dock?.dock?.dockCoordinates"
+                    [showAction]="false"></app-view-coordinate-list>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ng-container>
+        </div>
+      </ion-accordion>
+
+      <ion-accordion value="dokumen-pemanfaatan">
+        <ion-item slot="header" color="light">
+          <ion-label class="accordion-title">Dokumen Pemanfaatan Garis Pantai</ion-label>
+        </ion-item>
+        <div slot="content">
+          <ng-container *ngFor="let config of documentsInfos;">
+            <div class="section-form-margin">
+
+              <ion-list class="ion-no-padding" lines="full" [inset]="true">
+                <ion-row>
+                  <ion-col size="12" class="header-row">
+                    <strong>
+                      <h5>{{ config.title }}</h5>
+                    </strong>
+                  </ion-col>
+                </ion-row>
+                <ion-item-divider color="light">
+                  <div>Unduh {{ config.title }}</div>
+                </ion-item-divider>
+                <div>
+                  <ion-button fill="clear" (click)="downloadFile(config.data?.upload)" color="primary">
+                    <ion-icon slot="start" name="download-outline"></ion-icon>
+                    Unduh
+                  </ion-button>
+                  <ion-button fill="clear" *ngIf="config.data" color="secondary">
+                    <ion-icon slot="start" name="eye-outline"></ion-icon>
+                    Lihat
+                  </ion-button>
+                </div>
+
+                <ion-item-divider color="light">
+                  <div>Nomor</div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{ config.data?.number || "-" }}</strong>
+                </div>
+                <ion-item-divider color="light">
+                  <div> Tanggal
+                  </div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{ config.data?.date | date: 'dd MMMM yyyy' || "-" }}</strong>
+                </div>
+
+                <ion-item-divider color="light">
+                  <div> Berlaku Sampai
+                  </div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{
+                    config.data?.expiredDate
+                      ? (config.data?.expiredDate | date : "dd MMMM yyyy")
+                      : "-"
+                  }}</strong>
+                  <strong *ngIf="config.data?.isLifetime">
+                    Selama Pelaku Usaha Menjalankan Usaha
+                  </strong>
+                </div>
+
+                <ion-item-divider color="light">
+                  <div>Penerbit</div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{  config.data?.issuer || "-" }}</strong>
+                </div>
+
+                <ion-item-divider color="light">
+                  <div>Deskripsi</div>
+                </ion-item-divider>
+                <div class="ion-padding">
+                  <strong>{{  config.data?.description || "-" }}</strong>
+                </div>
+              </ion-list>
+            </div>
+          </ng-container>
+
+
+          <ion-list *ngFor="let config of documents;">
+
+            <ion-item-divider color="light" size="12">
+              <div>
+                <h6>{{ config.title }}</h6>
+              </div>
+            </ion-item-divider>
+            <div class="ion-padding">
+                <ion-button item-end fill="clear" (click)="downloadFile(config.data?.upload)" *ngIf="config.data"
+                  color="primary">
+                  <ion-icon slot="start" name="download-outline"></ion-icon>
+                  Unduh
+                </ion-button>
+                <ion-button item-end fill="clear" *ngIf="config.data" color="secondary">
+                  <ion-icon slot="start" name="eye-outline"></ion-icon>
+                  Lihat
+                </ion-button>
+            </div>
+
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+    </ion-accordion-group>
+  </div>
+</ion-content>

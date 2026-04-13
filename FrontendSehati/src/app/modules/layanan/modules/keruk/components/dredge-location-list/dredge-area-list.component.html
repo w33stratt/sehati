@@ -1,0 +1,180 @@
+@if (!viewOnly) {
+  <div class="button-table">
+    <button nz-button nzType="primary" (click)="toggleModal(true)">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Tambah
+    </button>
+  </div>
+}
+
+<nz-table #table [nzData]="data" [nzShowPagination]="true" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Keterangan Area</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of table.data; let i = index">
+      <td>{{ item.description }}</td>
+      <td nzAlign="right">
+        <nz-space>
+          @if (!viewOnly) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzType="default"
+              nzTooltipTitle="Ubah"
+              nzShape="circle"
+              nzTooltipPlacement="top"
+              (click)="editAt(i)">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzType="default"
+              nzDanger
+              nzTooltipTitle="Hapus"
+              nzShape="circle"
+              nzTooltipPlacement="top"
+              (click)="deleteAt(i)">
+              <i nz-icon nzType="delete" nzTheme="outline"></i>
+            </button>
+          }
+          @if (viewOnly) {
+            <button
+              *nzSpaceItem
+              nz-button
+              nz-tooltip
+              nzType="default"
+              nzTooltipTitle="Lihat"
+              nzShape="circle"
+              nzTooltipPlacement="top"
+              (click)="editAt(i)">
+              <i nz-icon nzType="eye" nzTheme="outline"></i>
+            </button>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="handleCancelForm()">
+  <ng-template #modalTitle>{{ viewOnly ? 'Area' : 'Form Area' }}</ng-template>
+  <ng-template #modalContent>
+    @if (!viewOnly) {
+      <form nzLayout="vertical" [formGroup]="formArea">
+        <div nz-row [nzGutter]="24">
+          <div nz-col nzSpan="24">
+            <nz-form-item [style]="'display: block'">
+              <nz-form-label nzLabelAlign="left" nzRequired nzFor="description">
+                Keterangan Area
+              </nz-form-label>
+              <nz-form-control [nzErrorTip]="descriptionError">
+                <input nz-input formControlName="description" type="text" />
+                <ng-template #descriptionError let-control>
+                  <ng-container *ngIf="control.errors.required">
+                    Keterangan Area diperlukan
+                  </ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzSpan="24">
+            <nz-form-item [style]="'display: block'">
+              <app-coordinate-list
+                title="Koordinat"
+                [coordinates]="getFormArea.coordinates.value"
+                (coordinatesChange)="onChangeCoordinate($event)" />
+              <nz-alert
+                *ngIf="
+                  getFormArea.coordinates.touched &&
+                  (getFormArea.coordinates.errors?.required ||
+                    getFormArea.coordinates.errors?.minLength)
+                "
+                nzType="error"
+                [nzMessage]="missingCoordinateMessage"
+                nzShowIcon>
+                <ng-template #missingCoordinateMessage>
+                  Harap lengkapi Koordinat Area, minimal 3 baris
+                </ng-template>
+              </nz-alert>
+            </nz-form-item>
+          </div>
+        </div>
+        <nz-divider />
+        <div class="flex-hero-right">
+          <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+              Batal
+            </button>
+            <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">
+              Simpan
+            </button>
+          </nz-space>
+        </div>
+      </form>
+    }
+    @if (viewOnly) {
+      <div nz-row [nzGutter]="[24, 24]">
+        <div nz-col nzSpan="24">
+          <nz-descriptions [nzColumn]="1" [nzSize]="'small'" nzBordered>
+            <nz-descriptions-item nzTitle="Keterangan Area">
+              {{ getFormArea.description.value ?? '-' }}
+            </nz-descriptions-item>
+          </nz-descriptions>
+        </div>
+        <div nz-col nzSpan="24">
+          <nz-form-label nzLabelAlign="left">Koordinat</nz-form-label>
+          <nz-table
+            #tableLocationCoordinate
+            [nzData]="getFormArea.coordinates.value ?? []"
+            [nzShowPagination]="true"
+            [nzBordered]="true"
+            [nzSize]="'small'">
+            <thead>
+              <tr>
+                <th nzAlign="center" colspan="3">Garis Lintang</th>
+                <th nzAlign="center" colspan="3">Garis Bujur</th>
+              </tr>
+              <tr>
+                <th>Derajat(°)</th>
+                <th>Menit(')</th>
+                <th>Detik(")</th>
+                <th>Derajat(°)</th>
+                <th>Menit(')</th>
+                <th>Detik(")</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of tableLocationCoordinate.data; let i = index">
+                <td>{{ item.latitudeDegree }}</td>
+                <td>{{ item.latitudeMinute }}</td>
+                <td>{{ item.latitudeSecond }}</td>
+                <td>{{ item.longitudeDegree }}</td>
+                <td>{{ item.longitudeMinute }}</td>
+                <td>{{ item.longitudeSecond }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Tutup
+          </button>
+        </nz-space>
+      </div>
+    }
+  </ng-template>
+</nz-modal>

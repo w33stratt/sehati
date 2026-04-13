@@ -1,0 +1,117 @@
+<div class="header-container">
+  <div nz-flex nzGap="middle" nzAlign="flex-start" nzWrap="wrap">
+    <h5 nz-typography [style]="'margin-bottom: 0px'">
+      {{ totalEntities }} Pengajuan
+    </h5>
+  </div>
+  <div nz-flex nzGap="middle">
+    <button *hasRole="[SehatiRole.Company, SehatiRole.Administrator]" nz-button nzType="primary" routerLink="create">
+      <i nz-icon nzType="plus" nzTheme="outline"></i> Permohonan Baru
+    </button>
+  </div>
+</div>
+
+<app-pemanfaatan-garis-pantai-list-filter [filter]="query"
+  (filterChange)="onFilterChange($event)"></app-pemanfaatan-garis-pantai-list-filter>
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1180px', y: '40vh' }">
+  <thead>
+    <tr>
+      <th nzWidth="180px" nzColumnKey="number" [nzSortFn]="true">
+        Nomor Permohonan
+      </th>
+      <th nzColumnKey="fkProjectRegionId" [nzSortFn]="true">Lokasi</th>
+      <th nzColumnKey="businessType" [nzSortFn]="true">Jenis Usaha</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzWidth="180px" nzColumnKey="lastStatus" nzAlign="center">Status</th>
+      <th nzWidth="280px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? ".." + (entity.number | slice : -11) : "-" }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.projectRegion?.name }}</td>
+      <td>{{ entity.businessType }}</td>
+      <td>{{ entity.company?.name }}</td>
+      <td>
+        {{ entity.createdAt | date : "dd MMM yyyy HH:mm" : "" : "id" }}
+      </td>
+      <td nzAlign="center">
+        <div class="status" [ngClass]="[
+            'status',
+            entity.lastStatus | pemanfaatanGarisPantaiStatusColor
+          ]" (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{
+            entity.lastStatus | pemanfaatanGarisPantaiStatusTranslate
+            }}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          } @if (entity.lastStatus === null || entity.lastStatus ===
+          PemanfaatanGarisPantaiStatus.Revised) {
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+              nzType="default" routerLink="{{ entity.id }}">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+          </ng-container>
+          }
+          @if (entity.lastStatus === PemanfaatanGarisPantaiStatus.Revised || entity.lastStatus ===
+          PemanfaatanGarisPantaiStatus.Rejected) {
+          <button *nzSpaceItem nz-button nz-tooltip nzDanger nzTooltipTitle="Checklist" nzTooltipPlacement="top"
+            nzShape="circle" nzType="default" (click)="showChecklistModal(entity)">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </button>
+          }
+          @if (entity.lastStatus !== null) {
+          <ng-container *hasRole="[SehatiRole.RsoCoordinator, SehatiRole.Administrator, SehatiRole.PemanfaatanGarisPantaiCoordinator]">
+            <ng-container *ngIf="entity.lastStatus !== PemanfaatanGarisPantaiStatus.Finished && entity.lastStatus !== PemanfaatanGarisPantaiStatus.Rejected">
+              <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Penugasan Evaluator" nzTooltipPlacement="top"
+                nzShape="circle" nzType="default" (click)="showAssignEvaluatorModal(entity)">
+                <i nz-icon nzType="team" nzTheme="outline"></i>
+              </button>
+            </ng-container>
+          </ng-container>
+          }
+          @if (entity.lastStatus === PemanfaatanGarisPantaiStatus.Finished) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unduh" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="downloadFile(entity)" target="_blank">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+          </a>
+          } @if (!entity.processInstanceKey && entity.lastStatus !==
+          PemanfaatanGarisPantaiStatus.Rejected) {
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim Permohonan" nzTooltipPlacement="top"
+              nzShape="circle" nzType="primary" [disabled]="isSubmitting" (click)="confirmSend(entity)">
+              <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+            </button>
+          </ng-container>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

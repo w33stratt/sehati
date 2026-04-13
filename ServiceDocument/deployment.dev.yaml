@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sehati
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-document
+  namespace: sehati
+spec:
+  selector:
+    matchLabels:
+      app: service-document
+      version: v1
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: service-document
+        version: v1
+    spec:
+      imagePullSecrets:
+      - name: sehati-registry
+      containers:
+      - name: service-document-container
+        image: registry.microvac.co.id/sehati/service-document:${CICD_EXECUTION_SEQUENCE}
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        volumeMounts:
+        - name: appsettings
+          mountPath: /app/appsettings.json
+          subPath: appsettings.json
+          readOnly: true
+        env:
+        - name: ASPNETCORE_hostBuilder__reloadConfigOnChange
+          value: 'false'
+      volumes:
+      - name: appsettings
+        secret:
+          secretName: service-document-appsettings
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-document-service
+  namespace: sehati
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 5052
+  selector:
+    app: service-document
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: service-document-ingress
+  namespace: sehati
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/proxy-body-size: 500m
+    nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+spec:
+  rules:
+  - host: sehati.microvac.co.id
+    http:
+      paths:
+      - path: /doc
+        pathType: ImplementationSpecific
+        backend:
+          service:
+              name: service-document-service
+              port:
+                number: 80

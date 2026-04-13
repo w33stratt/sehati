@@ -1,0 +1,185 @@
+<div class="container-form">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <div nz-row nzGutter="16">
+        <div nz-col nzXs="24" nzMd="24" *hasRole="[SehatiRole.Administrator]">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="fkOwnerId">Perusahaan</nz-form-label>
+            <nz-form-control nzErrorTip="Perusahaan wajib di isi">
+              <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkOwnerId"
+                nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+                <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzMd="24">
+          <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Pelabuhan</h3>
+
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="fkPortOfOriginId">Pelabuhan Asal</nz-form-label>
+            <nz-form-control [nzErrorTip]="fkPortOfOriginIdError">
+              <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortOfOriginId"
+                nzPlaceHolder="Cari Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchOriginPort($event)">
+                <nz-option *ngFor="let port of originPorts" [nzValue]="port.id" [nzLabel]="
+                    port.code === '000'
+                      ? port.name
+                      : port.name +
+                        ' - ' +
+                        port.region.name +
+                        ' - ' +
+                        port.region.parent?.name
+                  ">
+                </nz-option>
+              </nz-select>
+              <ng-template #fkPortOfOriginIdError let-control>
+                <ng-container *ngIf="control.errors.required">Pelabuhan diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="fkPortOfDestinationId">Pelabuhan Tujuan</nz-form-label>
+            <nz-form-control [nzErrorTip]="fkPortOfDestinationIdError">
+              <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkPortOfDestinationId"
+                nzPlaceHolder="Cari Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchDestinationPort($event)">
+                <nz-option *ngFor="let port of destinationPorts" [nzValue]="port.id" [nzLabel]="
+                    port.code === '000'
+                      ? port.name
+                      : port.name +
+                        ' - ' +
+                        port.region.name +
+                        ' - ' +
+                        port.region.parent?.name
+                  ">
+                </nz-option>
+              </nz-select>
+              <ng-template #fkPortOfDestinationIdError let-control>
+                <ng-container *ngIf="control.errors.required">Pelabuhan diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Kapal</h3>
+
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="vesselName">Nama Kapal</nz-form-label>
+            <nz-form-control nzErrorTip="Nama Kapal wajib di isi">
+              <input nz-input formControlName="vesselName" type="text" placeholder="Nama Kapal" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="vesselCallSign">Call Sign</nz-form-label>
+            <nz-form-control nzErrorTip="Vessel Call Sign wajib di isi">
+              <input nz-input formControlName="vesselCallSign" type="text" placeholder="Vessel Call Sign" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="vesselGrossTonnage">Gross Tonage</nz-form-label>
+            <nz-form-control nzErrorTip="Gross Tonage wajib di isi">
+              <input nz-input formControlName="vesselGrossTonnage" type="text" placeholder="Gross Tonage" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="vesselPassengerCapacity">Kapasitas Penumpang</nz-form-label>
+            <nz-form-control nzErrorTip="Kapasitas Penumpang wajib di isi">
+              <input nz-input formControlName="vesselPassengerCapacity" type="text"
+                placeholder="Kapasitas Penumpang" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="routeNumber">Trayek</nz-form-label>
+            <nz-form-control nzErrorTip="Trayek wajib di isi">
+              <input nz-input formControlName="routeNumber" type="text" placeholder="Trayek" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="routeType">
+              Jenis Trayek
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="routeTypeError">
+              <nz-select formControlName="routeType" nzPlaceHolder="Pilih Jenis Trayek">
+                <nz-option [nzValue]="PassengerVesselVoyageRouteType.Domestik" nzLabel="Domestik" />
+                <nz-option [nzValue]="PassengerVesselVoyageRouteType.Internasional" nzLabel="Internasional" />
+              </nz-select>
+              <ng-template #routeTypeError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Jenis Trayek diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="estimatedArrivalDate">Estimasi Waktu Kedatangan</nz-form-label>
+            <nz-form-control nzErrorTip="Estimasi Waktu Kedatangan wajib di isi">
+              <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input formControlName="estimatedArrivalDate" id="estimatedArrivalDate" />
+
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="estimatedDepartureDate">Estimasi Waktu Keberangkatan</nz-form-label>
+            <nz-form-control nzErrorTip="Estimasi Waktu Keberangkatan wajib di isi">
+              <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input formControlName="estimatedDepartureDate" id="estimatedDepartureDate" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzFor="actualArrivalDate">Waktu Kedatangan</nz-form-label>
+            <nz-form-control>
+              <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input formControlName="actualArrivalDate" id="actualArrivalDate" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzFor="actualDepartureDate">Waktu Keberangkatan</nz-form-label>
+            <nz-form-control>
+              <nz-date-picker [nzShowTime]="{ nzFormat: 'HH:mm' }" [style]="'width: 100%'" nz-input formControlName="actualDepartureDate" id="actualDepartureDate" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Transit</h3>
+      <app-passenger-vessel-voyage-transit-list [passengerVesselVoyageTransits]="f.transits.value"
+        (transitsChange)="onTransitsChange($event)" />
+    </div>
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+</div>

@@ -1,0 +1,27 @@
+<div [formGroupName]="formGroupName" nz-row [nzGutter]="16">
+  <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="type">Tipe Pelabuhan</nz-form-label>
+      <nz-form-control nzErrorTip="Tipe Diperlukan">
+        <nz-select formControlName="type" id="type">
+          <nz-option [nzValue]="EblankoPortType.Tersus" nzLabel="TERSUS"></nz-option>
+          <nz-option [nzValue]="EblankoPortType.Tuks" nzLabel="TUKS"></nz-option>
+          <nz-option [nzValue]="EblankoPortType.Umum" nzLabel="Umum"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+  <div nz-col nzXs="24" nzMd="24" nzLg="12" nzXl="12">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">Pelabuhan</nz-form-label>
+      <nz-form-control nzErrorTip="Pelabuhan wajib di isi">
+        <nz-select nzShowSearch nzServerSearch formControlName="name" nzAllowClear
+          nzPlaceHolder="Cari Pelabuhan (min 3 huruf)" (nzOnSearch)="onSearchPorts($event)">
+          <nz-option [nzValue]="constructPortName(port)" [nzLabel]="constructPortName(port)" *ngFor="let port of ports">
+          </nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+</div>

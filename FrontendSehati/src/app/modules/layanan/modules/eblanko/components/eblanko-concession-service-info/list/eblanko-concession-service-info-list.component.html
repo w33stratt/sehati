@@ -1,0 +1,65 @@
+<div class="label-w-btn" *ngIf="!readOnly">
+    <nz-form-label nzRequired>Konsesi</nz-form-label>
+
+    <nz-space>
+
+        <button nzGhost *nzSpaceItem nz-button nzType="primary" nz-dropdown [nzDropdownMenu]="menu">
+            <i nz-icon nzType="file-excel" nzTheme="outline"></i> Impor File
+            <span nz-icon nzType="down"></span>
+        </button>
+        <nz-dropdown-menu #menu="nzDropdownMenu">
+            <ul nz-menu nzSelectable class="button-ini">
+                <li class="button-ini_item" nz-menu-item (click)="downloadExcel()">
+                    <span nz-icon nzType="download" nzTheme="outline"></span> Unduh Template Impor File
+                </li>
+                <li class="button-ini_item" nz-menu-item (click)="importFromExcel()">
+                    <span nz-icon nzType="upload" nzTheme="outline"></span> Unggah Impor File
+                </li>
+            </ul>
+            <input type="file" #importFileInput [style]="'display: none'" (change)="onImportFileSelected($event)" />
+        </nz-dropdown-menu>
+
+        <button *nzSpaceItem nz-button nzType="primary" (click)="add()">
+            <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+        </button>
+
+    </nz-space>
+</div>
+
+<nz-table>
+    <thead>
+        <tr>
+            <th>Jenis Jasa</th>
+            <th>Pendapatan Kotor</th>
+            <th>Satuan/Kapasitas</th>
+            <th nzAlign="right" *ngIf="!readOnly">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let perData of concessionServiceInfoArray.value; let i = index">
+            <td>{{ perData.type }}</td>
+            <td>{{ perData.grossIncome | number }}</td>
+            <td>{{ perData.unit }}</td>
+            <td nzAlign="right" *ngIf="!readOnly">
+                <nz-space>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+                        nzTooltipPlacement="top" (click)="editAt(i)">
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                    </button>
+                    <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus"
+                        nzShape="circle" (click)="deleteAt(i)">
+                        <i nz-icon nzType="delete" nzTheme="outline"></i>
+                    </button>
+                </nz-space>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+    [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+    <ng-template #modalTitle>Form Informasi Layanan Konsesi</ng-template>
+    <ng-template #modalContent>
+        <app-eblanko-concession-service-info-form [data]="selectedData" (dataSave)="onDataSave($event)" />
+    </ng-template>
+</nz-modal>

@@ -1,0 +1,536 @@
+stages:       
+  - build  
+  - deploy
+
+# Define common variables
+variables:
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_TLS_CERTDIR: ""    
+
+# Define common build configuration
+.build-and-push-template: &build-and-push-template
+  stage: build
+  variables:
+    REGISTRY_USERNAME: $REGISTRY_USERNAME
+    REGISTRY_PASSWORD: $REGISTRY_PASSWORD
+    REGISTRY_NAMESPACE: "djpl"
+  tags:
+    - mad
+  image: docker:stable
+  services:
+    - docker:dind
+  before_script:
+    - mkdir -p .cache-$PROJECT_NAME
+    - "docker load -q -i .cache-$PROJECT_NAME/cache.tar 2>&1 || :"      
+  after_script:
+    - docker save $(docker images -qa) > .cache-$PROJECT_NAME/cache.tar
+    - docker tag "$REGISTRY_NAMESPACE/$PROJECT_NAME" "$REGISTRY_URL/$REGISTRY_NAMESPACE/$PROJECT_NAME:$CI_COMMIT_REF_SLUG"    
+    - docker login $REGISTRY_URL --username "$REGISTRY_USERNAME" --password "$REGISTRY_PASSWORD"
+    - docker push "$REGISTRY_URL/$REGISTRY_NAMESPACE/$PROJECT_NAME:$CI_COMMIT_REF_SLUG"
+  cache:
+    key: "$PROJECT_NAME"
+    paths:
+      - .cache-$PROJECT_NAME
+    when: on_success
+
+# Define common deploy configuration
+.deploy-template: &deploy-template
+  stage: deploy
+  tags:
+    - mad
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  script:
+    - sed -i "s|\${CICD_EXECUTION_SEQUENCE}|$CI_COMMIT_REF_SLUG|g" ./$PROJECT_FOLDER/$DEPLOYMENT_FILE
+    - echo "$KUBECONFIG" | base64 --decode > KUBECONFIG
+    - kubectl apply -f ./$PROJECT_FOLDER/$DEPLOYMENT_FILE --kubeconfig KUBECONFIG
+
+# Build and deploy jobs for different environments
+# ========== FRONTEND SEHATI ==========
+build-and-push-frontend-sehati-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"    
+    REGISTRY_NAMESPACE: "sehati"    
+    PROJECT_NAME: "frontend-sehati"        
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f FrontendSehati/Dockerfile.dev ./FrontendSehati
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-DEV-.*/
+
+deploy-frontend-sehati-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "FrontendSehati"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-DEV-.*/
+
+build-and-push-frontend-sehati-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "frontend-sehati"        
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f FrontendSehati/Dockerfile.stg ./FrontendSehati
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-STG-.*/
+
+deploy-frontend-sehati-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "FrontendSehati"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-STG-.*/
+
+build-and-push-frontend-sehati-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "frontend-sehati"        
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f FrontendSehati/Dockerfile.prod ./FrontendSehati
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-PROD-.*/
+
+deploy-frontend-sehati-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "FrontendSehati"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^FRONTEND-SEHATI-PROD-.*/
+
+# ========== SERVICE SEHATI ==========
+build-and-push-service-sehati-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-sehati"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceSehati/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-DEV-.*/
+
+deploy-service-sehati-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServiceSehati"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-DEV-.*/
+
+build-and-push-service-sehati-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-sehati"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceSehati/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-STG-.*/
+
+deploy-service-sehati-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServiceSehati"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-STG-.*/
+
+build-and-push-service-sehati-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-sehati"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceSehati/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-PROD-.*/
+
+deploy-service-sehati-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServiceSehati"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-SEHATI-PROD-.*/
+
+# ========== SERVICE DOCUMENT ==========
+build-and-push-service-document-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-document"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDocument/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-DEV-.*/
+
+deploy-service-document-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServiceDocument"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-DEV-.*/
+
+build-and-push-service-document-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-document"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDocument/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-STG-.*/
+
+deploy-service-document-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServiceDocument"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-STG-.*/
+
+build-and-push-service-document-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-document"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDocument/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-PROD-.*/
+
+deploy-service-document-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServiceDocument"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DOCUMENT-PROD-.*/
+
+# ========== SERVICE DWH ==========
+build-and-push-service-dwh-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-dwh"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDwh/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-DEV-.*/
+
+deploy-service-dwh-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServiceDwh"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-DEV-.*/
+
+build-and-push-service-dwh-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-dwh"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDwh/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-STG-.*/
+
+deploy-service-dwh-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServiceDwh"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-STG-.*/
+
+build-and-push-service-dwh-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-dwh"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceDwh/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-PROD-.*/
+
+deploy-service-dwh-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServiceDwh"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-DWH-PROD-.*/
+
+# ========== SERVICE EXTERNAL ==========
+build-and-push-service-external-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-external"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceExternal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-DEV-.*/
+
+deploy-service-external-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServiceExternal"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-DEV-.*/
+
+build-and-push-service-external-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-external"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceExternal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-STG-.*/
+
+deploy-service-external-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServiceExternal"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-STG-.*/
+
+build-and-push-service-external-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-external"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceExternal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-PROD-.*/
+
+deploy-service-external-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServiceExternal"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-EXTERNAL-PROD-.*/
+
+# ========== SERVICE JOB ==========
+build-and-push-service-job-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-job"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceJob/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-DEV-.*/
+
+deploy-service-job-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServiceJob"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-DEV-.*/
+
+build-and-push-service-job-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-job"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceJob/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-STG-.*/
+
+deploy-service-job-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServiceJob"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-STG-.*/
+
+build-and-push-service-job-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-job"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServiceJob/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-PROD-.*/
+
+deploy-service-job-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServiceJob"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-JOB-PROD-.*/
+
+# ========== SERVICE PORTAL ==========
+build-and-push-service-portal-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "service-portal"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServicePortal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-DEV-.*/
+
+deploy-service-portal-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "ServicePortal"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-DEV-.*/
+
+build-and-push-service-portal-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-portal"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServicePortal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-STG-.*/
+
+deploy-service-portal-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "ServicePortal"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-STG-.*/
+
+build-and-push-service-portal-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "service-portal"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f ServicePortal/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-PROD-.*/
+
+deploy-service-portal-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "ServicePortal"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^SERVICE-PORTAL-PROD-.*/
+
+# ========== WORKER CAMUNDA ==========
+build-and-push-worker-camunda-dev:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "sehati"
+    PROJECT_NAME: "worker-camunda"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f WorkerCamunda/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-DEV-.*/
+
+deploy-worker-camunda-dev:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_DEV
+    PROJECT_FOLDER: "WorkerCamunda"
+    DEPLOYMENT_FILE: "deployment.dev.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-DEV-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-DEV-.*/
+
+build-and-push-worker-camunda-stg:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "worker-camunda"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f WorkerCamunda/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-STG-.*/
+
+deploy-worker-camunda-stg:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_STG
+    PROJECT_FOLDER: "WorkerCamunda"
+    DEPLOYMENT_FILE: "deployment.stg.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-STG-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-STG-.*/
+
+build-and-push-worker-camunda-prod:
+  <<: *build-and-push-template
+  variables:
+    REGISTRY_URL: "registry.microvac.co.id"
+    REGISTRY_NAMESPACE: "djpl"
+    PROJECT_NAME: "worker-camunda"   
+  script:
+    - docker build -t $REGISTRY_NAMESPACE/$PROJECT_NAME -f WorkerCamunda/Dockerfile .
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-PROD-.*/
+
+deploy-worker-camunda-prod:
+  <<: *deploy-template
+  variables:
+    KUBECONFIG: $KUBECONFIG_PROD
+    PROJECT_FOLDER: "WorkerCamunda"
+    DEPLOYMENT_FILE: "deployment.prod.yaml"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^SEHATI-PROD-.*/ || $CI_COMMIT_TAG =~ /^WORKER-CAMUNDA-PROD-.*/

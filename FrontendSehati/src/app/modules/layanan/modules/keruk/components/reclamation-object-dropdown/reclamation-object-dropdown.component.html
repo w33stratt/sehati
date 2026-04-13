@@ -1,0 +1,12 @@
+<nz-select
+  nzShowSearch
+  nzServerSearch
+  [nzDisabled]="isDisabled ?? disabled"
+  [(ngModel)]="data"
+  (ngModelChange)="onModelChange($event)"
+  [nzPlaceHolder]="placeholder"
+  (nzOnSearch)="onSearch($event)"
+  (nzOpenChange)="onOpen($event)"
+  [style]="'width: 100%'">
+  <nz-option [nzValue]="dredge" [nzLabel]="dredge.number" *ngFor="let dredge of dredges" />
+</nz-select>

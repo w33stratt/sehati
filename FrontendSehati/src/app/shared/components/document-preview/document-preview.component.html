@@ -1,0 +1,13 @@
+<div *ngIf="isLoading" class="loading-spinner">
+  <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+</div>
+<ngx-extended-pdf-viewer
+  *ngIf="!isLoading"
+  [src]="blob"
+  [height]="'100vh'"
+  [textLayer]="true"
+  [showHandToolButton]="true"
+  (loadSuccess)="onLoadSuccess()"
+  (loadError)="onLoadError()"
+>
+</ngx-extended-pdf-viewer>

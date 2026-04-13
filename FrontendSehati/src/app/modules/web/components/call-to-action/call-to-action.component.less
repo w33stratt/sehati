@@ -1,0 +1,98 @@
+@import "src/styles/variables.less";
+
+:host {
+    background: linear-gradient(180deg, #0C123C 0%, #5222A2 100%);
+    display: block;
+}
+
+.call-to-action {
+    position: relative;
+    overflow: hidden;
+}
+
+.container-ornament-integrated {
+    background-image: none;
+    
+    @media (min-width: 768px) {
+        background-image: url('/assets/images/component-ornament/crop-wave-ornament.svg');
+        background-repeat: no-repeat;
+        background-position: 50% 635%;
+        background-size: auto;
+    }
+
+    @media (min-width: 992px) {
+        background-position: 50% 265%;
+    }
+
+    @media (min-width: 1200px) {
+        background-position: 100% 118%;
+        background-size: contain;
+    }
+    
+    @media (min-width: 1400px) {
+        background-image: url('/assets/images/component-ornament/wave-ornament.svg');
+        background-position: 56% 72%;
+        background-size: cover;
+    }
+}
+
+.content-container {
+    padding: @space-xxxxl 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap-reverse;
+    gap: @space-xl;
+
+    @media (min-width: 992px) {
+        gap: @space-xxxxl;
+    }
+
+    @media (min-width: 1200px) {
+        gap: 0;
+        justify-content: space-between;
+    }
+}
+
+.section-content {
+    &_title {
+        margin-bottom: @space-sm;
+
+        h2 {
+            font-family: 'Poppins';
+            font-weight: 500;
+            color: white;
+            font-size: clamp(@fs-lg, 3.5vw, @fs-xxxxl);
+        }
+    }
+
+    &_description {
+        margin-bottom: @space-md;
+        
+        p {
+            font-family: 'Poppins';
+            font-weight: 400;
+            color: fade(@white, 65%);
+            font-size: @fs-p;
+        }
+    }
+}
+
+.outline-custom-button {
+    background-color: transparent;
+    border: 2px #74C028 solid;
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-size: @fs-md;
+    color: #74C028;
+    padding: 6.40px 15px;
+    border-radius: 32px;
+    cursor: pointer;
+}
+
+.outline-custom-button:hover {
+    background-color: #74C028;
+    color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}

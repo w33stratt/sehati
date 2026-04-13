@@ -1,0 +1,135 @@
+<div nz-row nzGutter="16">
+  <div nz-col nzSpan="12">
+    <nz-card class="card-content-detail">
+      <div class="title">
+        <h4 nz-typography>Data Pelabuhan</h4>
+      </div>
+      <div class="content-body_item">
+        <div class="list-item">
+          <div class="text">Nama</div>
+          <div class="text-value">{{port?.name || 'N/A'}}</div>
+        </div>
+
+        <div class="list-item">
+          <div class="text">Kode</div>
+          <div class="text-value">{{port?.code || 'N/A'}}</div>
+        </div>
+
+        <div class="list-item">
+          <div class="text">UNLOCODE</div>
+          <div class="text-value">{{port?.unlocode || 'N/A'}}</div>
+        </div>
+
+        <div class="list-item">
+          <div class="text">Jenis</div>
+          <div class="text-value">Umum</div>
+        </div>
+
+        <div class="list-item">
+          <div class="text">Hirarki</div>
+          <div class="text-value">{{port?.hierarchy || 'N/A'}}</div>
+        </div>
+
+        <div class="list-item">
+          <div class="text">UPT</div>
+          <div class="text-value">{{satuanKerja?.name || 'N/A'}}</div>
+        </div>
+
+        <!-- <div class="list-item">
+          <div class="text">Badan Usaha</div>
+          <div class="text-value">{{null || 'N/A'}}</div>
+        </div> -->
+      </div>
+    </nz-card>
+  </div>
+
+  <div nz-col nzSpan="12">
+    <nz-card class="card-content-detail">
+      <div class="small-card-container">
+        <h4 nz-typography>Statistic Pelabuhan</h4>
+        <div nz-row nzGutter="8" class="small-card">
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['totalTradeDockLength'].title }}</div>
+              <div class="value">{{portStatistics['totalTradeDockLength'].value | number:null:'id'}}
+                {{portStatistics['totalTradeDockLength'].unit}}</div>
+            </div>
+          </div>
+
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['totalNonTradeDockLength'].title }}</div>
+              <div class="value">{{portStatistics['totalNonTradeDockLength'].value | number:null:'id'}}
+                {{portStatistics['totalNonTradeDockLength'].unit}}</div>
+            </div>
+          </div>
+
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['maxVesselDwt'].title }}</div>
+              <div class="value">{{portStatistics['maxVesselDwt'].value | number:null:'id'}}
+                {{portStatistics['maxVesselDwt'].unit}}</div>
+            </div>
+          </div>
+
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['totalShedArea'].title }}</div>
+              <div class="value">{{portStatistics['totalShedArea'].value | number:null:'id'}}
+                {{portStatistics['totalShedArea'].unit}}</div>
+            </div>
+          </div>
+
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['totalYardArea'].title }}</div>
+              <div class="value">{{portStatistics['totalYardArea'].value | number:null:'id'}}
+                {{portStatistics['totalYardArea'].unit}}</div>
+            </div>
+          </div>
+
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">{{portStatistics['totalBreakwaterLength'].title }}</div>
+              <div class="value">{{portStatistics['totalBreakwaterLength'].value | number:null:'id'}}
+                {{portStatistics['totalBreakwaterLength'].unit}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-card>
+    
+    <!-- <nz-card class="card-content-detail">
+      <h4 nz-typography>Statistik Persentase Penumpang</h4>
+      <div class="small-card-container">
+        <div nz-row nzGutter="8" class="small-card">
+          
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">Jumlah Persentase Penumpang</div>
+              <div class="value">0%</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </nz-card>
+
+    <nz-card class="card-content-detail">
+      <h4 nz-typography>Statistic Persentase Angkut Barang</h4>
+      <div class="small-card-container">
+        <div nz-row nzGutter="8" class="small-card">
+          
+          <div nz-col nzSpan="12">
+            <div class="small-card_item">
+              <div class="title">Jumlah Persentase Barang dimuat</div>
+              <div class="value">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-card> -->
+
+  </div>
+  
+</div>

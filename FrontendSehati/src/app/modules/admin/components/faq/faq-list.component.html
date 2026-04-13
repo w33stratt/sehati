@@ -1,0 +1,51 @@
+<div class="header-container">
+  <h5 nz-typography>{{ faqs.length }} FAQ</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<!-- <app-faq-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-faq-list-filter> -->
+<app-search-filter [filter]="query" (filterChange)="handleFilterChange($event)"></app-search-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="faqs" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th nzColumnKey="question" [nzSortFn]="true">Pertanyaan</th>
+      <th nzColumnKey="answer" [nzSortFn]="true">Jawaban</th>
+      <th nzColumnKey="order" [nzSortFn]="true" nzWidth="100px">Urutan</th>
+      <th nzColumnKey="isPublished" [nzSortFn]="true" nzWidth="100px">Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let faq of table.data; let i = index">
+      <td nzBreakWord>{{ faq.question | appTruncate }}</td>
+      <td nzBreakWord>{{ faq.answer | appTruncate }}</td>
+      <td nzAlign="center">{{ faq.order }}</td>
+      <td nzAlign="center" class="icons-list">
+        <span *ngIf="faq.isPublished" nz-icon [nzType]="'check-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"></span>
+        <span *ngIf="!faq.isPublished" nz-icon [nzType]="'close-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#eb2f96'"></span>
+          <!-- <nz-tag [nzColor]="faq.isPublished ? 'green' : 'red'">
+            {{ faq.isPublished ? 'Dipublikasi' : 'Tidak Dipublikasi' }}
+          </nz-tag> -->
+      </td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/faq/{{ faq.id }}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(faq)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

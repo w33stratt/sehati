@@ -1,0 +1,69 @@
+<ul nz-submenu [nzTitle]="eblankoTitleTpl" [nzOpen]="openMenu().layanan && openMenu().eblanko"
+  (nzOpenChange)="onOpenChange('eblanko', $event)" *hasRole="[
+    SehatiRole.Company,
+    SehatiRole.Administrator,
+    SehatiRole.EblankoOperator,
+    SehatiRole.EblankoTreasurer,
+  ]">
+  <ng-template #eblankoTitleTpl>
+    <nz-space>
+      <span *nzSpaceItem nz-icon nzType="audit"></span>
+      <span *nzSpaceItem>E-Blanko</span>
+      @if (taskTypeDict[LayananType.Eblanko]) {
+      <nz-badge *nzSpaceItem nzSize="small" nzStandalone [nzStyle]="{ backgroundColor: '#fa541c' }"
+        [nzCount]="taskTypeDict[LayananType.Eblanko]">
+      </nz-badge>
+      }
+    </nz-space>
+  </ng-template>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected" *hasRole="[SehatiRole.Company, SehatiRole.Administrator, SehatiRole.EblankoOperator, SehatiRole.EblankoTreasurer]"
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/eblanko">
+      <span>Daftar</span>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.EblankoOperator, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/eblanko/operator-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Operator</span>
+        @if (taskDetailDict[EblankoTask.OperatorVerification]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[EblankoTask.OperatorVerification]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+
+  <li nz-menu-item routerLinkActive="ant-menu-item-selected"
+    *hasRole="[SehatiRole.EblankoTreasurer, SehatiRole.Administrator]" [routerLinkActiveOptions]="{
+      paths: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+      matrixParams: 'ignored'
+    }">
+    <a routerLink="/layanan/eblanko/treasurer-approval">
+      <nz-space>
+        <span *nzSpaceItem>Verifikasi Bendahara</span>
+        @if (taskDetailDict[EblankoTask.TreasurerApproval]) {
+        <nz-badge *nzSpaceItem nzStandalone nzSize="small" [nzStyle]="{ backgroundColor: '#fa541c' }"
+          [nzCount]="taskDetailDict[EblankoTask.TreasurerApproval]">
+        </nz-badge>
+        }
+      </nz-space>
+    </a>
+  </li>
+</ul>

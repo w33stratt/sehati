@@ -1,0 +1,39 @@
+@import "src/styles/variables.less";
+
+.center-container {
+    .flex-container (column, center, center);
+    width: 100%;
+    height: 100%;
+}
+
+.row-container-content {
+    .flex-container (row, center, center, 10rem);
+
+    &__img {
+        width: 340px;
+        height: auto;
+    }
+}
+
+.column-content {
+    .flex-container(column, start, start, @space-xxxxl);
+    
+    &__title {
+        color: @dark-primary-color;
+        // font-size: @fs-xxxxxxl;
+        font-size: clamp(@fs-md, 3.5vw, @fs-xxxl);
+        font-weight: @fw-bold;
+    }
+    
+    &__description {
+        width: 290px;
+        color: @dark-primary-color;
+        // font-size: @fs-xxxxl;
+        font-size: clamp(@fs-xs, 3.5vw, @fs-md);
+        font-weight: @fw-regular;
+    }
+
+    &__container-button {
+        .flex-container (row, start, center, @space-md);
+    }
+}

@@ -1,0 +1,14 @@
+<nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" [nzSize]="'middle'" nzBordered nzLayout="vertical">
+  <nz-descriptions-item nzTitle="ID OSS"><strong>{{entity?.ossId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="NAMA"><strong>{{entity?.name}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="NIB"><strong>{{entity?.nib}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="TANGGAL TERBIT NIB"><strong>{{entity?.nibDate | date: 'dd-MM-yyyy'}}</strong></nz-descriptions-item>  
+  <nz-descriptions-item nzTitle="KODE WILAYAH"><strong>{{entity?.regionId}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="EMAIL"><strong>{{entity?.email}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="NOMOR TELEPON"><strong>{{entity?.phoneNumber}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="ALAMAT"><strong>{{entity?.address}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="TOTAL MODAL DASAR"><strong>{{entity?.totalBasicCapital | currency: 'Rp. '}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="TOTAL MODAL DISETOR"><strong>{{entity?.totalSubscribedCapital | currency: 'Rp. '}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="TOTAL MODAL DALAM UANG"><strong>{{entity?.totalCapitalInCash | currency: 'Rp. '}}</strong></nz-descriptions-item>
+  <nz-descriptions-item nzTitle="NPWP Perusahaan"><strong>{{entity?.npwp}}</strong></nz-descriptions-item>
+</nz-descriptions>

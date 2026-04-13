@@ -1,0 +1,36 @@
+<div class="label-w-btn">
+  <nz-form-label nzRequired>{{title}}</nz-form-label>
+  <button nz-button nzType="primary" (click)="showModal()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="employees" [nzShowPagination]="false" [nzBordered]="true">
+  <thead>
+    <tr>
+      <th>Nama</th>
+      <th nzAlign="right">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let employee of table.data; let i = index;">
+      <td>{{employee.name}}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+  (nzOnCancel)="closeModal()">
+  <ng-template #modalTitle>Form Pilih Pegawai</ng-template>
+  <ng-template #modalContent>
+    <app-employee-picker-form (employeePick)="onEmployeePick($event)"></app-employee-picker-form>
+  </ng-template>
+</nz-modal>

@@ -1,0 +1,33 @@
+<ion-grid class="custom-table">
+  <!-- Loop through each person as a separate "card" in mobile view -->
+  <ion-row *ngFor="let personInCharge of personsInCharge; let i = index" class="table-row">
+    <ion-col size="12">
+      <ion-card>
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="4" class="label">Nama</ion-col>
+              <ion-col size="8">{{ personInCharge.name }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="4" class="label">Nomor Identitas</ion-col>
+              <ion-col size="8">{{ personInCharge.identityNumber }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="4" class="label">Posisi</ion-col>
+              <ion-col size="8">{{ personInCharge.position }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="4" class="label">Nomor Telepon</ion-col>
+              <ion-col size="8">{{ personInCharge.telephoneNumber }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="4" class="label">Email</ion-col>
+              <ion-col size="8">{{ personInCharge.email }}</ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>

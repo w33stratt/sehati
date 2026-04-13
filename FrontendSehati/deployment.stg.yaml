@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: maritim-hub
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-sehati
+  namespace: maritim-hub
+spec:
+  selector:
+    matchLabels:
+      app: frontend-sehati-pod
+      version: v1
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: frontend-sehati-pod
+        version: v1
+    spec:
+      imagePullSecrets:
+      - name: maritim-hub-registry
+      containers:
+      - name: frontend-sehati-container
+        image: registry-maritim.kemenhub.go.id/djpl/frontend-sehati:${CICD_EXECUTION_SEQUENCE}
+        ports:
+        - containerPort: 80
+          protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-sehati-service
+  namespace: maritim-hub
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: frontend-sehati-pod
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-sehati-ingress
+  namespace: maritim-hub
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+  - host: maritimhub-stg.kemenhub.go.id
+    http:
+      paths:
+      - path: /
+        pathType: ImplementationSpecific
+        backend:
+          service:
+              name: frontend-sehati-service
+              port:
+                number: 80

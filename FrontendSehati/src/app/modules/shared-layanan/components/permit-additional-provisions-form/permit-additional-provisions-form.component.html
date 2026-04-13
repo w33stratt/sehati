@@ -1,0 +1,18 @@
+<app-string-data-list [data]="additionalProvisions" [title]="'Ketentuan Lainnya'" [isRequired]="false" [rows]="3"
+  (dataChange)="onDataChange($event)">
+</app-string-data-list>
+
+<nz-divider></nz-divider>
+
+<div class="flex-hero-right">
+  <nz-space>
+    <button *nzSpaceItem nz-button [disabled]="isSubmitting" nzType="default" (click)="onCancel()">Kembali</button>
+    <button *nzSpaceItem nz-button [disabled]="isSubmitting" nzType="primary" (click)="onSave()">
+      @if (isSubmitting) {
+      <i nz-icon nzType="loading" nzTheme="outline"></i>
+      } @else {
+      Simpan
+      }
+    </button>
+  </nz-space>
+</div>

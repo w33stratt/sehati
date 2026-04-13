@@ -1,0 +1,60 @@
+<form nz-form [formGroup]="considerationForm" nzLayout="vertical">
+  <nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzRequired nzFor="personInCharge">
+      Penanggung jawab
+    </nz-form-label>
+    <nz-form-control [nzErrorTip]="personInChargeError">
+      <input nz-input formControlName="personInCharge" type="text" />
+      <ng-template #personInChargeError let-control>
+        <ng-container *ngIf="control.errors.required">Penanggung jawab diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired nzFor="consideration">Konsideran</nz-form-label>
+    <nz-form-control [nzErrorTip]="considerationError">
+      <textarea rows="2" nz-input formControlName="consideration" id="consideration"></textarea>
+      <ng-template #considerationError let-control>
+        <ng-container *ngIf="control.errors.required">Konsideran diperlukan</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzLabelAlign="left" nzFor="otherTechnicalData">Keterangan lainnya</nz-form-label>
+    <nz-form-control>
+      <app-multiple-input
+        formControlName="otherTechnicalData"
+        [placeholder]="'Keterangan lainnya'"></app-multiple-input>
+    </nz-form-control>
+  </nz-form-item>
+
+  <div>
+    @for (config of documentConfigs.documentsBeritaAcara; track config.id) {
+      <nz-form-item class="flex-item">
+        <nz-form-control>
+          <app-document-upload
+            [model]="config"
+            (documentUpload)="onDocumentUpload($event, config, 'documentsBeritaAcara')"
+            (documentUploadRemove)="
+              onDocumentUploadRemove($event, 'documentsBeritaAcara')
+            "></app-document-upload>
+        </nz-form-control>
+      </nz-form-item>
+    }
+    <nz-alert
+      *ngIf="f.documentsBeritaAcara.touched && f.documentsBeritaAcara.errors?.missing"
+      nzType="error"
+      [nzMessage]="missingMessage"
+      nzShowIcon>
+      <ng-template #missingMessage>Harap lengkapi dokumen Berita Acara</ng-template>
+    </nz-alert>
+  </div>
+
+  <nz-divider></nz-divider>
+  <app-submit-button
+    [isSubmitting]="isSubmitting"
+    (backClicked)="onCancel()"
+    (submitClicked)="onSave()" />
+</form>

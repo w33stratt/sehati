@@ -1,0 +1,49 @@
+<div *ngIf="isLoading" class="loading-container">
+  <nz-spin nzSimple></nz-spin>
+</div>
+<div class="pop-container" *ngIf="!isLoading">
+  <div class="content">
+    <div class="content-pic">
+      <img src="assets/images/upt-popup.png" width="250px" height="141px" alt="vessel img"
+        (error)="onImageError($event)" />
+    </div>
+    <div class="content-header">
+      <div class="content-header_text">
+        <div class="title">{{ upt?.name || 'N/A' }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="content-body">
+    <div class="content-body_item">
+      <div class="label">UPT</div>
+      <div class="value">{{ upt?.upt || 'N/A' }}</div>
+    </div>
+    <div class="content-body_item">
+      <div class="label">Kategori</div>
+      <div class="value">{{ upt?.category || 'N/A' | appTruncate: 47}}</div>
+    </div>
+    <!-- <div class="content-body_item">
+      <div class="label">Klasifikasi</div>
+      <div class="value">{{ upt?.classification || 'N/A' }}</div>
+    </div>
+    <div class="content-body_item">
+      <div class="label">Tipe</div>
+      <div class="value">{{ upt?.type || 'N/A' }}</div>
+    </div> -->
+    <!-- <div class="content-body_item">
+      <div class="label">Kode Provinsi</div>
+      <div class="value">{{ upt?.regionId || 'N/A' }}</div>
+    </div> -->
+    <div class="content-body_item">
+      <div class="label">Provinsi</div>
+      <div class="value">{{ upt?.administrativeAreaLevel1Name || 'N/A' }}</div>
+    </div>
+    <div class="content-body_item">
+      <div class="label">Alamat</div>
+      <div class="value">{{ upt?.address || "N/A" | appTruncate: 62 }}</div>
+    </div>
+    <div class="content-action">
+      <button class="button-cst" [routerLink]="'/dashboard/upt/'+upt.id+'/detail'" [state]="state">Detail UPT</button>
+    </div>
+  </div>
+</div>

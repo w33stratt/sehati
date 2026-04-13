@@ -1,0 +1,53 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=database.microvac.co.id;Port=5433;Database=sehati;User Id=postgres;Password="
+  },
+  "BasePath": "/",
+  "ApiKey": "microvacmicrovac",
+  "Environment": "Development",
+  "Cors": {
+    "AllowOrigins": []
+  },
+  "Simponi": {
+    "Soap": {
+      "Host": "https://api-esb-dev.kemenhub.go.id/services/sesjen/pustikom/HubPaymentServices",
+      "Username": "",
+      "Password": ""
+    },
+    "Wso2": {
+      "Host": "https://sehatidev.hubla.dephub.go.id",
+      "ClientId": "",
+      "ClientSecret": "",
+      "Version": "v2"
+    }
+  },
+  "Oss": {
+    "Host": "https://gw-oss-dev.dephub.go.id/api/v431",
+    "UserName": "",
+    "Password": ""
+  },
+  "RabbitMq": {
+    "Host": "https://rmq.microvac.co.id",
+    "Prefix": "dev",
+    "UserName": "",
+    "Password": ""
+  },
+  "Whatsapp": {
+    "Host": "https://service-chat.qontak.com",
+    "Username": "",
+    "Password": "",
+    "ClientId": "",
+    "ClientSecret": "",
+    "AccessToken": ""
+  },
+  "Logs": {
+    "ElasticSearch": {
+      "Host": "http://localhost:9200",
+      "DataSet": "service_external",
+      "Authentication": "Basic",
+      "Username": "",
+      "Password": "",
+      "ApiKey": ""
+    }
+  }
+}

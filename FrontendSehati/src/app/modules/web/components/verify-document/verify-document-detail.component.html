@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="wrapper">
+    <div class="icon">
+      <!-- if true -->
+      <span *ngIf="verifyDocumentResponse?.summary === 'VALID'" nz-icon [nzType]="'check-circle'" [nzTheme]="'twotone'"
+        [nzTwotoneColor]="'#52c41a'">
+      </span>
+
+      <!-- if false -->
+      <span *ngIf="verifyDocumentResponse?.summary === 'NO_SIGNATURE'" nz-icon nzType="close-circle" nzTheme="twotone"
+        [nzTwotoneColor]="'#FF2D55'">
+      </span>
+    </div>
+    <div class="title">
+      <h3
+        *ngIf="verifyDocumentResponse?.summary === 'VALID' && extractDn('O', verifyDocumentResponse?.details?.[0].signerInfo.issuerDn)?.toLowerCase()?.includes('laut')">
+        Dokumen Asli Diterbitkan Oleh <br> Direktorat Jenderal Perhubungan Laut</h3>
+      <h3
+        *ngIf="verifyDocumentResponse?.summary === 'VALID' && extractDn('O', verifyDocumentResponse?.details?.[0].signerInfo.issuerDn)?.toLowerCase()?.includes('laut') == false">
+        Dokumen Asli Yang Diterbitkan Oleh <br> Direktorat Jenderal Perhubungan Laut</h3>
+      <h3 *ngIf="verifyDocumentResponse?.summary === 'NO_SIGNATURE'"> Tanda Tangan Tidak Ditemukan Pada Dokumen.</h3>
+    </div>
+    <ng-container *ngIf="verifyDocumentResponse?.summary === 'VALID' && verifyDocumentResponse?.details?.[0]">
+      <div class="text">
+        <nz-descriptions nzBordered="true" nzTitle="" nzLayout="horizontal"
+          [nzColumn]="{ xxl: 4, xl: 2, lg: 2, md: 2, sm: 2, xs: 1 }">
+          <nz-descriptions-item nzTitle="Integritas">
+            <!-- if true -->
+            <nz-tag *ngIf="verifyDocumentResponse?.details?.[0]?.signatureDocument?.documentIntegrity"
+              [nzColor]="'green'"><span nz-icon nzType="check" nzTheme="outline"></span> Tanda Tangan Digital
+              Valid</nz-tag>
+            <!-- if false -->
+            <nz-tag *ngIf="verifyDocumentResponse?.details?.[0]?.signatureDocument?.documentIntegrity == false"
+              [nzColor]="'red'"><span nz-icon nzType="close-circle" nzTheme="outline"></span> Tanda Tangan Digital Tidak
+              Valid</nz-tag>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Validitas">
+            <!-- if true -->
+            <nz-tag *ngIf="verifyDocumentResponse?.details?.[0]?.signerInfo?.certificateUserCertified"
+              [nzColor]="'green'"><span nz-icon nzType="check" nzTheme="outline"></span> Valid</nz-tag>
+            <!-- if false -->
+            <nz-tag *ngIf="verifyDocumentResponse?.details?.[0]?.signerInfo?.certificateUserCertified == false"
+              [nzColor]="'red'"><span nz-icon nzType="close-circle" nzTheme="outline"></span> Tidak Valid</nz-tag>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Tujuan">{{ verifyDocumentResponse?.details?.[0]?.signatureDocument?.reason ||
+            '-' }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Penandatangan">{{ verifyDocumentResponse?.details?.[0]?.signerInfo.signerName
+            || '-' }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Ditandatangani Pada">{{
+            verifyDocumentResponse?.details?.[0]?.signatureDocument?.signedIn | date: 'MMMM d, y, hh:mm:ss' || '-'
+            }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Direktorat / Unit Kementerian">{{ extractDn('O',
+            verifyDocumentResponse?.details?.[0]?.signerInfo.issuerDn) }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Ditandatangani di">{{
+            verifyDocumentResponse?.details?.[0]?.signatureDocument?.location || '-' }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Penerbit Sertifikat">{{ extractDn('CN',
+            verifyDocumentResponse?.details?.[0]?.signerInfo.issuerDn) }}, {{ extractDn('O',
+            verifyDocumentResponse?.details?.[0]?.signerInfo.issuerDn) }}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Public Key">SHA256-RSA</nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+      <ng-container *ngIf="verifyDocumentResponse?.summary === 'VALID' && pdfSrc">
+        <ng-template #titleDivider>
+          <h3 nz-typography>
+            Pratinjau Dokumen
+          </h3>
+        </ng-template>
+        <nz-divider [nzText]="titleDivider"></nz-divider>
+        <div class="pdf-viewer">
+          <ngx-extended-pdf-viewer [src]="pdfSrc" [height]="'100vh'" [textLayer]="true" [showHandToolButton]="true">
+          </ngx-extended-pdf-viewer>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <div class="action">
+      <button nz-button nzType="primary" nzShape="round" routerLink="/verify-document" nzSize="large">
+        Verifikasi Dokumen Lagi
+      </button>
+    </div>
+
+  </div>
+</div>

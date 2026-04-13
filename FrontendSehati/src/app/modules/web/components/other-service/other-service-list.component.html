@@ -1,0 +1,32 @@
+<div class="sub-header">
+  <div class="container sub-header_title">
+    <h2>Layanan Lainnya</h2>
+  </div>
+</div>
+
+<div class="container">
+  <div class="other-service-list">
+    <div class="title">
+    </div>
+    <div class="card-container">
+      @for ( item of externalLinks; track item) {
+      <a href="{{item.url}}" target="_blank">
+        <app-card title="{{item.name}}" description="{{item.description}}" iconTop="{{item.image.url}}"
+          iconBottom="arrow-right"></app-card>
+      </a>
+      }
+      @empty {
+      <div class="flex-hero-center">
+        <nz-empty nzNotFoundImage="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
+          [nzNotFoundContent]="contentTpl">
+          <ng-template #contentTpl>
+            <span>
+              Tidak ada Data
+            </span>
+          </ng-template>
+        </nz-empty>
+      </div>
+      }
+    </div>
+  </div>
+</div>

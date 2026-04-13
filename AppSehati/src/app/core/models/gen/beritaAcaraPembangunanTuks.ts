@@ -1,0 +1,43 @@
+﻿import { BeritaAcaraPembangunanTuksStatus } from './beritaAcaraPembangunanTuksStatus';
+import { Company } from './company';
+import { Tuks } from './tuks';
+import { BeritaAcaraPembangunanTuksDocument } from './beritaAcaraPembangunanTuksDocument';
+import { BeritaAcaraPembangunanTuksTransaction } from './beritaAcaraPembangunanTuksTransaction';
+import { BeritaAcaraPembangunanTuksAuditor } from './beritaAcaraPembangunanTuksAuditor';
+import { BeritaAcaraPembangunanTuksNote } from './beritaAcaraPembangunanTuksNote';
+import { BeritaAcaraPembangunanTuksEsignLog } from './beritaAcaraPembangunanTuksEsignLog';
+import { BeritaAcaraPembangunanTuksChecklist } from './beritaAcaraPembangunanTuksChecklist';
+import { PembangunanTuks } from './pembangunanTuks';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPembangunanTuks extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    navigationDistrictPermitNumber?: string;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPembangunanTuksStatus;
+    companyRepresentatives?: string[];
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    navigationDistrictConclusions?: string[];
+    portAuthorityConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tuks?: Tuks;
+    fkTuksId?: number;
+    documents?: BeritaAcaraPembangunanTuksDocument[];
+    transactions?: BeritaAcaraPembangunanTuksTransaction[];
+    auditors?: BeritaAcaraPembangunanTuksAuditor[];
+    notes?: BeritaAcaraPembangunanTuksNote[];
+    esignLogs?: BeritaAcaraPembangunanTuksEsignLog[];
+    checklists?: BeritaAcaraPembangunanTuksChecklist[];
+    pembangunanTukses?: PembangunanTuks[];
+}

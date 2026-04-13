@@ -1,0 +1,94 @@
+<div [formGroupName]="formGroupName">
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="name">Nama Kapal</nz-form-label>
+        <nz-form-control nzErrorTip="Nama Kapal Diperlukan">
+            <input nz-input formControlName="name" id="name" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselOwner)">
+        <nz-form-label nzRequired nzFor="owner">Pemilik Kapal</nz-form-label>
+        <nz-form-control nzErrorTip="Pemilik Kapal Diperlukan">
+            <input nz-input formControlName="owner" id="owner" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselFlag)">
+        <nz-form-label nzRequired nzFor="flag">Bendera</nz-form-label>
+        <nz-form-control nzErrorTip="Bendera diperlukan">
+            <input nz-input formControlName="flag" id="flag" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselCallSign)">
+        <nz-form-label nzRequired nzFor="callSign">Tanda Panggilan Kapal</nz-form-label>
+        <nz-form-control nzErrorTip="Tanda Panggilan Kapal Diperlukan">
+            <input nz-input formControlName="callSign" id="callSign" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselGrossTonnage)">
+        <nz-form-label nzRequired nzFor="grossTonnage">Gross Tonage / Ukuran Kapal</nz-form-label>
+        <nz-form-control nzErrorTip="Gross Tonage / Ukuran Kapal Diperlukan">
+            <input nz-input formControlName="grossTonnage" id="grossTonnage" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselLengthOverall)">
+        <nz-form-label nzRequired nzFor="lengthOverall">Panjang Kapal (LOA)</nz-form-label>
+        <nz-form-control nzErrorTip="Panjang Kapal (LOA) Diperlukan">
+            <input nz-input formControlName="lengthOverall" id="lengthOverall" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselPortOfOrigin)">
+        <nz-form-label nzRequired nzFor="portOfOrigin">Pelabuhan Asal</nz-form-label>
+        <nz-form-control nzErrorTip="Pelabuhan Asal Diperlukan">
+            <input nz-input formControlName="portOfOrigin" id="portOfOrigin" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselPortOfDestination)">
+        <nz-form-label nzRequired nzFor="portOfDestination">Pelabuhan Tujuan</nz-form-label>
+        <nz-form-control nzErrorTip="Pelabuhan Tujuan Diperlukan">
+            <input nz-input formControlName="portOfDestination" id="portOfDestination" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label nzRequired nzFor="pkkNumber">Nomor PKK</nz-form-label>
+        <nz-form-control nzErrorTip="Nomor PKK diperlukan">
+            <input nz-input formControlName="pkkNumber" id="pkkNumber" />
+        </nz-form-control>
+    </nz-form-item>
+</div>
+<div nz-row [nzGutter]="16" formGroupName="vessel">
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselArrivalDate)">
+            <nz-form-label nzRequired nzFor="arrivalDate">Tanggal Tiba</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Tiba Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="arrivalDate" id="arrivalDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselDepartureDate)">
+            <nz-form-label nzRequired nzFor="departureDate">Tanggal Keberangkatan</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Keberangkatan Diperlukan">
+                <nz-date-picker [style]="'width: 100%'" nz-input formControlName="departureDate" id="departureDate" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+    <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item *ngIf="(f.category.value | hasFlag: hasVesselVoyageType)">
+            <nz-form-label nzRequired nzFor="voyageType">Jenis Tujuan</nz-form-label>
+            <nz-form-control nzErrorTip="Jenis Tujuan Diperlukan">
+                <nz-radio-group formControlName="voyageType" id="voyageType">
+                    <label nz-radio [nzValue]="EblankoVesselVoyageType.Domestic">Dalam Negeri</label>
+                    <label nz-radio [nzValue]="EblankoVesselVoyageType.International">Luar Negeri</label>
+                </nz-radio-group>
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>

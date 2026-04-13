@@ -1,0 +1,28 @@
+{
+  "BasePath": "/",
+  "ApiKey": "microvacmicrovac",
+  "Cors": {
+    "AllowOrigins": []
+  },
+  "JsReport": {
+    "Host": "https://jsreport2.microvac.co.id",
+    "UserName": "admin",
+    "Password": ""
+  },
+  "ESign": {
+    "Host": "https://esign.hubla.dephub.go.id",
+    "Username": "sehati",
+    "Password": "",
+    "ApiKey": ""
+  },
+  "Logs": {
+    "ElasticSearch": {
+      "Host": "http://localhost:9200",
+      "DataSet": "service_document",
+      "Authentication": "Basic",
+      "Username": "",
+      "Password": "",
+      "ApiKey": ""
+    }
+  }
+}

@@ -1,0 +1,72 @@
+<h4 nz-typography>Permohonan</h4>
+<div class="header-view">
+  <span class="header-view-title">Nomor Permohonan</span>
+  <h3 nz-typography>{{permit?.number || '-'}}</h3>
+  <div class="flex-hero-between">
+    <div class="header-item">
+      <span class="header-item-title">Waktu Permohonan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">
+        {{ permit?.submissionDate ? (permit?.submissionDate | date: 'dd MMMM yyyy HH:mm':'':'id') : '-' }}
+      </h5>
+    </div>
+  </div>
+</div>
+<nz-divider></nz-divider>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description [company]="permit?.company"></app-company-description>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data OSS</h4>
+  <app-oss-description [entity]="permit"></app-oss-description>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Dokumen Berita Acara</h4>
+  <nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" nzSize="middle" nzBordered
+    nzLayout="vertical">
+    @for(config of beritaAcaraDocuments; track config.title) {
+    <nz-descriptions-item nzTitle="{{config?.title}}">
+      <ng-container *ngIf="config?.data?.upload; else noData">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload, baDownloadFn)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload, baDownloadFn)">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </ng-container>
+      <ng-template #noData>
+        <strong>Dokumen belum terbit</strong>
+      </ng-template>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin" *ngIf="showPreviousPermit">
+  <h4 nz-typography>Dokumen Izin Sebelumnya</h4>
+  <nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Izin Sebelumnya">
+      <a nz-button nzType="link" (click)="downloadFile(previousPermitDocument?.upload, downloadFn)" nz-tooltip
+        [nzTooltipTitle]="'Unduh Izin Sebelumnya'">
+        <span nz-icon nzType="download" nzTheme="outline"></span>
+        Unduh
+      </a>
+      <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat Izin Sebelumnya'"
+        (click)="showFilePreviewModal(previousPermitDocument?.upload, downloadFn)">
+        <span nz-icon nzType="eye" nzTheme="outline"></span>
+        Lihat
+      </a>
+    </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<app-tersus-view *ngIf="permit?.tersus" [tersus]="permit?.tersus"
+  [penyesuaianCategory]="permit?.category"></app-tersus-view>

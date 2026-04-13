@@ -1,0 +1,7 @@
+<form [formGroup]="filterForm">
+  <nz-input-group [nzPrefix]="prefixTemplateUser">
+    <input nz-input nzSize="large" placeholder="Cari Pertanyaan..." formControlName="questions">
+  </nz-input-group>
+</form>
+
+<ng-template #prefixTemplateUser><span nz-icon nzType="search" nzTheme="outline"></span></ng-template>

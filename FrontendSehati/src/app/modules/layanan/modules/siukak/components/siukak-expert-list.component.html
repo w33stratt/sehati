@@ -1,0 +1,52 @@
+<div class="label-w-btn" *ngIf="showAction">
+  <nz-form-label nzRequired>{{ title }}</nz-form-label>
+  <button nz-button nzType="primary" (click)="add()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="experts" [nzShowPagination]="false" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>Tipe</th>
+      <th>Kode</th>
+      <th>Nama</th>
+      <th>Jenis Sertifikat</th>
+      <th>Nomor Sertifikat</th>
+      <th>Dokumen</th>
+      <th nzAlign="center" *ngIf="showAction">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let expert of table.data; let i = index">
+      <td>{{ expert.type | translateSiukakExpertType }}</td>
+      <td>{{ expert.code || "-" }}</td>
+      <td>{{ expert.name }}</td>
+      <td>{{ expert.certificateName || "-" }}</td>
+      <td>{{ expert.lastCertificateNumber }}</td>
+      <td>
+        <a (click)="downloadDocument(expert)">{{ expert.document?.name }}</a>
+      </td>
+      <td nzAlign="right" *ngIf="showAction">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzTooltipTitle="Ubah" nzShape="circle"
+            nzTooltipPlacement="top" (click)="editAt(i)">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="null"
+  [nzWidth]="'768px'" (nzOnCancel)="closeModal()" [style]="'overflow-x: scroll'">
+  <ng-template #modalTitle>Form Tenaga Ahli</ng-template>
+  <ng-template #modalContent>
+    <app-siukak-expert-form [expert]="selectedExpert" (expertSave)="onExpertSave($event)"></app-siukak-expert-form>
+  </ng-template>
+</nz-modal>

@@ -1,0 +1,104 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Lihat Penyesuaian Tersus
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-segment [(ngModel)]="selectedSegment">
+  <ion-segment-button value="detail">
+    <ion-label>Lihat Detail</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="checklist">
+    <ion-label>Form Checklist</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+<ion-content *ngIf="selectedSegment === 'detail'">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lihat Penyesuaian Tersus</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="padding-horizontal">
+    <h4>Permohonan</h4>
+  </div>
+  <ion-card class="header-view">
+
+    <div>
+      <!-- Nomor Permohonan -->
+      <span class="header-view-title">Nomor Permohonan</span>
+      <h3>{{permit?.number || '-'}}</h3>
+
+      <!-- Waktu Permohonan -->
+      <div class="flex-hero-between">
+        <div class="header-item">
+          <span class="header-item-title">Waktu Permohonan</span>
+          <h5 class="header-item-value">
+            {{ permit?.submissionDate ? (permit?.submissionDate | date: 'dd MMMM yyyy HH:mm':'id') : '-' }}
+          </h5>
+        </div>
+      </div>
+    </div>
+
+  </ion-card>
+  <!-- Divider -->
+  <ion-item-divider></ion-item-divider>
+
+
+  <ion-accordion-group [multiple]="true">
+    <ion-accordion value="dasar-peninjauan">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <dasar-peninjauan [noPermohonan]="permit?.number" [waktuPermohonan]="permit?.submissionDate"></dasar-peninjauan>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="data-perusahaan">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Data Perusahaan</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <data-perusahaan [namaPerusahaan]="permit?.company?.name" [nib]="permit?.company?.nib"
+          [provinsi]="permit?.company?.region?.parent?.name"
+          [kabupaten]="permit?.company?.region?.name"></data-perusahaan>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="data-oss">
+      <ion-item slot="header" color="light">
+        <ion-label>Data OSS</ion-label>
+      </ion-item>
+      <app-oss-description slot="content" [entity]="permit"></app-oss-description>
+    </ion-accordion>
+    <ion-accordion value="dokumen-berita-acara">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Dokumen Pembangunan Tersus</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content"><dokumen-pembangunan-tersus
+          suratIjin="Deskripsi 1"></dokumen-pembangunan-tersus></div>
+    </ion-accordion>
+
+    <app-tersus-view *ngIf="permit?.tersus" [tersus]="permit?.tersus"></app-tersus-view>
+
+    <app-view-batas-lokasi-tersus *ngIf="permit?.tersus" [tersus]="permit?.tersus"></app-view-batas-lokasi-tersus>
+    <app-terminal-khusus *ngIf="permit?.tersus" [tersus]="permit?.tersus"></app-terminal-khusus>
+
+    <ion-accordion value="dokumen-tersus">
+      <ion-item slot="header" color="light">
+        <ion-label>Dokumen Tersus</ion-label>
+      </ion-item>
+      <app-dokumen-tersus slot="content" *ngIf="permit?.tersus" [tersus]="permit?.tersus"></app-dokumen-tersus>
+    </ion-accordion>
+
+  </ion-accordion-group>
+
+</ion-content>
+
+<ion-content *ngIf="selectedSegment === 'checklist'">
+  <app-checklist-form [entityId]="permitId" [layananType]="layananType" [getAllFn]="getAllChecklistsAsyncFn"
+    [updateFn]="updateChecklistsAsyncFn"  [inert]="false">
+  </app-checklist-form>
+</ion-content>

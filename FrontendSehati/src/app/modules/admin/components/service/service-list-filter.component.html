@@ -1,0 +1,24 @@
+<form nz-form [formGroup]="filterForm" nzLayout="horizontal">
+  <div nz-row [nzGutter]="{ xs: 2, sm: 2, md: 12, lg: 12 }" nzAlign="bottom">
+    <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="8" nzLg="6" nzXl="6">
+      <nz-form-item>
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input type="text" nz-input placeholder="Nama..." formControlName="keywords" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </nz-form-item>
+    </div>
+    <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="8" nzLg="6" nzXl="6">
+      <nz-form-item>
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input type="text" nz-input placeholder="Deskripsi..." formControlName="description" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </nz-form-item>
+    </div>
+  </div>
+</form>

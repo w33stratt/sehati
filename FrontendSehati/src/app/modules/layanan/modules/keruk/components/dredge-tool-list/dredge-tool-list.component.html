@@ -1,0 +1,158 @@
+@if (actions.includes('add')) {
+  <div class="button-table">
+    <button nz-button nzType="primary" (click)="toggleModal(true)">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Tambah
+    </button>
+  </div>
+}
+
+<nz-table #table [nzData]="data" [nzShowPagination]="true" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>{{ isReclamation ? 'Nama Alat' : 'Nama Kapal/Alat' }}</th>
+      <th>Jenis</th>
+      <th>Kapasitas/Ukuran/Spesifikasi</th>
+      <th>Jumlah</th>
+      @if (!isReclamation) {
+        <th>Bendera</th>
+      }
+      @if (showTableAction()) {
+        <th nzAlign="right">Aksi</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of table.data; let i = index">
+      <td>{{ item.name }}</td>
+      <td>{{ item.type }}</td>
+      <td>{{ item.capacity }}</td>
+      <td>{{ item.amount }}</td>
+      @if (!isReclamation) {
+        <td>{{ item.flag }}</td>
+      }
+      @if (showTableAction()) {
+        <td nzAlign="right">
+          <nz-space>
+            @if (actions.includes('edit')) {
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                nzType="default"
+                nzTooltipTitle="Ubah"
+                nzShape="circle"
+                nzTooltipPlacement="top"
+                (click)="editAt(i)">
+                <i nz-icon nzType="edit" nzTheme="outline"></i>
+              </button>
+            }
+            @if (actions.includes('delete')) {
+              <button
+                *nzSpaceItem
+                nz-button
+                nz-tooltip
+                nzType="default"
+                nzDanger
+                nzTooltipTitle="Hapus"
+                nzShape="circle"
+                nzTooltipPlacement="top"
+                (click)="deleteAt(i)">
+                <i nz-icon nzType="delete" nzTheme="outline"></i>
+              </button>
+            }
+          </nz-space>
+        </td>
+      }
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="toggleModal(false)">
+  <ng-template #modalTitle>Form {{ title }}</ng-template>
+  <ng-template #modalContent>
+    <form nzLayout="vertical" [formGroup]="form">
+      <div nz-row [nzGutter]="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">
+              {{ isReclamation ? 'Nama Alat' : 'Nama Kapal/Alat' }}
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="nameError">
+              <input nz-input formControlName="name" type="text" />
+              <ng-template #nameError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  {{ isReclamation ? 'Nama Alat' : 'Nama Kapal/Alat' }} diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="type">Jenis</nz-form-label>
+            <nz-form-control [nzErrorTip]="typeError">
+              <input nz-input formControlName="type" type="text" />
+              <ng-template #typeError let-control>
+                <ng-container *ngIf="control.errors.required">Jenis diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="capacity">
+              Kapasitas/Ukuran/Spesifikasi
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="capacityError">
+              <input nz-input formControlName="capacity" type="text" />
+              <ng-template #capacityError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Kapasitas/Ukuran/Spesifikasi diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="amount">Jumlah</nz-form-label>
+            <nz-form-control [nzErrorTip]="amountError">
+              <input nz-input formControlName="amount" type="text" />
+              <ng-template #amountError let-control>
+                <ng-container *ngIf="control.errors.required">Jumlah diperlukan</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        @if (!isReclamation) {
+          <div nz-col nzXs="24" nzMd="12">
+            <nz-form-item>
+              <nz-form-label nzLabelAlign="left" nzRequired nzFor="flag">Bendera</nz-form-label>
+              <nz-form-control [nzErrorTip]="flagError">
+                <input nz-input formControlName="flag" type="text" />
+                <ng-template #flagError let-control>
+                  <ng-container *ngIf="control.errors.required">Bendera diperlukan</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        }
+      </div>
+      <nz-divider />
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Batal
+          </button>
+          <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">Simpan</button>
+        </nz-space>
+      </div>
+    </form>
+  </ng-template>
+</nz-modal>

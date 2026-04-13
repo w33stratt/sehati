@@ -1,0 +1,228 @@
+<div class="container-form">
+  <form nz-form [formGroup]="pemanfaatanGarisPantaiForm" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Informasi Umum</h3>
+      <nz-form-item>
+        <nz-form-label nzRequired nzFor="category">Kategori</nz-form-label>
+        <nz-form-control nzErrorTip="Kategori wajib di isi">
+          <nz-select formControlName="category" nzPlaceHolder="Pilih Kategori">
+            @for (item of categories; track item.value) {
+              <nz-option [nzValue]="item.value" [nzLabel]="item.label"></nz-option>
+            }
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzLabelAlign="left" nzRequired nzFor="personInCharge">
+          Penanggung jawab
+        </nz-form-label>
+        <nz-form-control [nzErrorTip]="personInChargeError">
+          <input nz-input formControlName="personInCharge" type="text" />
+          <ng-template #personInChargeError let-control>
+            <ng-container *ngIf="control.errors.required">Penanggung jawab diperlukan</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <nz-form-item *hasRole="[SehatiRole.Administrator]">
+        <nz-form-label nzRequired nzFor="fkCompanyId">Perusahaan</nz-form-label>
+        <nz-form-control nzErrorTip="Perusahaan wajib di isi">
+          <nz-select
+            nzShowSearch
+            nzServerSearch
+            nzAllowClear
+            formControlName="fkCompanyId"
+            nzPlaceHolder="Cari Perusahaan (min 3 huruf)"
+            (nzOnSearch)="onSearchCompany($event)">
+            <nz-option
+              [nzValue]="company.id"
+              [nzLabel]="company.name"
+              *ngFor="let company of companies"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <app-company-description
+        *ngIf="selectedCompany"
+        [company]="selectedCompany"></app-company-description>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Personil Perusahaan yang Melakukan Peninjauan</h3>
+      <nz-form-item>
+        <nz-form-control>
+          <app-string-data-list
+            [isEditable]="true"
+            [data]="f.companyRepresentatives.value"
+            [title]="'Nama Personil'"
+            (dataChange)="onCompanyRepresentativesChange($event)"></app-string-data-list>
+          <nz-alert
+            *ngIf="f.companyRepresentatives.touched && f.companyRepresentatives.errors?.minLength"
+            nzType="error"
+            nzMessage="Nama personil diperlukan"
+            nzShowIcon></nz-alert>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Usaha</h3>
+      <nz-form-item>
+        <nz-form-label nzLabelAlign="left" nzRequired nzFor="businessType">
+          Bidang Usaha
+        </nz-form-label>
+        <nz-form-control nzErrorTip="Bidang Usaha wajib di isi">
+          <input nz-input formControlName="businessType" type="text" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="section-margin-form">
+      <h3 nz-typography>Informasi Lokasi Pemanfaatan Garis Pantai</h3>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="fkProjectRegionId">Lokasi</nz-form-label>
+            <nz-form-control nzErrorTip="Lokasi wajib di pilih">
+              <nz-select
+                nzShowSearch
+                nzAllowClear
+                nzServerSearch
+                formControlName="fkProjectRegionId"
+                nzPlaceHolder="Cari Daerah (min 3 huruf)"
+                (nzOnSearch)="onSearchRegion($event)">
+                <nz-option
+                  [nzValue]="region.id"
+                  [nzLabel]="
+                    region?.name +
+                    ' - ' +
+                    region?.parent?.name +
+                    ' - ' +
+                    region?.parent?.parent?.name +
+                    ' - ' +
+                    region?.parent?.parent?.parent?.name
+                  "
+                  *ngFor="let region of regions"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="fkPortId">Pelabuhan</nz-form-label>
+            <nz-form-control nzErrorTip="Pelabuhan wajib di pilih">
+              <nz-select
+                nzShowSearch
+                nzServerSearch
+                nzAllowClear
+                formControlName="fkPortId"
+                nzPlaceHolder="Cari Pelabuhan (min 3 huruf)"
+                (nzOnSearch)="onSearchPort($event)">
+                <nz-option
+                  *ngFor="let port of ports"
+                  [nzValue]="port.id"
+                  [nzLabel]="port.code == '000' ? port.name : port.name + ' (' + port.code + ') ' + ' - ' + port.region.name + ' - ' + port.region.parent?.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item>
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="projectAddress">
+              Alamat
+            </nz-form-label>
+            <nz-form-control nzErrorTip="Alamat wajib di isi">
+              <textarea rows="2" nz-input formControlName="projectAddress"></textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </div>
+
+    <nz-form-item class="section-form-margin">
+      <nz-form-control>
+        <app-dock-list
+          title="Dermaga"
+          nzInput
+          [docks]="f.tempDocks.value"
+          (dockChange)="onDocksChange($event)"></app-dock-list>
+        <nz-alert
+          *ngIf="f.docks.touched && f.docks.errors?.minLength"
+          nzType="error"
+          nzMessage="Dermaga diperlukan"
+          nzShowIcon></nz-alert>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Pelabuhan</h3>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item class="flex-item">
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="fkPortAuthority">
+              Penyelenggara Pelabuhan
+            </nz-form-label>
+            <nz-form-control nzErrorTip="Penyelenggara Pelabuhan wajib di isi">
+              <nz-select
+                nzShowSearch
+                nzServerSearch
+                formControlName="fkPortAuthority"
+                nzAllowClear
+                nzPlaceHolder="Cari Penyelenggara Pelabuhan (min 3 huruf)"
+                (nzOnSearch)="onSearchPortAuthority($event)">
+                <nz-option
+                  [nzValue]="portAuthority.id"
+                  [nzLabel]="portAuthority.name"
+                  *ngFor="let portAuthority of portAuthorities"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </div>
+
+    <ng-container>
+      <div class="section-form-margin">
+        <h3 nz-typography [hidden]="uploadConfigurations.length < 1">Dokumen</h3>
+        <div nz-row nzGutter="24">
+          @for (config of uploadConfigurations; track config.title) {
+            <div
+              nz-col
+              nzXs="24"
+              [nzMd]="
+                config.documentType == PemanfaatanGarisPantaiDocumentType.IzinUsahaPokok ? 24 : 12
+              ">
+              <nz-form-item class="flex-item">
+                <nz-form-control>
+                  <app-document-upload
+                    [model]="config"
+                    (documentUpload)="onDocumentUpload($event, config)"
+                    (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          }
+        </div>
+        <nz-alert
+          *ngIf="f.documents.touched && f.documents.errors?.missing"
+          nzType="error"
+          [nzDescription]="descTemplate"
+          nzMessage="Harap lengkapi dokumen"
+          nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documents.errors.missing.types">
+              {{ type | getDocumentTitle: uploadConfigurations }}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </div>
+    </ng-container>
+
+    <app-submit-button
+      [isSubmitting]="isSubmitting"
+      (backClicked)="back()"
+      (submitClicked)="onSubmit()" />
+  </form>
+</div>

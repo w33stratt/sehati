@@ -1,0 +1,154 @@
+<h4 nz-typography>Permohonan</h4>
+<div class="header-view">
+  <span class="header-view-title">Nomor Permohonan</span>
+  <h3 nz-typography>{{ permit?.number || "-" }}</h3>
+  <div class="flex-hero-between">
+    <div class="header-item">
+      <span class="header-item-title">Waktu Permohonan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">
+        {{
+        permit?.submissionDate
+        ? (permit?.submissionDate | date : "dd MMMM yyyy HH:mm" : "" : "id")
+        : "-"
+        }}
+      </h5>
+    </div>
+  </div>
+</div>
+
+<nz-divider></nz-divider>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description *ngIf="permit.companyType == EblankoCompanyType.User"
+    [company]="permit?.company"></app-company-description>
+
+  <nz-descriptions *ngIf="permit.companyType == EblankoCompanyType.NonUser"
+    [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" nzSize="middle" nzBordered nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Pelaku Usaha"><strong>{{permit?.businessSubject}}</strong></nz-descriptions-item>
+    <nz-descriptions-item
+      nzTitle="NPWP Pelaku Usaha"><strong>{{permit?.businessSubjectNpwp}}</strong></nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<form nz-form [formGroup]="eblankoForm" class="readonly-form" nzLayout="vertical">
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasVessel)">
+    <h4 nz-typography>Informasi Kapal</h4>
+    <app-eblanko-vessel-form [eblankoForm]="eblankoForm" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasCargoService)">
+    <h4 nz-typography>Informasi Kargo</h4>
+    <app-eblanko-cargo-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasBerthingContributionService)">
+    <h4 nz-typography>Informasi Kontribusi Berlabuh</h4>
+    <app-eblanko-berthing-contribution-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasConcessionService)">
+    <h4 nz-typography>Informasi BUP</h4>
+    <app-eblanko-concession-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasMasterCableService)">
+    <h4 nz-typography>Informasi Berita</h4>
+    <app-eblanko-master-cable-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasGlobalService)">
+    <h4 nz-typography>Informasi Wajib Bayar</h4>
+    <app-eblanko-global-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasPort)">
+    <h4 nz-typography>Informasi Pelabuhan</h4>
+    <app-eblanko-port-form [eblankoForm]="eblankoForm" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasStevedoringService)">
+    <h4 nz-typography>Informasi Bongkar Muat</h4>
+    <app-eblanko-stevedoring-service-form [eblankoForm]="eblankoForm" />
+  </div>
+
+
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasCargoServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Muatan</h4>
+    <app-eblanko-cargo-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasVesselServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Kapal</h4>
+    <app-eblanko-vessel-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasSbnpServiceInfo)">
+    <h4 nz-typography>Informasi Layanan SBNP</h4>
+    <app-eblanko-sbnp-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasVesselTrafficServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Lalu Lintas Kapal</h4>
+    <app-eblanko-vessel-traffic-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasEquipmentServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Peralatan</h4>
+    <app-eblanko-equipment-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasPortOtherServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Pelabuhan Lainnya</h4>
+    <app-eblanko-port-other-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasWaterwayUsageServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Penggunaan Perairan</h4>
+    <app-eblanko-waterway-usage-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasConcessionServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Konsesi</h4>
+    <app-eblanko-concession-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasPupServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Pengguna Jasa</h4>
+    <app-eblanko-pup-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+  <div class="responsive-wrapper" *ngIf="(permit.category | hasFlag: hasBerthingContributionServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Kontribusi Berlabuh</h4>
+    <app-eblanko-berthing-contribution-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+
+  <div class="section-form-margin" *ngIf="(permit.category | hasFlag: hasStevedoringServiceInfo)">
+    <h4 nz-typography>Informasi Barang yang Dibongkar dan Dimuat</h4>
+    <app-eblanko-stevedoring-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+
+
+  <div class="responsive-wrapper" *ngIf="(permit.category | hasFlag: hasGlobalServiceInfo)">
+    <h4 nz-typography>Informasi Layanan Jasa Parkir</h4>
+    <app-eblanko-global-service-info-list [eblankoForm]="eblankoForm" [readOnly]="true" />
+  </div>
+
+</form>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Dokumen</h4>
+  <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    @for(config of documents; track config.title) {
+    <nz-descriptions-item nzTitle="{{ config?.title }}">
+      <ng-container *ngIf="config?.data?.upload; else noData">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload)">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </ng-container>
+      <ng-template #noData>
+        <strong>Dokumen belum diunggah</strong>
+      </ng-template>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</div>

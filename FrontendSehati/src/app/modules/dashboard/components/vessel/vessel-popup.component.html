@@ -1,0 +1,63 @@
+<div *ngIf="isLoading" class="loading-container">
+  <nz-spin nzSimple></nz-spin>
+</div>
+<div class="pop-container" *ngIf="!isLoading">
+  <div class="content">
+    <div class="content-pic">
+      <img src="assets/images/Kapal-popup.png" width="250px" height="141px" alt="vessel img" (error)="onImageError($event)" />
+      <!-- <img *ngIf="loadError" [src]="fallback" width="250" height="141" alt="error" /> -->
+    </div>
+    <div class="content-header">
+      <div class="content-header_img">
+        <img src="assets/images/flag/{{vesselAises[0]?.flag | lowercase}}.jpg" alt="Flag" nz-image width="32px" height="24px" (error)="onImageError($event)" />
+      </div>
+      <div class="content-header_text">
+        <div class="title">{{vesselAises[0]?.vesselName || 'N/A' | appTruncate: 25 }}</div>
+        <div class="type">{{(vesselAises[0]?.subtypeName | uppercase) || 'N/A'}}</div>
+      </div>
+    </div>
+    <div class="content-body">
+
+      <div class="content-body_status_item flex">
+        <div>
+          <div class="value_big">{{vesselPortOfCalls[0]?.portId || 'N/A' | appTruncate: 3 }}</div>
+          <div class="label">ATD:</div>
+          <div class="value">{{(vesselPortOfCalls[0]?.departureDate | date: 'dd-MM-yyyy, HH:mm') || 'N/A'}}</div>
+        </div>
+        <div>
+          <div class="value_big">{{vesselAises[0]?.destination || 'N/A' | appTruncate: 3 }}</div>
+          <div class="label">ETA:</div>
+          <div class="value">{{(vesselAises[0]?.estimatedTimeOfArrival | date: 'dd-MM-yyyy, HH:mm') || 'N/A'}}</div>
+        </div>
+      </div>
+
+      <div class="content-body_item">
+        <div class="label">Pemilik</div>
+        <div class="value">{{vessel?.ownerName || 'N/A' | appTruncate: 30}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">No. Registrasi</div>
+        <div class="value">{{vessel?.registrationNumber || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Dimensi GT</div>
+        <div class="value">{{vessel?.grossTonnage || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">No. IMO</div>
+        <div class="value">{{vessel?.imoNumber || 'N/A'}}</div>
+      </div>
+      <div class="content-body_item">
+        <div class="label">Tonase Bersih</div>
+        <div class="value">{{vessel?.netTonnage || 'N/A'}}</div>
+      </div>
+      <div class="content-action">
+        <button class="button-cst" routerLink="/dashboard/vessel/{{vesselName}}/detail" [queryParams]="{tab:'data'}" [state]="state">Detail Kapal</button>
+      </div>
+      <div class="content-info">
+        <!-- TODO static to Dynamic data -->
+        <div>Data diperbarui: <strong>{{ vesselAises[0]?.dataCollectionDate | date:'dd MMMM yyyy HH:mm':null:'id' }}</strong><br> jika ada perubahan</div>
+      </div>
+    </div>
+  </div>
+</div>

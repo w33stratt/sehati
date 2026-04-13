@@ -1,0 +1,28 @@
+@import "src/styles/variables.less";
+
+.grid-container { 
+    // .grid-template-auto(@min-col: 300px, @max-col: 1fr, @row-height: auto, @gap: 16px)
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    // grid-auto-rows: auto;
+    grid-template-rows: 1fr;
+    gap: 16px;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+.mb-1 {
+    margin-bottom: @space-xxl;
+}
+
+
+.category-name {
+    .heading-font(@fs-lg, @fw-semi-bold, 16px);
+}

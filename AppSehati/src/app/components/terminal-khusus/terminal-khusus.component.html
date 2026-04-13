@@ -1,0 +1,41 @@
+<ion-accordion value="terminal-khusus-komoditas">
+  <ion-item slot="header" color="light">
+    <ion-label>Terminal Khusus Komoditas Sejenis Terdekat</ion-label>
+  </ion-item>
+  
+  <ion-list slot="content" class="ion-no-padding" lines="full" [inset]="true">
+    <ion-item class="ion-no-padding">
+      <ion-label>
+        <strong>Nama Perusahaan</strong>
+        <ion-text>{{tersus?.nearestSimilarCommodityTersusCompany}}</ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-item class="ion-no-padding">
+      <ion-label>
+        <strong>Jarak (km)</strong>
+        <ion-text>{{tersus?.nearestSimilarCommodityTersusDistance}}</ion-text>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-accordion>
+
+<ion-accordion value="terminal-khusus-umum">
+  <ion-item slot="header" color="light">
+    <ion-label>Terminal Khusus Untuk Melayani Kepentingan Umum Terdekat</ion-label>
+  </ion-item>
+  
+  <ion-list slot="content" class="ion-no-padding" lines="full" [inset]="true">
+    <ion-item class="ion-no-padding">
+      <ion-label>
+        <strong>Nama Perusahaan</strong>
+        <ion-text>{{tersus?.nearestPublicInterestTersusCompany}}</ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-item class="ion-no-padding">
+      <ion-label>
+        <strong>Jarak (km)</strong>
+        <ion-text>{{tersus?.nearestPublicInterestTersusDistance}}</ion-text>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-accordion>

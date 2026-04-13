@@ -1,0 +1,62 @@
+<div class="header-container">
+  <h5 nz-typography>{{tutorials.length}} Video Tutorial</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<!-- <app-tutorial-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-tutorial-list-filter> -->
+<app-search-filter [filter]="query" (filterChange)="handleFilterChange($event)"></app-search-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="tutorials" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{x: '100%'}">
+  <thead>
+    <tr>
+      <th nzColumnKey="name" [nzSortFn]="true">Judul</th>
+      <th nzColumnKey="video.name" [nzSortFn]="true">Video</th>
+      <th nzAlign="center" nzColumnKey="order" [nzSortFn]="true">Urutan</th>
+      <th nzAlign="center" nzColumnKey="isPublished" [nzSortFn]="true">Status</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let tutorial of table.data; let i = index">
+      <td>{{ tutorial.name }}</td>
+      <td>{{ tutorial.video.name }}</td>
+      <td nzAlign="center">{{ tutorial.order }}</td>
+      <td nzAlign="center">
+        <span *ngIf="tutorial.isPublished" nz-icon [nzType]="'check-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#52c41a'"></span>
+        <span *ngIf="!tutorial.isPublished" nz-icon [nzType]="'close-circle'" [nzTheme]="'twotone'"
+          [nzTwotoneColor]="'#eb2f96'"></span>
+      </td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat Video" nzTooltipPlacement="top"
+            nzShape="circle" (click)="showModal(tutorial)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/admin/video-tutorial/{{ tutorial.id }}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(tutorial)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal [nzVisible]="isModalVisible" [nzTitle]="selectedTutorial?.name" (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()">
+  <ng-container *nzModalContent>
+    <video class="video-tutorial" controls>
+      <source [src]="servicePortalUrl + '/tutorial/download/' + selectedTutorial?.video?.url" />
+      Browser not supported
+    </video>
+  </ng-container>
+</nz-modal>

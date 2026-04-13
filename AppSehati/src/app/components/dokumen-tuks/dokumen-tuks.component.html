@@ -1,0 +1,59 @@
+<ion-list class="ion-no-padding" lines="full" [inset]="true">
+    <ion-item-group *ngFor="let config of documents;" >
+      <ion-item-divider color="light">
+        <ion-label>{{config.title}}</ion-label>
+      </ion-item-divider>
+  
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Unduh {{config?.title}}</strong>
+          <ion-button fill="clear" (click)="downloadFile(config.data?.upload)">
+            <ion-icon slot="start" name="download-outline"></ion-icon>
+            Unduh
+          </ion-button>
+          <ion-button fill="clear">
+            <ion-icon slot="end" name="eye-outline"></ion-icon>
+            Lihat
+          </ion-button>
+        </ion-label>
+      </ion-item>
+
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Nomor</strong>
+          <ion-text>{{config.data?.number || "-"}}</ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Tanggal</strong>
+          <ion-text>{{config.data?.date ? (config.data?.date | date: 'dd MMMM yyyy') : "-"}}</ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Berlaku Sampai</strong>
+          <ion-text>{{config.data?.date ? (config.data?.date | date: 'dd MMMM yyyy') : "-"}}</ion-text>
+          <ion-text *ngIf="config.data?.expiredDate">
+            {{config.data?.expiredDate ? (config.data?.expiredDate | date: 'dd MMMM yyyy') : "-"}}
+          </ion-text>
+          <ion-text *ngIf="config.data?.isLifetime">
+            Selama Pelaku Usaha Menjalankan Usaha
+          </ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Penerbit</strong>
+          <ion-text>{{config.data?.issuer || "-"}}</ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item class="ion-no-padding">
+        <ion-label>
+          <strong>Deskripsi</strong>
+          <ion-text>{{config.data?.description || "-"}}</ion-text>
+        </ion-label>
+      </ion-item>
+    </ion-item-group>
+
+</ion-list>

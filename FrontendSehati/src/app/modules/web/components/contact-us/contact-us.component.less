@@ -1,0 +1,143 @@
+@import "src/styles/variables.less";
+
+:host {
+  background-color: #E7F8FF;
+  display: block;
+}
+
+.ornament {
+  position: relative;
+
+  &_item {
+
+    background-image: none;
+    
+    @media (min-width: 768px) {
+      background-image:
+      url('/assets/images/component-ornament/Ornament-dott.webp'),
+      url('/assets/images/component-ornament/Ornament-crooked.webp');
+    background-repeat: no-repeat;
+    background-position: 100% 1%, 5% 90%;
+    }
+  }
+}
+
+.contact-us {
+  padding: 64px 0;
+  .block-sm();
+
+  &_header {
+    text-align: center;
+
+    .logo {
+      .flex-center(16px);
+      flex-direction: column;
+
+      img {
+        width: 80px;
+        height: auto;
+        padding: 16px 0;
+      }
+    }
+    h6 {
+      .heading-font(@fs-h4, @fw-semi-bold, 20px);
+      color: #21005D
+    }
+  }
+
+  .contact {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    text-align: center;
+
+    &_item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: @space-sm;
+
+      &_circle {
+        .flex-center(0px);
+
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background-color: fade(#5222A2, 16%);
+
+        span {
+          font-size: @space-xl;
+          color: fade(#5222A2, 100%);
+        }
+      }
+    }
+
+    .title {
+      .text-title();
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-weight: @fw-semi-bold;
+      font-size: @fs-md;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &_sosmed {
+    margin: auto;
+    width: 100%;
+    text-align: center;
+    margin-bottom: @space-xxxxxl;
+
+    .title {
+      .text-title();
+      margin-bottom: @space-lg;
+    }
+
+    &_list {
+      .flex-center(48px);
+    }
+  }
+}
+
+.contact-us_maps {
+  .flex-center(0px);
+  position: relative;
+
+  iframe,
+  object,
+  embed {
+    margin-bottom: @space-xxxl;
+  }
+}
+
+.icon-socmed {
+  color: black;
+  font-size: @fs-xl;
+  cursor: pointer;
+}
+
+.flex-center(@gap: 16px) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: @gap;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.text-title {
+  font-size: @fs-xl;
+  color: #473BF0;
+  font-weight: @fw-semi-bold;
+}

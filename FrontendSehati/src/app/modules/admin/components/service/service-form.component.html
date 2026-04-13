@@ -1,0 +1,111 @@
+<div class="container-form">
+  <h3 nz-typography>Layanan</h3>
+  <form nz-form [formGroup]="serviceForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">Nama</nz-form-label>
+      <nz-form-control [nzErrorTip]="nameError">
+        <input nz-input formControlName="name" />
+        <ng-template #nameError let-control>
+          <ng-container *ngIf="control.errors.required">Nama diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired [nzLg]="12" [nzMd]="24" [nzSm]="24" nzLabelAlign="left" nzRequired nzFor="icon">
+        Upload Icon Layanan
+      </nz-form-label>
+      <nz-form-control>
+        <ng-container>
+          <nz-upload [nzAccept]="'.jpeg,.jpg,.png,.webp'" [nzFileType]="'image/jpeg,image/png,image/webp'"
+            [nzCustomRequest]="uploadServiceIcon" [nzShowUploadList]="false">
+            <button nz-button nzType="default" class="full-width-button">
+              <i nz-icon nzType="upload"></i>
+              Unggah File
+            </button>
+          </nz-upload>
+        </ng-container>
+        <div>
+          <a *ngIf="f.icon.value" (click)="downloadServiceIcon(f.icon.value)">
+            {{f.icon.value.name}}
+          </a>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="description">Deskripsi</nz-form-label>
+      <nz-form-control [nzErrorTip]="descriptionError">
+        <editor formControlName="description" apiKey="mbupb5zb3s9ozlgk07r8v8cwteq0un7to3v5w6lhhi7e4uz5" [init]="initEditor" />
+        <ng-template #descriptionError let-control>
+          <ng-container *ngIf="control.errors.required">Deskripsi diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="url">URL Layanan</nz-form-label>
+      <nz-form-control [nzErrorTip]="urlError">
+        <input nz-input formControlName="url" />
+        <ng-template #urlError let-control>
+          <ng-container *ngIf="control.errors.required">URL Layanan diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkTariffId">Satuan Kerja</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkSatuanKerjaId">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkSatuanKerjaId" nzPlaceHolder="Pilih Satuan Kerja"
+          (nzOnSearch)="onSearchSatuanKerja($event)">
+          <nz-option [nzValue]="item.id" [nzLabel]="item.name" *ngFor="let item of satuanKerjas"></nz-option>
+        </nz-select>
+        <ng-template #fkSatuanKerjaId let-control>
+          <ng-container *ngIf="control.errors.required">Satuan Kerja diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkTariffId">Kategori</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkServiceCategoryId">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkServiceCategoryId" nzPlaceHolder="Pilih Kategori"
+          (nzOnSearch)="onSearchServiceCategory($event)">
+          <nz-option [nzValue]="item.id" [nzLabel]="item.name" *ngFor="let item of serviceCategorys"></nz-option>
+        </nz-select>
+        <ng-template #fkServiceCategoryId let-control>
+          <ng-container *ngIf="control.errors.required">Kategori diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="isPublished">Status</nz-form-label>
+      <nz-form-control [nzErrorTip]="isPublishedError">
+        <nz-switch formControlName="isPublished"></nz-switch>
+        <ng-template #isPublishedError let-control>
+          <ng-container *ngIf="control.errors.required">Status diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="order">Urutan</nz-form-label>
+      <nz-form-control [nzErrorTip]="orderError">
+        <nz-input-number formControlName="order" id="order" [nzMin]="0"></nz-input-number>
+        <ng-template #orderError let-control>
+          <ng-container *ngIf="control.errors.required">Urutan Diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <div class="flex-hero-right">
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="default" (click)="back()">Batal</button>
+        <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting" (click)="onSubmit()">Simpan</button>
+      </nz-space>
+    </div>
+  </form>
+</div>

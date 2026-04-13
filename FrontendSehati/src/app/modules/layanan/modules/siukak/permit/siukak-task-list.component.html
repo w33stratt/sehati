@@ -1,0 +1,195 @@
+<div class="header-container">
+  <h5 nz-typography>{{ totalEntities }} SIUKAK</h5>
+</div>
+
+<app-siukak-list-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-siukak-list-filter>
+
+<nz-table #table nsAutoHeightTable="-70" [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger
+  [nzTotal]="totalEntities" [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1200px' }">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="60px"></th>
+      <th nzWidth="200px" nzColumnKey="number" [nzSortFn]="true">Nomor Permohonan</th>
+      <th nzColumnKey="fkCompanyId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="submissionDate">Waktu Permohonan</th>
+      <th nzWidth="200px" nzAlign="center" nzColumnKey="lastStatus">Status</th>
+      <th nzWidth="280px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td nzAlign="center" nzWidth="50px">
+        <div class="circle"
+          [class]="(entity.submissionDate | layananTaskColorTranslate: LayananType.Siukak)?.split(' ')[0]"></div>
+        <div>{{ (entity.submissionDate | layananTaskColorTranslate: LayananType.Siukak)?.split(' ').slice(1).join(' ')
+          }}</div>
+      </td>
+      <td>
+        <nz-tag nzColor="default" nz-tooltip [nzTooltipTitle]="entity.number">
+          {{ entity.number ? ".." + (entity.number | slice : -11) : "-" }}
+        </nz-tag>
+      </td>
+      <td>{{ entity.company.name }}</td>
+      <td>
+        {{ entity.submissionDate | date : "dd MMMM yyyy HH:mm" : "" : "id" }}
+      </td>
+      <td nzAlign="center">
+        <div class="status" [ngClass]="['status', entity.lastStatus | siukakStatusColor]"
+          (click)="showProgressTrackerStatusModal(entity)" [style.cursor]="'pointer'">
+          <span>{{ entity.lastStatus | translateSiukakStatus }}</span>
+        </div>
+      </td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          @if (task !== SiukakTask.PtsaApproval && task !== SiukakTask.NCUpload) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Preview" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="showPreviewModal(entity)">
+            <i nz-icon nzType="monitor" nzTheme="outline"></i>
+          </a>
+          }
+
+          @if (entity.lastStatus !== null) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Catatan" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="openNoteSidebar(entity.id)">
+            <i nz-icon nzType="message" nzTheme="outline"></i>
+          </button>
+          }
+          @if (entity.lastStatus === SiukakStatus.SignedByDirjen || (isEvaluator$ | async)) {
+          @if (documentMap.get(entity.id).get(SiukakDocumentType.SuratIjin); as document) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Surat Izin" nzTooltipPlacement="top"
+            nzShape="circle" nzType="default" (click)="downloadFile(document)" target="_blank">
+            <i nz-icon nzType="download" nzTheme="outline"></i>
+          </button>
+          }
+          }
+          @if (task === SiukakTask.AssignEvaluator) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Penugasan Auditor" nzTooltipPlacement="top"
+            nzShape="circle" [nzType]="entity.evaluators.length > 0 ? 'primary' : 'default'"
+            (click)="showAssignEvaluatorModal(entity)">
+            <i nz-icon nzType="team" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="entity.evaluators.length > 0 ? 'false' : 'true'">
+              </nz-badge>
+            </i>
+          </a>
+          } @if (task === SiukakTask.AssignAuditDate) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Tentukan Tanggal Peninjauan"
+            nzTooltipPlacement="top" nzShape="circle" [nzType]="entity.auditDate ? 'primary' : 'default'"
+            (click)="showAssignAuditDateModal(entity)">
+            <i nz-icon nzType="calendar" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="entity.auditDate ? 'false' : 'true'">
+              </nz-badge>
+            </i>
+          </button>
+          } @if (task === SiukakTask.EvaluatorVerification) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Formulir" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" nz-dropdown [nzDropdownMenu]="menuNavigationDistrict">
+            <i nz-icon nzType="form" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'" [nzShowDot]="
+                (entity.evaluators.length > 0 ? false : true) ||
+                !(
+                  entity.documents
+                  | hasDocumentTypes
+                    : SiukakDocumentType.DokumentasiPelaksanaanAudit
+                )
+              ">
+              </nz-badge>
+            </i>
+          </button>
+
+          <nz-dropdown-menu #menuNavigationDistrict="nzDropdownMenu" nzNoAnimation>
+            <ul nz-menu>
+              <li nz-menu-item (click)="showAuditorModal(entity)">
+                <nz-badge nzDot [nzShowDot]="entity.evaluators.length > 0 ? 'false' : 'true'">
+                  <i nz-icon nzType="team" nzTheme="outline"></i></nz-badge>
+                Pilih Tim Peninjauan Lapangan
+              </li>
+              <li nz-menu-item (click)="showConclusionModal(entity)">
+                <nz-badge nzDot [nzShowDot]="
+                    !(
+                      entity.documents
+                      | hasDocumentTypes
+                        : SiukakDocumentType.DokumentasiPelaksanaanAudit
+                    )
+                  ">
+                  <i nz-icon nzType="file-done" nzTheme="outline"></i></nz-badge>
+                Isi Dokumen Hasil Pemeriksaan/Audit
+              </li>
+            </ul>
+          </nz-dropdown-menu>
+          } @if (task === SiukakTask.AssignPermitNumber) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Tentukan Nomor Izin" nzTooltipPlacement="top"
+            nzShape="circle" [nzType]="entity.permitNumber ? 'primary' : 'default'"
+            (click)="showAssignPermitNumberModal(entity)">
+            <i nz-icon nzType="calendar" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'" [nzShowDot]="!entity.permitNumber">
+              </nz-badge>
+            </i>
+          </button>
+          }
+
+          @if (task === SiukakTask.NCUpload) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unggah NC" nzTooltipPlacement="top" nzShape="circle"
+            [nzType]="entity.documents | siukakDocumentChecker:SiukakDocumentType.DokumenPemenuhanNC"
+            (click)="showUploadNc(entity)">
+            <i nz-icon nzType="file" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="!(entity.documents | siukakDocumentChecker:SiukakDocumentType.DokumenPemenuhanNC)">
+              </nz-badge>
+            </i>
+          </button>
+          }
+
+          @if ((task === SiukakTask.PtsaApproval || task ===
+          SiukakTask.AssignEvaluator || task === SiukakTask.AssignAuditDate ||
+          task === SiukakTask.EvaluatorVerification || task ===
+          SiukakTask.AssignPermitNumber || task === SiukakTask.KasiApproval ||
+          SiukakTask.KasubditApproval || task === SiukakTask.DirekturApproval ||
+          task === SiukakTask.KabagHukumApproval || task ===
+          SiukakTask.AssignPermitNumber || task === SiukakTask.DirjenApproval) && task !== SiukakTask.NCUpload) {
+          <a *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Checklist" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" routerLink="../{{ entity.id }}/checklist">
+            <i nz-icon nzType="carry-out" nzTheme="outline"></i>
+          </a>
+          }
+
+          @if (task === SiukakTask.Finalize) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Tentukan Tanggal Peninjauan"
+            nzTooltipPlacement="top" nzShape="circle" [nzType]="entity.formNumber ? 'primary' : 'default'"
+            (click)="showInputFormNumberModal(entity)">
+            <i nz-icon nzType="field-number" nzTheme="outline">
+              <nz-badge nzDot [style]="'position: absolute; top: 6px; right: 4px;'"
+                [nzShowDot]="entity.auditDate ? 'false' : 'true'">
+              </nz-badge>
+            </i>
+          </button>
+          }
+
+          @if (task === SiukakTask.Finalize) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Finalisasi Ijin" nzTooltipPlacement="top"
+            nzShape="circle" nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+          } @else {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Kirim" nzTooltipPlacement="top" nzShape="circle"
+            nzType="primary" (click)="showApprovalModal(entity)">
+            <i nz-icon nzType="send" nzTheme="outline" [style]="'margin-left: 3px'"></i>
+          </button>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-drawer [nzVisible]="isSidebarVisible" [nzWidth]="400" (nzOnClose)="closeNoteSidebar()" [nzClosable]="false">
+  <app-note-view [id]="selectedEntityId" [getAllFn]="getAllNoteFn" [createFn]="createNoteFn"
+    *nzDrawerContent></app-note-view>
+</nz-drawer>

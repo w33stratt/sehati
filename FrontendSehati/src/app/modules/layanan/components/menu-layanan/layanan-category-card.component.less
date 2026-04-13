@@ -1,0 +1,150 @@
+@import "src/styles/variables.less";
+
+@colors: {
+	blue: #007bff;
+	green: #28a745;
+	purple: #6f42c1;
+	orange: #fd7e14;
+	magenta: #e83e8c;
+	cyan: #17a2b8;
+	yellow: #e8d639;
+};
+
+.flex-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-direction: column;
+
+	@media (min-width: 992px) {
+		justify-content: space-between;
+		align-items: center;
+		flex-direction: row;
+	}
+}
+
+
+@card-color: white;
+
+.card {
+	border-radius: @space-sm;
+	cursor: pointer;
+	background-color: @card-color;
+	transition: all 0.3s ease-in-out;
+	height: 100%;
+	.shadow();
+
+	&-header {
+		margin-bottom: @space-xs;
+	}
+
+	&-body {
+		margin-bottom: @space-xs;
+		&_title {
+			.heading-font( clamp(@fs-sm, 1.2vw, @fs-lg) , @fw-semi-bold, 0px);
+		}
+	}
+
+	&-action {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: inherit;
+		flex-direction: row;
+		gap: @space-xxs;
+		text-align: center;
+
+		@media (min-width: 992px) {
+			flex-direction: column;
+		}
+
+		&_btn {
+			width: 100%;
+			max-width: 24px;
+			height: 24px;
+			border-radius: 50%;
+
+			@media (min-width: 992px) {
+				max-width: 32px;
+				height: 32px;
+			}
+		}
+		&_text {
+			font-size: @fs-xs;
+		}
+	}
+
+	&:hover {
+		scale: 1.025;
+	}
+}
+  
+each(@colors, {
+.@{key}-color {
+	border: 1px solid fade(#000, 12%);
+
+	&:hover {
+		background-color: fade(@value, 6%);
+		}
+	}
+});
+
+each(@colors, {
+	.@{key}-bg-color {
+		.set-background-color(@value, 24%, 32%);
+
+		.@{key}-bg-btn-color {
+			.set-background-color(@value, 24%, 8%);
+		}
+		&:hover {
+			.@{key}-bg-btn-color {
+				background-color: fade(@value, 52%);
+			}	
+		}
+	}
+});
+
+.set-background-color(@color, @fade: 6%, @hover-fade: 24%) {
+	background-color: fade(@color, @fade);
+	transition: all 0.3s ease-in-out;
+  
+	&:hover {
+	  background-color: fade(@color, @hover-fade);
+	}
+}
+
+.col {
+	border-radius: 0 0 @space-sm @space-sm;
+	padding: @space-sm;
+	height: 100%;
+	&:nth-child(1) {
+		width: 100%;
+	}
+	&:nth-child(2) {
+		padding: @space-xs;
+		width: 100%;
+		height: 100%;
+
+		@media (min-width: 992px) {
+			border-radius: 0 @space-sm @space-sm 0;
+			padding: @space-sm;
+			display: block;
+			width: 25%;
+		}
+	}
+}
+
+.flex-center {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.h-100 {
+	height: 100%;
+}
+
+.no-a-style {
+	list-style: none;
+	color: inherit;
+}

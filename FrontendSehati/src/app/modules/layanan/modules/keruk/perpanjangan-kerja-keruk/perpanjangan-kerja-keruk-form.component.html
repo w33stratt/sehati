@@ -1,0 +1,463 @@
+<form nz-form [formGroup]="form" nzLayout="vertical">
+  <nz-card class="custom-card" nzTitle="Persetujuan Pekerjaan Pengerukan">
+    <app-kepelabuhanan-dredge-object-dropdown
+      [isDisabled]="detailData?.lastStatus !== null"
+      formControlName="dredgeObject"
+      placeholder="Pilih Persetujuan Pekerjaan Pengerukan"
+      (dataChange)="handleDredgeObjectChange($event)" />
+  </nz-card>
+
+  <nz-card nzTitle="Data Perusahaan" class="custom-card">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" [style]="'margin-bottom: 24px'">
+        <nz-descriptions
+          [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 1, sm: 1, xs: 1 }"
+          nzBordered
+          [style]="'margin-bottom: 24px'">
+          <nz-descriptions-item [nzSpan]="2" nzTitle="NIB">
+            {{ selectedCompany?.nib }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Status NIB">
+            {{ selectedCompany?.nibStatus }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Tanggal Terbit NIB">
+            {{ selectedCompany?.nibDate | date: 'dd MMMM yyyy' }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Tanggal Perubahan NIB">
+            {{ selectedCompany?.nibDate | date: 'dd MMMM yyyy' }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Nama Perseroan">
+            {{ selectedCompany?.name }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="NPWP Perseroan">
+            {{ selectedCompany?.npwp }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Jenis Perseroan">
+            {{ selectedCompany?.businessType }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="ID Daerah Perseroan">
+            {{ selectedCompany?.region?.id }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Status Badan Hukum">-</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Alamat">
+            {{ selectedCompany?.address }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="RT/RW">-</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Kelurahan">
+            {{ selectedCompany?.region | getRegionName: 4 }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Kode Pos">-</nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+      <div nz-col nzXs="24" nzSm="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="kbliId">Kode KBLI</nz-form-label>
+          <nz-form-control [nzErrorTip]="kbliIdError">
+            <input
+              nz-input
+              [class.ant-input-disabled]="!isEvaluator"
+              [readOnly]="!isEvaluator"
+              formControlName="kbliId"
+              type="text" />
+            <ng-template #kbliIdError let-control>
+              <ng-container *ngIf="control.errors.required">Kode KBLI diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="personInCharge">
+            Penanggung Jawab (Nama Jabatan)
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="personInChargeError">
+            <input nz-input formControlName="personInCharge" type="text" />
+            <ng-template #personInChargeError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Penanggung Jawab (Nama Jabatan) diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="businessType">
+            Bidang Usaha
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="businessTypeError">
+            <input
+              nz-input
+              formControlName="businessType"
+              type="text"
+              [class.ant-input-disabled]="!isEvaluator"
+              [readOnly]="!isEvaluator" />
+            <ng-template #businessTypeError let-control>
+              <ng-container *ngIf="control.errors.required">Bidang Usaha diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card nzTitle="Pengawasan Persetujuan Pekerjaan Pengerukan" class="custom-card">
+    <nz-form-item [style]="'display: block'">
+      <nz-form-label nzRequired nzFor="auditors">KSOP atau UPP dan Distrik Navigasi</nz-form-label>
+      <app-supervisor-list
+        [viewOnly]="!isEvaluator"
+        [data]="f.auditors.value"
+        (onChange)="onGetDataAuditors($event)"
+        [title]="'Pengawasan Persetujuan Pekerjaan Pengerukan'" />
+      <nz-alert
+        *ngIf="f.auditors.touched && f.auditors.errors?.required"
+        nzType="error"
+        [nzMessage]="missingAuditorMessage"
+        nzShowIcon>
+        <ng-template #missingAuditorMessage>
+          Harap lengkapi KSOP atau UPP dan Distrik Navigasi
+        </ng-template>
+      </nz-alert>
+    </nz-form-item>
+  </nz-card>
+
+  <nz-card nzTitle="Pelaksana Kegiatan" class="custom-card">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="activityDocNumber">
+            SK Izin Usaha Pengerukan dan Reklamasi
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="activityDocNumberError">
+            <input nz-input formControlName="activityDocNumber" type="text" />
+            <ng-template #activityDocNumberError let-control>
+              <ng-container *ngIf="control.errors.required">
+                SK Izin Usaha Pengerukan dan Reklamasi diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="activityDocDate">
+            Tanggal SK
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="activityDocDateError">
+            <nz-date-picker
+              formControlName="activityDocDate"
+              id="activityDocDate"
+              [nzFormat]="'dd/MM/yyyy'"
+              [style]="'width: 100%'" />
+            <ng-template #activityDocDateError let-control>
+              <ng-container *ngIf="control.errors.required">Tanggal SK diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="activityIssuer">
+            Nama Perusahaan
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="activityIssuerError">
+            <input nz-input formControlName="activityIssuer" type="text" />
+            <ng-template #activityIssuerError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Nama Perusahaan diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card nzTitle="Informasi Keruk" class="custom-card">
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="portType">
+            Status Kepelabuhanan
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="portTypeError">
+            <nz-select
+              [nzDisabled]="!isEvaluator"
+              formControlName="portType"
+              nzPlaceHolder="Pilih Tipe Layanan">
+              <nz-option [nzValue]="DredgingPortType.Tersus" nzLabel="Terminal Khusus (TERSUS)" />
+              <nz-option
+                [nzValue]="DredgingPortType.Tuks"
+                nzLabel="Terminal Untuk Kepentingan Sendiri (TUKS)" />
+              <nz-option
+                [nzValue]="DredgingPortType.InstansiPemerintah"
+                nzLabel="Instansi Pemerintah" />
+              <nz-option
+                [nzValue]="DredgingPortType.BadanUsahaPelabuhan"
+                nzLabel="Badan Usaha Pelabuhan (BUP)" />
+              <nz-option
+                [nzValue]="DredgingPortType.PemegangIzinUsahaPertambangan"
+                nzLabel="Pemegang Izin Usaha Pertambangan" />
+            </nz-select>
+            <ng-template #portTypeError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Status Kepelabuhanan diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="permitType">
+            Jenis Izin
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="permitTypeError">
+            <nz-select
+              [nzDisabled]="!isEvaluator"
+              formControlName="permitType"
+              nzPlaceHolder="Pilih Tipe Layanan">
+              <nz-option [nzValue]="DredgingPermitType.IzinKomersial" nzLabel="Izin Komersial" />
+              <nz-option
+                [nzValue]="DredgingPermitType.IzinOperasional"
+                nzLabel="Izin Operasional" />
+              <nz-option
+                [nzValue]="DredgingPermitType.IzinPembangunan"
+                nzLabel="Izin Pembangunan" />
+            </nz-select>
+            <ng-template #permitTypeError let-control>
+              <ng-container *ngIf="control.errors.required">Jenis Izin diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="dumpingLocationType">
+            Jenis Lokasi Dumping
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="dumpingLocationTypeError">
+            <nz-select
+              [nzDisabled]="!isEvaluator"
+              formControlName="dumpingLocationType"
+              nzPlaceHolder="Pilih Tipe Layanan">
+              <nz-option [nzValue]="DumpingLocationType.Darat" nzLabel="Darat" />
+              <nz-option [nzValue]="DumpingLocationType.Laut" nzLabel="Laut" />
+              <nz-option [nzValue]="DumpingLocationType.LautDanDarat" nzLabel="Laut dan Darat" />
+            </nz-select>
+            <ng-template #dumpingLocationTypeError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Jenis Lokasi Dumping diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-card>
+
+  <nz-card [nzTitle]="cardActivityTitle" class="custom-card">
+    <ng-template #cardActivityTitle>
+      <span>
+        <span [style]="'color: #ff4d4f'">*</span>
+        Pekerjaan Pengerukan
+      </span>
+    </ng-template>
+    <app-kepelabuhanan-dredge-activity-list
+      [actions]="isEvaluator ? ['add', 'delete', 'edit'] : ['edit']"
+      [data]="f.activities.value"
+      (onChange)="onChangeActivities($event)"
+      title="Pekerjaan Pengerukan"
+      [isApplicant]="!isEvaluator"
+      [isExtension]="true" />
+    <nz-alert
+      *ngIf="f.activities.touched && f.activities.errors?.required"
+      nzType="error"
+      [nzMessage]="missingActivityMessage"
+      nzShowIcon>
+      <ng-template #missingActivityMessage>Harap lengkapi Pekerjaan Pengerukan</ng-template>
+    </nz-alert>
+  </nz-card>
+
+  <nz-card nzTitle="Informasi Lokasi Keruk" class="custom-card">
+    <app-location-form [viewOnly]="!isEvaluator" formControlName="regions" />
+    <div nz-col nzSpan="24">
+      <nz-form-item [style]="'display: block'">
+        <nz-form-label nzRequired nzFor="locations">
+          Titik Koordinat Lokasi Pengerukan dan Pembuangan Material hasil Pengerukan (Dumping Area)
+        </nz-form-label>
+        <app-kepelabuhanan-dredge-location-list
+          [viewOnly]="!isEvaluator"
+          [data]="f.locations.value"
+          (onChange)="onChangeLocations($event)"
+          title="Titik Koordinat Lokasi Pengerukan dan Pembuangan Material hasil Pengerukan (Dumping Area)" />
+        <nz-alert
+          *ngIf="
+            f.locations.touched && (f.locations.errors?.required || f.locations.errors?.minLength)
+          "
+          nzType="error"
+          [nzMessage]="missingLocationMessage"
+          nzShowIcon>
+          <ng-template #missingLocationMessage>
+            Harap lengkapi Titik Koordinat Lokasi Pengerukan dan Pembuangan Material hasil
+            Pengerukan (Dumping Area)
+          </ng-template>
+        </nz-alert>
+      </nz-form-item>
+    </div>
+    <div nz-col nzSpan="24">
+      <nz-form-item [style]="'display: block'">
+        <nz-form-label nzRequired nzFor="equipments">Peralatan Keruk yang Digunakan</nz-form-label>
+        <app-kepelabuhanan-dredge-tool-list
+          [actions]="['add', 'delete', 'edit']"
+          [data]="f.equipments.value"
+          (onChange)="onChangeEquipments($event)"
+          title="Peralatan Keruk yang Digunakan" />
+        <nz-alert
+          *ngIf="f.equipments.touched && f.equipments.errors?.required"
+          nzType="error"
+          [nzMessage]="missingEquipmentMessage"
+          nzShowIcon>
+          <ng-template #missingEquipmentMessage>
+            Harap lengkapi Peralatan Keruk yang Digunakan
+          </ng-template>
+        </nz-alert>
+      </nz-form-item>
+    </div>
+  </nz-card>
+
+  <nz-card class="custom-card">
+    <h5 nz-typography>
+      Peta laut yang menggambarkan lokasi kegiatan kerja keruk dan Lokasi Pembuangan Material Hasil
+      Pengerukan (Dumping Area) yang telah mendapatkan persetujuan dari Penyelenggara Pelabuhan yang
+      dilengkapi dengan titik koordinat geografis
+    </h5>
+    <div nz-row [nzGutter]="24">
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="nauticalChartNumber">
+            Nomor Peta Laut
+          </nz-form-label>
+          <nz-form-control [nzErrorTip]="nauticalChartNumberError">
+            <input nz-input formControlName="nauticalChartNumber" type="text" />
+            <ng-template #nauticalChartNumberError let-control>
+              <ng-container *ngIf="control.errors.required">
+                Nomor Peta Laut diperlukan
+              </ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-card>
+
+  @if (!isEvaluator) {
+    <nz-card nzTitle="Dokumen Surat Permohonan" class="custom-card">
+      <ng-container>
+        <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+          @for (config of documentConfigs.documentsSuratPermohonan; track config.id) {
+            <nz-form-item class="flex-item">
+              <nz-form-control>
+                <app-document-upload
+                  [model]="config"
+                  (documentUpload)="onDocumentUpload($event, config, 'documentsSuratPermohonan')"
+                  (documentUploadRemove)="
+                    onDocumentUploadRemove($event, 'documentsSuratPermohonan')
+                  "></app-document-upload>
+              </nz-form-control>
+            </nz-form-item>
+          }
+        </div>
+        <nz-alert
+          *ngIf="f.documentsSuratPermohonan.touched && f.documentsSuratPermohonan.errors?.missing"
+          nzType="error"
+          nzMessage="Harap lengkapi dokumen"
+          [nzDescription]="descTemplate"
+          nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documentsSuratPermohonan.errors.missing.types">
+              {{ type | getDocumentTitle: documentConfigs.documentsSuratPermohonan }}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </ng-container>
+    </nz-card>
+
+    <nz-card nzTitle="Dokumen Persyaratan Administrasi" class="custom-card">
+      <ng-container>
+        <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+          @for (config of documentConfigs.documentsPersyaratanAdministrasi; track config.id) {
+            <nz-form-item class="flex-item">
+              <nz-form-control>
+                <app-document-upload
+                  [model]="config"
+                  (documentUpload)="
+                    onDocumentUpload($event, config, 'documentsPersyaratanAdministrasi')
+                  "
+                  (documentUploadRemove)="
+                    onDocumentUploadRemove($event, 'documentsPersyaratanAdministrasi')
+                  "></app-document-upload>
+              </nz-form-control>
+            </nz-form-item>
+          }
+        </div>
+        <nz-alert
+          *ngIf="
+            f.documentsPersyaratanAdministrasi.touched &&
+            f.documentsPersyaratanAdministrasi.errors?.missing
+          "
+          nzType="error"
+          nzMessage="Harap lengkapi dokumen"
+          [nzDescription]="descTemplate"
+          nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documentsPersyaratanAdministrasi.errors.missing.types">
+              {{ type | getDocumentTitle: documentConfigs.documentsPersyaratanAdministrasi }}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </ng-container>
+    </nz-card>
+
+    <nz-card nzTitle="Dokumen Persyaratan" class="custom-card">
+      <ng-container>
+        <div nz-flex [nzGap]="16" [nzWrap]="'wrap'" [nzJustify]="'space-between'">
+          @for (config of documentConfigs.documentsPersyaratan; track config.id) {
+            <nz-form-item class="flex-item">
+              <nz-form-control>
+                <app-document-upload
+                  [model]="config"
+                  (documentUpload)="onDocumentUpload($event, config, 'documentsPersyaratan')"
+                  (documentUploadRemove)="
+                    onDocumentUploadRemove($event, 'documentsPersyaratan')
+                  "></app-document-upload>
+              </nz-form-control>
+            </nz-form-item>
+          }
+        </div>
+        <nz-alert
+          *ngIf="f.documentsPersyaratan.touched && f.documentsPersyaratan.errors?.missing"
+          nzType="error"
+          nzMessage="Harap lengkapi dokumen"
+          [nzDescription]="descTemplate"
+          nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documentsPersyaratan.errors.missing.types">
+              {{ type | getDocumentTitle: documentConfigs.documentsPersyaratan }}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </ng-container>
+    </nz-card>
+  }
+
+  @if (isEvaluator) {
+    <app-perpanjangan-kerja-keruk-view-documents [data]="detailData" />
+  }
+
+  <nz-divider></nz-divider>
+  <app-submit-button
+    [isSubmitting]="isSubmitting"
+    (backClicked)="back()"
+    (submitClicked)="onSubmit()" />
+</form>

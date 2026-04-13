@@ -1,0 +1,32 @@
+<form nz-form [formGroup]="conclusionForm" nzLayout="vertical">
+  @for(config of documentConfigs; track config.title) {
+  <nz-form-item class="flex-item">
+    <nz-form-control>
+      <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"
+        (documentUploadRemove)="onDocumentUploadRemove($event)"></app-document-upload>
+    </nz-form-control>
+  </nz-form-item>
+  }
+  <nz-alert *ngIf="(f.documents.touched && f.documents.errors?.required)" nzType="error"
+    [nzMessage]="'Dokumen diperlukan'" nzShowIcon>
+  </nz-alert>
+
+  <nz-form-item>
+    <nz-form-control>
+      <app-string-data-list [data]="f.conclusions.value" [title]="'Hasil Peninjauan'" [isRequired]="false"
+        (dataChange)="onConclusionsChange($event)"></app-string-data-list>
+      <nz-alert *ngIf="f.conclusions.touched && f.conclusions.errors?.minLength" nzType="error"
+        nzMessage="Hasil Peninjauan diperlukan" nzShowIcon>
+      </nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-divider></nz-divider>
+
+  <div class="flex-hero-right">
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="default" (click)="onCancel()">Batal</button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="onSubmit()">Simpan</button>
+    </nz-space>
+  </div>
+</form>

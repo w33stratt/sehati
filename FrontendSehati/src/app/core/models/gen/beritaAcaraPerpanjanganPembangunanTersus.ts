@@ -1,0 +1,45 @@
+﻿import { BeritaAcaraPerpanjanganPembangunanTersusStatus } from './beritaAcaraPerpanjanganPembangunanTersusStatus';
+import { Company } from './company';
+import { Tersus } from './tersus';
+import { BeritaAcaraPerpanjanganPembangunanTersusDocument } from './beritaAcaraPerpanjanganPembangunanTersusDocument';
+import { BeritaAcaraPerpanjanganPembangunanTersusTransaction } from './beritaAcaraPerpanjanganPembangunanTersusTransaction';
+import { BeritaAcaraPerpanjanganPembangunanTersusAuditor } from './beritaAcaraPerpanjanganPembangunanTersusAuditor';
+import { BeritaAcaraPerpanjanganPembangunanTersusNote } from './beritaAcaraPerpanjanganPembangunanTersusNote';
+import { BeritaAcaraPerpanjanganPembangunanTersusEsignLog } from './beritaAcaraPerpanjanganPembangunanTersusEsignLog';
+import { BeritaAcaraPerpanjanganPembangunanTersusChecklist } from './beritaAcaraPerpanjanganPembangunanTersusChecklist';
+import { PerpanjanganPembangunanTersus } from './perpanjanganPembangunanTersus';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPerpanjanganPembangunanTersus extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPerpanjanganPembangunanTersusStatus;
+    companyRepresentatives?: string[];
+    lateReason?: string;
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    portAuthorityConclusions?: string[];
+    navigationDistrictConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tersus?: Tersus;
+    fkTersusId?: number | null;
+    sourceTersus?: Tersus;
+    fkSourceTersusId?: number | null;
+    documents?: BeritaAcaraPerpanjanganPembangunanTersusDocument[];
+    transactions?: BeritaAcaraPerpanjanganPembangunanTersusTransaction[];
+    auditors?: BeritaAcaraPerpanjanganPembangunanTersusAuditor[];
+    notes?: BeritaAcaraPerpanjanganPembangunanTersusNote[];
+    esignLogs?: BeritaAcaraPerpanjanganPembangunanTersusEsignLog[];
+    checklists?: BeritaAcaraPerpanjanganPembangunanTersusChecklist[];
+    perpanjanganPembangunanTersuses?: PerpanjanganPembangunanTersus[];
+}

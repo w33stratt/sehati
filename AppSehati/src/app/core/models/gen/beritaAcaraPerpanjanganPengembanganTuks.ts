@@ -1,0 +1,45 @@
+﻿import { BeritaAcaraPerpanjanganPengembanganTuksStatus } from './beritaAcaraPerpanjanganPengembanganTuksStatus';
+import { Company } from './company';
+import { Tuks } from './tuks';
+import { BeritaAcaraPerpanjanganPengembanganTuksDocument } from './beritaAcaraPerpanjanganPengembanganTuksDocument';
+import { BeritaAcaraPerpanjanganPengembanganTuksTransaction } from './beritaAcaraPerpanjanganPengembanganTuksTransaction';
+import { BeritaAcaraPerpanjanganPengembanganTuksAuditor } from './beritaAcaraPerpanjanganPengembanganTuksAuditor';
+import { BeritaAcaraPerpanjanganPengembanganTuksNote } from './beritaAcaraPerpanjanganPengembanganTuksNote';
+import { BeritaAcaraPerpanjanganPengembanganTuksEsignLog } from './beritaAcaraPerpanjanganPengembanganTuksEsignLog';
+import { BeritaAcaraPerpanjanganPengembanganTuksChecklist } from './beritaAcaraPerpanjanganPengembanganTuksChecklist';
+import { PerpanjanganPengembanganTuks } from './perpanjanganPengembanganTuks';
+import { BaseEntity } from './baseEntity';
+
+export interface BeritaAcaraPerpanjanganPengembanganTuks extends BaseEntity<number> { 
+    key?: string;
+    number?: string;
+    permitNumber?: string;
+    permitDate?: Date | null;
+    revision?: number;
+    submissionDate?: Date | null;
+    auditPlanDate?: Date;
+    auditDate?: Date | null;
+    lastStatus?: BeritaAcaraPerpanjanganPengembanganTuksStatus;
+    companyRepresentatives?: string[];
+    processInstanceKey?: number | null;
+    processInstanceVersion?: number | null;
+    taskId?: string;
+    portAuthorityConclusions?: string[];
+    navigationDistrictConclusions?: string[];
+    company?: Company;
+    fkCompanyId?: string;
+    owner?: Company;
+    fkOwnerId?: string;
+    tuks?: Tuks;
+    fkTuksId?: number | null;
+    sourceTuks?: Tuks;
+    fkSourceTuksId?: number | null;
+    lateReason?: string;
+    documents?: BeritaAcaraPerpanjanganPengembanganTuksDocument[];
+    transactions?: BeritaAcaraPerpanjanganPengembanganTuksTransaction[];
+    auditors?: BeritaAcaraPerpanjanganPengembanganTuksAuditor[];
+    notes?: BeritaAcaraPerpanjanganPengembanganTuksNote[];
+    esignLogs?: BeritaAcaraPerpanjanganPengembanganTuksEsignLog[];
+    checklists?: BeritaAcaraPerpanjanganPengembanganTuksChecklist[];
+    perpanjanganPengembanganTukses?: PerpanjanganPengembanganTuks[];
+}

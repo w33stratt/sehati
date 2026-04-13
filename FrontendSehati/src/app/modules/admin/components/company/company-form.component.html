@@ -1,0 +1,134 @@
+<div class="container-form">
+  <h3 nz-typography>Informasi Perusahaan</h3>
+  <form nz-form [formGroup]="companyForm" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="name">Nama</nz-form-label>
+      <nz-form-control [nzErrorTip]="nameError">
+        <input type="text" nz-input formControlName="name" />
+        <ng-template #nameError let-control>
+          <ng-container *ngIf="control.errors.required">Nama diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="businessType">Jenis Perseroan</nz-form-label>
+          <nz-form-control [nzErrorTip]="businessTypeError">
+            <nz-select formControlName="businessType" nzPlaceHolder="Pilih Tipe Perusahaan">
+              <nz-option [nzValue]="BusinessType.PerusahaanTerbatas" nzLabel="Perusahaan Terbatas (PT)"></nz-option>
+              <nz-option [nzValue]="BusinessType.PerseroanKomanditer" nzLabel="Perseroan Komanditer (CV)"></nz-option>
+              <nz-option [nzValue]="BusinessType.BadanUsahaPemerintah" nzLabel="Badan Usaha Pemerintah"></nz-option>
+              <nz-option [nzValue]="BusinessType.Firma" nzLabel="Firma (Fa)"></nz-option>
+              <nz-option [nzValue]="BusinessType.PersekutuanPerdata" nzLabel="Persekutuan Perdata"></nz-option>
+              <nz-option [nzValue]="BusinessType.Koperasi" nzLabel="Koperasi"></nz-option>
+              <nz-option [nzValue]="BusinessType.Yayasan" nzLabel="Yayasan"></nz-option>
+              <nz-option [nzValue]="BusinessType.BentukUsahaTetap" nzLabel="Bentuk Usaha Tetap (BUT)"></nz-option>
+              <nz-option [nzValue]="BusinessType.Perseorangan" nzLabel="Perseorangan"></nz-option>
+              <nz-option [nzValue]="BusinessType.BadanLayananUmum" nzLabel="Badan Layanan Umum (BLU)"></nz-option>
+              <nz-option [nzValue]="BusinessType.BadanHukumSelainPtYayasanDanKoperasi"
+                nzLabel=" Badan Hukum (selain PT,Yayasan dan Koperasi)"></nz-option>
+            </nz-select>
+            <ng-template #businessTypeError let-control>
+              <ng-container *ngIf="control.errors.required">Tipe perusahaan diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="npwp">NPWP</nz-form-label>
+          <nz-form-control [nzErrorTip]="npwpError">
+            <input type="text" nz-input formControlName="npwp" />
+            <ng-template #npwpError let-control>
+              <ng-container *ngIf="control.errors.required">NPWP diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+    
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="nib">NIB</nz-form-label>
+      <nz-form-control [nzErrorTip]="nibError">
+        <input type="text" nz-input formControlName="nib" />
+        <ng-template #nibError let-control>
+          <ng-container *ngIf="control.errors.required">NIB diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="nibStatus">Status NIB</nz-form-label>
+          <nz-form-control [nzErrorTip]="nibStatusError">
+            <nz-select formControlName="nibStatus" nzPlaceHolder="Pilih Status NIB">
+              <nz-option [nzValue]="NibStatus.Aktif" nzLabel="Aktif"></nz-option>
+              <nz-option [nzValue]="NibStatus.BelumAktif" nzLabel="Belum Aktif"></nz-option>
+              <nz-option [nzValue]="NibStatus.DiizinkanUsaha" nzLabel="Diizinkan Usaha"></nz-option>
+              <nz-option [nzValue]="NibStatus.DiizinkanBeroperasi" nzLabel="Diizinkan Beroperasi"></nz-option>
+              <nz-option [nzValue]="NibStatus.Dibekukan" nzLabel="Dibekukan"></nz-option>
+              <nz-option [nzValue]="NibStatus.Dicabut" nzLabel="Dicabut"></nz-option>
+            </nz-select>
+            <ng-template #nibStatusError let-control>
+              <ng-container *ngIf="control.errors.required">Status NIB diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+        <nz-form-item>
+          <nz-form-label nzLabelAlign="left" nzRequired nzFor="nibDate">Tanggal NIB</nz-form-label>
+          <nz-form-control [nzErrorTip]="nibDateError">
+            <nz-date-picker formControlName="nibDate" [style]="'width: 100%;'"></nz-date-picker>
+            <ng-template #nibDateError let-control>
+              <ng-container *ngIf="control.errors.required">Tanggal NIB diperlukan</ng-container>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <nz-form-item>
+      <nz-form-label nzLabelAlign="left" nzRequired nzFor="address">Alamat</nz-form-label>
+      <nz-form-control [nzErrorTip]="addressError">
+        <textarea rows="3" nz-input formControlName="address"></textarea>
+        <ng-template #addressError let-control>
+          <ng-container *ngIf="control.errors.required">Alamat diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="fkRegionId">Daerah</nz-form-label>
+      <nz-form-control [nzErrorTip]="fkRegionIdError">
+        <nz-select nzShowSearch nzServerSearch formControlName="fkRegionId" nzPlaceHolder="Pilih Daerah Perusahaan"
+          (nzOnSearch)="onSearchRegion($event)">
+          <nz-option [nzValue]="region.id"
+            [nzLabel]="region.name + ' - ' + region.parent.name + ' - ' + region.parent.parent.name + ' - ' + region.parent.parent.parent.name"
+            *ngFor="let region of regions">
+          </nz-option>
+        </nz-select>
+        <ng-template #fkRegionIdError let-control>
+          <ng-container *ngIf="control.errors.required">Daerah diperlukan</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-divider></nz-divider>
+
+    <nz-form-item>
+      <nz-form-control>
+        <div class="flex-hero-right">
+          <nz-space>
+            <button *nzSpaceItem nz-button nzType="default" (click)="back()">Kembali</button>
+            <button *nzSpaceItem nz-button nzType="primary" [disabled]="isSubmitting"
+              (click)="onSubmit()">Simpan</button>
+          </nz-space>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

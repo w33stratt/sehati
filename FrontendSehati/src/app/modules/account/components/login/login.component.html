@@ -1,0 +1,81 @@
+<div class="bg">
+  <div class="container">
+    <div class="login">
+      <form nz-form class="login-form" [formGroup]="loginForm">
+        <div class="logo d-flex justify-content-center">
+          <img src="/assets/images/logo-kemenhub.webp" alt="logo">
+        </div>
+
+        <div class="title">
+          <h3 nz-typography>Sehati</h3>
+          <p nz-typography>Silahkan Login untuk melanjutkan.</p>
+        </div>
+        <div class="login-title">
+          <h4 nz-typography>Login</h4>
+        </div>
+
+        <div class="mb-1" *ngIf="message">
+          <nz-alert nzType="error" [nzMessage]="message" nzShowIcon></nz-alert>
+        </div>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="user">
+              <input
+                nz-input
+                placeholder="Email"
+                type="text"
+                formControlName="userName"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="lock" [nzSuffix]="suffixTemplate">
+              <input
+                nz-input
+                placeholder="Kata Sandi"
+                [type]="passwordVisible ? 'text' : 'password'"
+                formControlName="password"
+              />
+            </nz-input-group>
+            <ng-template #suffixTemplate>
+              <span
+                nz-icon
+                [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                (click)="passwordVisible = !passwordVisible"
+              ></span>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+
+        <div class="feature">
+          <label nz-checkbox>
+            <span>Ingat saya</span>
+          </label>
+          <a
+            class="forget-password"
+            nzType="link"
+            routerLink="/account/forget-password"
+            >Lupa Kata sandi</a
+          >
+        </div>
+
+        <button
+          nz-button
+          class="login-form-button login-form-margin"
+          [nzType]="'primary'"
+          nzBlock
+          (click)="login()"
+          [disabled]="isSubmitting"
+        >
+          Login
+        </button>
+        <nz-divider></nz-divider>
+        <a nz-button nzType="link" nzBlock routerLink="/">Beranda</a>
+      </form>
+    </div>
+  </div>
+</div>

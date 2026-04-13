@@ -1,0 +1,12 @@
+<nz-select
+  [nzDisabled]="disabled"
+  [(ngModel)]="data"
+  (ngModelChange)="onChangeData($event)"
+  nzShowSearch
+  nzServerSearch
+  nzAllowClear
+  nzPlaceHolder="Cari Data Kapal"
+  (nzOnSearch)="onSearchVessel($event)"
+  [style]="'width: 100%'">
+  <nz-option *ngFor="let vessel of vessels" [nzValue]="vessel" [nzLabel]="getShipLabel(vessel)" />
+</nz-select>

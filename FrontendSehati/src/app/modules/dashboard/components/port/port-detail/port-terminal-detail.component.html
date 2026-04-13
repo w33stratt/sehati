@@ -1,0 +1,239 @@
+<div class="card mb-1">
+  <div class="card-header">
+    <h4 nz-typography>Data Terminal</h4>
+  </div>
+  <div class="card-body grid-container">
+    <div class="list">
+      <div class="list-title">Nama Terminal</div>
+      <div class="list-value">{{ terminal?.name || "N/A" }}</div>
+    </div>
+    <div class="list">
+      <div class="list-title">Tipe</div>
+      <div class="list-value">{{ terminal?.type || "N/A" }}</div>
+    </div>
+    <div class="list">
+      <div class="list-title">Luas Kolam (m²)</div>
+      <div class="list-value">{{ terminal?.poolArea || "N/A" }}</div>
+    </div>
+    <div class="list">
+      <div class="list-title">Kedalaman Kolam (m LWS)</div>
+      <div class="list-value">{{ terminal?.poolDepth || "N/A" }}</div>
+    </div>
+  </div>
+</div>
+
+<div nz-row [nzGutter]="[16, 16]" nzAlign="top">
+  <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header_title">
+          <h4 nz-typography>Dermaga</h4>
+        </div>
+        <div class="card-header_subtitle flex-start">
+          <div class="small-statistic">
+            <div class="small-statistic_title">Dermaga:</div>
+            <div class="small-statistic_value">
+              {{dockTable.data?.length || 0}}
+            </div>
+          </div>
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Panjang Niaga:</div>
+            <div class="small-statistic_value">
+              {{ totalNonTradeDockLength | number : null : "id" }} m
+            </div>
+          </div>
+          <div class="small-statistic">
+            <div class="small-statistic_title">Total Panjang Non Niaga:</div>
+            <div class="small-statistic_value">
+              {{ totalTradeDockLength | number : null : "id" }} m
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <nz-table #dockTable [nzData]="filteredDocks" nzShowPagination="true" nzSize="small"
+          [nzScroll]="{ x: '750px', y: '350px' }" nzBordered>
+          <thead>
+            <tr>
+              <th nzWidth="150px">Nama</th>
+              <th>Panjang (m)</th>
+              <th>Luas (m2)</th>
+              <th>Kedalaman (m LWS)</th>
+              <th>Lantai</th>
+              <th>Pondasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (dock of dockTable.data; track dock.id) {
+            <tr>
+              <td>{{ dock.name }}</td>
+              <td>{{ dock.length }}</td>
+              <td>{{ dock.area }}</td>
+              <td>{{ dock.depth }}</td>
+              <td>{{ dock.floor }}</td>
+              <td>{{ dock.construction }}</td>
+            </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+
+  <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+    <div class="card">
+      <div class="card-header_title">
+        <h4 nz-typography>Gudang</h4>
+      </div>
+      <div class="card-header_subtitle flex-start">
+        <div class="small-statistic">
+          <div class="small-statistic_title">Gudang:</div>
+          <div class="small-statistic_value">
+            {{shedTable.data?.length || 0}}
+          </div>
+        </div>
+        <div class="small-statistic">
+          <div class="small-statistic_title">Total Luas:</div>
+          <div class="small-statistic_value">
+            {{ totalShedArea | number : null : "id" }} m
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <nz-table #shedTable [nzData]="filteredSheds" nzShowPagination="true" nzSize="small"
+          [nzScroll]="{ y: '380px' }" nzBordered>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Luas (m2)</th>
+              <th>Panjang</th>
+              <th>Lebar</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (shed of shedTable.data; track shed.id) {
+            <tr>
+              <td>{{ shed.name }}</td>
+              <td>{{ shed.area }}</td>
+              <td>{{ shed.length }}</td>
+              <td>{{ shed.width }}</td>
+            </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+
+  <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+    <div class="card">
+      <div class="card-header-title">
+        <h4 nz-typography>Lapangan Penumpukan</h4>
+      </div>
+      <div class="card-header_subtitle flex-start">
+        <div class="small-statistic">
+          <div class="small-statistic_title">Lapangan Penumpukan:</div>
+          <div class="small-statistic_value">
+            {{yardTable.data?.length || 0}}
+          </div>
+        </div>
+        <div class="small-statistic">
+          <div class="small-statistic_title">Total Luas:</div>
+          <div class="small-statistic_value">
+            {{ totalYardArea | number : null : "id" }} m2
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <nz-table #yardTable [nzData]="filteredYards" nzShowPagination="true" nzSize="small"
+          [nzScroll]="{ y: '350px' }" nzBordered>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Tipe</th>
+              <th>Luas (m2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (yard of yardTable.data; track yard.id) {
+            <tr>
+              <td>{{ yard.name }}</td>
+              <td>{{ yard.type }}</td>
+              <td>{{ yard.area }}</td>
+            </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+
+  <div nz-col class="gutter-row" nzXs="24" nzSm="24" nzMd="24" nzLg="12" nzXl="12">
+    <div class="card">
+      <div class="card-header_title">
+        <h4 nz-typography>Alat Penunjang</h4>
+      </div>
+      <div class="card-header_subtitle flex-start">
+        <div class="small-statistic">
+          <div class="small-statistic_title">Alat Penunjang:</div>
+          <div class="small-statistic_value">
+            {{equipmentTable.data?.length || 0}}
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <nz-table #equipmentTable [nzData]="filteredEquipments" nzShowPagination="true" nzSize="small"
+          [nzScroll]="{ y: '380px' }" nzBordered>
+          <thead>
+            <tr>
+              <th>Jenis</th>
+              <th>Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (equipment of equipmentTable.data; track equipment.id) {
+            <tr>
+              <td>{{ equipment.name }}</td>
+              <td>{{ equipment.unit }}</td>
+            </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TO DO KINERJA APAKAH DI PAKAI -->
+<!-- <div class="kinerja">
+    <div class="small-card-container">
+      <div class="rounded-card">
+        <div class="section-title">
+          <h4 nz-typography>Kinerja</h4>
+        </div>
+
+        <div class="section-content">
+          @for (data of kinerjaData; track data) {
+          <div class="list-item">
+            <div class="container-content_title">{{data.title}}</div>
+            <ng-container *ngIf="!data.value; else valueTemplate">
+              <div class="container-content_description" [style]="'width: 180px;'">
+                <nz-progress nzSize="small" [nzPercent]="99.9" [nzStrokeColor]="{
+                                                  '0%': '#FF0000',
+                                                  '25%': '#FF7F00',
+                                                  '50%': '#FFFF00',
+                                                  '75%': '#7FFF00',
+                                                  '100%': '#00FF00'
+                                              }"></nz-progress>
+              </div>
+            </ng-container>
+            <ng-template #valueTemplate>
+              <div class="container-content_description">{{data.value}}</div>
+            </ng-template>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div> -->

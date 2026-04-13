@@ -1,0 +1,145 @@
+@import "src/styles/variables.less";
+
+.footer {
+    background-color: #0C123C;
+    padding: 150px 0 75px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ornament {
+    background-image:
+        url('/assets/images/component-ornament/Ornament-surf.webp'),
+        url('/assets/images/component-ornament/Ornament-surf.webp');
+    background-repeat: no-repeat, no-repeat;
+    background-position: 0% 20%, 100% 80%;
+}
+
+.row {
+    width: 100%;
+    margin: auto;
+}
+
+.logo-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: @space-xxxxxl;
+    text-align: center;
+
+    img {
+        max-width: 100%;
+        margin-bottom: @space-md;
+    }
+}
+
+.nonlink-text {
+    .heading-font(@fs-lg, @fw-bold, 4px);
+    color: @white;
+    text-align: center;
+}
+
+.non-text {
+    .heading-font(@fs-md, @fw-medium, 0px);
+    color: @white;
+    margin-bottom: 32px;
+}
+
+.content-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: @space-xl;
+    margin-bottom: 72px;
+    width: 100%;
+    
+    &_item {
+        &_header {
+            .heading-font(@fs-xl, @fw-semi-bold, 12px);
+            color: @primary-300;
+        }
+    }
+    
+    
+    @media (min-width: 768px) {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: @space-xxl;
+    }
+
+    @media (min-width: 992px) {
+        gap: 0;
+    }
+}
+
+.mr-2 {
+    margin-right: @space-sm
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    @media screen and (min-width: 992px) {
+        gap: 16px;
+
+    }
+}
+
+.contact-text {
+    color: @grey-500;
+    font-size: @fs-md;
+    font-weight: @fw-regular;
+}
+
+.link-text {
+    .heading-font(@fs-md, @fw-regular, 0px);
+    color: @grey-400;
+}
+
+.link-text:hover {
+    color: @primary-300;
+}
+
+.socmed-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: @space-xxl;
+}
+
+.socmed-footer .icon-socmed {
+    color: @white;
+    font-size: @fs-xl;
+    cursor: pointer;
+}
+
+hr {
+    border: 1px solid white;
+    width: 100%;
+    background: white;
+    margin-bottom: 72px;
+}
+
+p {
+    color: white;
+    font-size: @fs-h6;
+    text-align: center;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2px;
+    align-items: flex-start;
+    color: @grey-500;
+    font-size: @fs-md;
+    font-weight: @fw-regular;
+}

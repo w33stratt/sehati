@@ -1,0 +1,40 @@
+<ion-grid class="custom-description">
+  <ion-row>
+    <ion-col size="12">
+      <ion-card>
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6" class="label">Kategori</ion-col>
+              <ion-col size="6">{{ entity?.category | pemanfaatanGarisPantaiCategoryTranslate }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Jenis Usaha</ion-col>
+              <ion-col size="6">{{ entity?.businessType || "-" }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Lokasi</ion-col>
+              <ion-col size="6">{{ entity?.projectRegion?.name || "-" }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Alamat</ion-col>
+              <ion-col size="6">{{ entity?.projectAddress || "-" }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Pelabuhan</ion-col>
+              <ion-col size="6">{{ entity?.port?.name || "-" }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Penyelenggara</ion-col>
+              <ion-col size="6">{{ entity?.portAuthority?.name || "-" }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6" class="label">Penanggung Jawab</ion-col>
+              <ion-col size="6">{{ entity?.personInCharge || "-" }}</ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>

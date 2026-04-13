@@ -1,0 +1,238 @@
+<div *ngIf="actions.includes('add')" class="button-table">
+  <button nz-button nzType="primary" (click)="toggleModal(true)">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah
+  </button>
+</div>
+
+<nz-table
+  #table
+  class="responsive-table"
+  [nzData]="data"
+  [nzShowPagination]="true"
+  [nzBordered]="true"
+  [nzSize]="'small'">
+  <thead>
+    <tr [style]="'display: none'">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      @if (isExtension) {
+        <th></th>
+      }
+    </tr>
+    <tr>
+      <th rowspan="2">Jenis Lokasi Keruk</th>
+      <th rowspan="2">Keterangan Lainnya</th>
+      <th [attr.colspan]="isExtension ? 5 : 4">Spesifikasi</th>
+      @if (showTableAction()) {
+        <th rowspan="2" nzAlign="right">Aksi</th>
+      }
+    </tr>
+    <tr>
+      <th nzAlign="center">Desain Kedalaman Eksisting (mLws)</th>
+      <th nzAlign="center">Desain Kedalaman Rencana (mLws)</th>
+      <th nzAlign="center">Slope</th>
+      <th nzAlign="center">Volume Material Keruk (m3)</th>
+      @if (isExtension) {
+        <th nzAlign="center">Sisa Volume Material Keruk (m3)</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of table.data; track item; let index = $index) {
+      @for (spec of item.specifications; track spec; let indexSpec = $index) {
+        <tr>
+          @if (indexSpec < 1) {
+            <td [attr.rowspan]="item.specifications.length" [style]="'vertical-align: baseline'">
+              {{ item.dredgingLocationType | translateKerjaKerukLocationType }}
+            </td>
+            <td [attr.rowspan]="item.specifications.length" [style]="'vertical-align: baseline'">
+              {{ item.description }}
+            </td>
+          }
+          <td nzAlign="center">{{ spec.poolDepth }}</td>
+          <td nzAlign="center">{{ spec.channelDepth }}</td>
+          <td nzAlign="center">{{ spec.slope }}</td>
+          <td nzAlign="center">{{ spec.materialVolume }}</td>
+          @if (isExtension) {
+            <td nzAlign="center">{{ spec.remainingMaterialVolume }}</td>
+          }
+          @if (indexSpec < 1 && showTableAction()) {
+            <td
+              [attr.rowspan]="item.specifications.length"
+              nzAlign="right"
+              [style]="'vertical-align: baseline'">
+              <nz-space>
+                @if (actions.includes('edit')) {
+                  <button
+                    *nzSpaceItem
+                    nz-button
+                    nz-tooltip
+                    nzType="default"
+                    nzTooltipTitle="Ubah"
+                    nzShape="circle"
+                    nzTooltipPlacement="top"
+                    (click)="editAt(index)">
+                    <i nz-icon nzType="edit" nzTheme="outline"></i>
+                  </button>
+                }
+                @if (actions.includes('delete')) {
+                  <button
+                    *nzSpaceItem
+                    nz-button
+                    nz-tooltip
+                    nzType="default"
+                    nzDanger
+                    nzTooltipTitle="Hapus"
+                    nzShape="circle"
+                    nzTooltipPlacement="top"
+                    (click)="deleteAt(index)">
+                    <i nz-icon nzType="delete" nzTheme="outline"></i>
+                  </button>
+                }
+              </nz-space>
+            </td>
+          }
+        </tr>
+      }
+    }
+    @if (table.data.length) {
+      <tr>
+        <td nzAlign="center" colspan="5">Total Volume Material Keruk (m3)</td>
+        <td nzAlign="center" [attr.colspan]="showTableAction() && !isExtension ? 2 : 1">
+          {{ getTotalVolume() }}
+        </td>
+        @if (isExtension) {
+          <td nzAlign="center" [attr.colspan]="showTableAction() ? 2 : 1">
+            {{ getTotalVolume(true) }}
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="showModal"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="toggleModal(false)">
+  <ng-template #modalTitle>Form {{ title }}</ng-template>
+  <ng-template #modalContent>
+    <form nzLayout="vertical" [formGroup]="form">
+      <div nz-row [nzGutter]="24">
+        <div nz-col nzSpan="24">
+          <nz-form-item [style]="'display: block'">
+            <nz-form-label nzLabelAlign="left" nzRequired nzFor="dredgingLocationType">
+              Jenis Lokasi Keruk
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="dredgingLocationTypeError">
+              <nz-select
+                [nzDisabled]="isExtension && isApplicant"
+                formControlName="dredgingLocationType"
+                nzPlaceHolder="Pilih Tipe Layanan">
+                <nz-option
+                  [nzValue]="DredgingLocationType.Kolam"
+                  [nzLabel]="DredgingLocationType.Kolam | translateKerjaKerukLocationType" />
+                <nz-option
+                  [nzValue]="DredgingLocationType.AlurPelabuhan"
+                  [nzLabel]="
+                    DredgingLocationType.AlurPelabuhan | translateKerjaKerukLocationType
+                  " />
+                <nz-option
+                  [nzValue]="DredgingLocationType.AlurPelayaran"
+                  [nzLabel]="
+                    DredgingLocationType.AlurPelayaran | translateKerjaKerukLocationType
+                  " />
+                <nz-option
+                  [nzValue]="DredgingLocationType.AreaLainnya"
+                  [nzLabel]="DredgingLocationType.AreaLainnya | translateKerjaKerukLocationType" />
+                <nz-option
+                  [nzValue]="DredgingLocationType.AreaPertambangan"
+                  [nzLabel]="
+                    DredgingLocationType.AreaPertambangan | translateKerjaKerukLocationType
+                  " />
+              </nz-select>
+              <ng-template #dredgingLocationTypeError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Jenis Lokasi Keruk diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div
+          nz-col
+          nzSpan="24"
+          *ngIf="f.dredgingLocationType.value === DredgingLocationType.AreaLainnya">
+          <nz-form-item [style]="'display: block'">
+            <nz-form-label nzLabelAlign="left" nzFor="description" nzRequired>
+              Keterangan Area Lainnya
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="descriptionError">
+              <input nz-input formControlName="description" type="text" />
+              <ng-template #descriptionError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Keterangan Area Lainnya diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="24" *ngIf="f.dredgingLocationType.value === DredgingLocationType.Kolam">
+          <nz-form-item [style]="'display: block'">
+            <nz-form-label nzLabelAlign="left" nzFor="description" nzRequired>
+              Keterangan Kolam Pelabuhan
+            </nz-form-label>
+            <nz-form-control [nzErrorTip]="descriptionError">
+              <input nz-input formControlName="description" type="text" />
+              <ng-template #descriptionError let-control>
+                <ng-container *ngIf="control.errors.required">
+                  Keterangan Kolam Pelabuhan diperlukan
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="24">
+          <nz-form-item [style]="'display: block'">
+            <nz-form-label nzRequired nzLabelAlign="left" nzFor="specifications">
+              Spesifikasi
+            </nz-form-label>
+            <app-kepelabuhanan-activity-specification-list
+              [actions]="getSpecificationActions()"
+              [isApplicant]="isApplicant"
+              [isExtension]="isExtension"
+              [data]="f.specifications.value"
+              (onChange)="onChangeSpecifications($event)" />
+            <nz-alert
+              *ngIf="
+                f.specifications.touched &&
+                (f.specifications.errors?.required || f.specifications.errors?.minLength)
+              "
+              nzType="error"
+              [nzMessage]="missingAreaMessage"
+              nzShowIcon>
+              <ng-template #missingAreaMessage>Harap lengkapi Spesifikasi</ng-template>
+            </nz-alert>
+          </nz-form-item>
+        </div>
+      </div>
+      <nz-divider />
+      <div class="flex-hero-right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nzType="default" (click)="handleCancelForm()">
+            Batal
+          </button>
+          <button *nzSpaceItem nz-button nzType="primary" (click)="handleSaveForm()">Simpan</button>
+        </nz-space>
+      </div>
+    </form>
+  </ng-template>
+</nz-modal>

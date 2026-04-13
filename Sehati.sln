@@ -1,0 +1,92 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33205.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MicrovacWebCore", "MicrovacWebCore\MicrovacWebCore.csproj", "{3D76453C-0B7C-4B65-B9C9-95D683D75027}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceSehati", "ServiceSehati\ServiceSehati.csproj", "{84C0316B-799E-45AB-A478-537AB17BAC82}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Model", "Model\Model.csproj", "{1C200BA4-6F1B-402E-8809-AD9FFA98CF3B}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "FrontendSehati", "FrontendSehati\FrontendSehati.shproj", "{48AFE394-7690-4753-8EFA-E87C8EB44A38}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceDocument", "ServiceDocument\ServiceDocument.csproj", "{F2336116-901B-4E67-9C64-4D0804BC29D6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceDwh", "ServiceDwh\ServiceDwh.csproj", "{E581B7BC-415F-4E7C-94E8-EED91AE3E9A0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceExternal", "ServiceExternal\ServiceExternal.csproj", "{A61D38E0-5A33-418E-94B1-A922D74EC2B5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkerCamunda", "WorkerCamunda\WorkerCamunda.csproj", "{B5393F36-DCC1-4B17-8731-8FF29669B92C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceJob", "ServiceJob\ServiceJob.csproj", "{419F8228-B018-44E2-9FA5-4B06A88F5BEA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServicePortal", "ServicePortal\ServicePortal.csproj", "{3271E05E-8DA7-488D-B003-2288BF76162D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{1A32C7E0-D5E7-465F-9510-ECD413FD49D4}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "AppSehati", "AppSehati\AppSehati.shproj", "{98ED0BC2-7DE9-4A38-B6A3-06DAEFD1CF03}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceSehati.Test", "ServiceSehati.Test\ServiceSehati.Test.csproj", "{4577DC16-B196-4C1D-9D2D-80630071636B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3D76453C-0B7C-4B65-B9C9-95D683D75027}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D76453C-0B7C-4B65-B9C9-95D683D75027}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D76453C-0B7C-4B65-B9C9-95D683D75027}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D76453C-0B7C-4B65-B9C9-95D683D75027}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84C0316B-799E-45AB-A478-537AB17BAC82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84C0316B-799E-45AB-A478-537AB17BAC82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84C0316B-799E-45AB-A478-537AB17BAC82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84C0316B-799E-45AB-A478-537AB17BAC82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C200BA4-6F1B-402E-8809-AD9FFA98CF3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C200BA4-6F1B-402E-8809-AD9FFA98CF3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C200BA4-6F1B-402E-8809-AD9FFA98CF3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C200BA4-6F1B-402E-8809-AD9FFA98CF3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2336116-901B-4E67-9C64-4D0804BC29D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2336116-901B-4E67-9C64-4D0804BC29D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2336116-901B-4E67-9C64-4D0804BC29D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2336116-901B-4E67-9C64-4D0804BC29D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E581B7BC-415F-4E7C-94E8-EED91AE3E9A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E581B7BC-415F-4E7C-94E8-EED91AE3E9A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E581B7BC-415F-4E7C-94E8-EED91AE3E9A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E581B7BC-415F-4E7C-94E8-EED91AE3E9A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A61D38E0-5A33-418E-94B1-A922D74EC2B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A61D38E0-5A33-418E-94B1-A922D74EC2B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A61D38E0-5A33-418E-94B1-A922D74EC2B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A61D38E0-5A33-418E-94B1-A922D74EC2B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5393F36-DCC1-4B17-8731-8FF29669B92C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5393F36-DCC1-4B17-8731-8FF29669B92C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5393F36-DCC1-4B17-8731-8FF29669B92C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5393F36-DCC1-4B17-8731-8FF29669B92C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{419F8228-B018-44E2-9FA5-4B06A88F5BEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{419F8228-B018-44E2-9FA5-4B06A88F5BEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{419F8228-B018-44E2-9FA5-4B06A88F5BEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{419F8228-B018-44E2-9FA5-4B06A88F5BEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3271E05E-8DA7-488D-B003-2288BF76162D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3271E05E-8DA7-488D-B003-2288BF76162D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3271E05E-8DA7-488D-B003-2288BF76162D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3271E05E-8DA7-488D-B003-2288BF76162D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4577DC16-B196-4C1D-9D2D-80630071636B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4577DC16-B196-4C1D-9D2D-80630071636B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4577DC16-B196-4C1D-9D2D-80630071636B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4577DC16-B196-4C1D-9D2D-80630071636B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {41CC77DB-9041-4FAA-947B-B1374D2A34FE}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		FrontendSehati\FrontendSehati.projitems*{48afe394-7690-4753-8efa-e87c8eb44a38}*SharedItemsImports = 13
+		AppSehati\AppSehati.projitems*{98ed0bc2-7de9-4a38-b6a3-06daefd1cf03}*SharedItemsImports = 13
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,36 @@
+.textarea-container {
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.textarea-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.custom-textarea {
+    width: calc(100% - 40px);
+    /* Adjust width to leave space for the button */
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+.dynamic-delete-button {
+    margin-left: 8px;
+    cursor: pointer;
+    color: #777;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 10px;
+}
+
+.dynamic-delete-button:hover {
+    color: #ff4d4f;
+}

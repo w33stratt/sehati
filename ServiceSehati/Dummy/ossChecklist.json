@@ -1,0 +1,34 @@
+{
+    "id_produk": "-",
+    "id_proyek": "R-202001080037530729663",
+    "id_izin": "I-202312061923241638916",
+    "jenis_izin": "K03",
+    "kd_izin": "022000000314",
+    "kd_daerah": "1571000000",
+    "nama_izin": "Sertifikat standar penyesuaian Terminal untuk Kepentingan Sendiri",
+    "no_izin": "912030931061300370001",
+    "tgl_izin": "2024-01-26",
+    "instansi": "Kementerian Perhubungan",
+    "id_bidang_spesifik": 407,
+    "bidang_spesifik": "Perdagangan besar bahan bakar gas, cair, dan padat serta produk sejenisnya, seperti minyak bumi mentah, minyak mentah, bahan bakar diesel, gasoline, bahan bakar oli, kerosin, premium, solar, minyak tanah, bahan bakar gas (LPG, gas butana dan propana, LNG, CNG, dan lain lain)",
+    "id_kewenangan": 0,
+    "parameter_kewenangan": "-",
+    "kewenangan": "00",
+    "file_izin": "-",
+    "file_izin_oss": "",
+    "flag_checklist": "Y",
+    "status_checklist": "50",
+    "flag_transaksional": "N",
+    "flag_perpanjangan": "N",
+    "kd_dokumen": "",
+    "nm_dokumen": "",
+    "data_persyaratan": [
+        {
+            "id_syarat": "-",
+            "no_dokumen": "-",
+            "tgl_dokumen": "-",
+            "file_dokumen": "-",
+            "keterangan": "-"
+        }
+    ]
+}

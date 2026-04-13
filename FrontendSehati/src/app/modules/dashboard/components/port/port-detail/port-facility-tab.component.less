@@ -1,0 +1,125 @@
+@import "src/styles/variables.less";
+
+.rounded-card {
+  border-radius: 8px;
+  margin-bottom: 16px;
+  .header {
+    margin-bottom: @space-sm;
+  }
+}
+
+.col-card {
+  border-radius: 8px;
+  margin-bottom: 16px;
+  padding: 24px;
+  background-color: white;
+}
+
+.section-container {
+  margin-bottom: 16px;
+}
+
+.st-section {
+  background-color: #E5E9ED;
+  padding: 16px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.card-feature {
+  
+  .card-container {
+    .grid-template-auto(@min-col: 140px, @max-col: 1fr, @row-height: auto, @gap: 16px);
+
+    .dash-card-item {
+      background-color: #5F5A7D;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .title {
+        font-size: @fs-sm;
+        color: @white;
+      }
+      .value {
+        font-size: @fs-lg;
+        font-weight: @fw-regular;
+        color: @white;
+      }
+    }
+  }
+}
+
+.section-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.container-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+
+  &_title {
+    font-size: 12px;
+    color: #8E8E93;
+    font-weight: @fw-regular;
+  }
+
+  &_description {
+    color: black;
+    font-weight: @fw-medium;
+  }
+
+  &_divider {
+    margin: 0px;
+    border: none;
+    border-top: 1.5px solid #C0C7CD;
+  }
+
+  p {
+    font-size: 10px;
+    margin: 0;
+    text-align: right;
+  }
+
+  &-merge {
+    display: flex;
+    gap: 16px;
+  }
+}
+
+.section-title {
+  margin-bottom: 24px;
+}
+
+.section-content {
+  display: grid;
+  row-gap: 8px;
+  column-gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-rows: repeat(3, 64px);
+}
+
+.list-item {
+  border-bottom: 1px solid #C0C7CD;
+}
+
+.small-statistic {
+  &_title {
+    font-size: @fs-xs;
+    color: fade(black, 62%);
+    font-weight: @fw-regular;
+  }
+  &_value {
+    font-size: @fs-lg;
+    color: fade(black, 82%);
+    font-weight: @fw-regular;
+  }
+}

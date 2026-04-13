@@ -1,0 +1,12 @@
+<nz-tree-select
+    [style]="'width: 100%'"
+    nzPlaceHolder="Please select"
+    [nzDropdownMatchSelectWidth]="true"
+    [nzDropdownStyle]="{ 'max-height': '300px' }"
+    [nzAsyncData]="true"
+    [(ngModel)]="value"
+    [nzNodes]="nodes"
+    (nzExpandChange)="onExpandChange($event)"
+    (ngModelChange)="onChange($event)"
+    [nzShowSearch]="true"
+></nz-tree-select>

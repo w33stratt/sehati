@@ -1,0 +1,48 @@
+<div class="button-table">
+  <button nz-button nzType="primary" (click)="showModal()">
+    <i nz-icon nzType="plus" nzTheme="outline"></i>
+    Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="data" [nzShowPagination]="true" [nzBordered]="true" [nzSize]="'small'">
+  <thead>
+    <tr>
+      <th>{{ title }}</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let datum of table.data; let i = index">
+      <td>{{ datum.auditor.name }}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button
+            *nzSpaceItem
+            nz-button
+            nz-tooltip
+            nzType="default"
+            nzDanger
+            nzTooltipTitle="Hapus"
+            nzShape="circle"
+            nzTooltipPlacement="top"
+            (click)="deleteAt(i)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="null"
+  (nzOnCancel)="closeModal()">
+  <ng-template #modalTitle>Form {{ title }}</ng-template>
+  <ng-template #modalContent>
+    <app-supervisor-data-form (dataSave)="onDataSave($event)"></app-supervisor-data-form>
+  </ng-template>
+</nz-modal>

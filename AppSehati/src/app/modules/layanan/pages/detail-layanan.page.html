@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-segment [(ngModel)]="selectedSegment">
+  <ion-segment-button value="detail">
+    <ion-label>Lihat Detail</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="checklist">
+    <ion-label>Form Checklist</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+<ion-content *ngIf="selectedSegment === 'detail'">
+
+  <ion-accordion-group [multiple]="true">
+    <ion-accordion value="first">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Dasar Peninjauan</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <dasar-peninjauan noPermohonan="SEHATI/2617212/2024/TERSUS/PB/BA/000012" waktPermohonan="14 Oktober 2024 12:12" 
+        tanggalPeninjauanLapangan="30 Oktober 2024" tanggalUsulPeninjauanLapangan="05 November 2024">
+        </dasar-peninjauan>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="second">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Data Perusahaan</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <data-perusahaan namaPerusahaan="MICROVAC INDONESIA" nib="9120923784590" provinsi="DKI JAKARTA" kabupaten="KOTA ADM. JAKARTA TIMUR"
+        kecamatan="DUREN SAWIT" kelurahan="PONDOK KELAPA">
+        </data-perusahaan>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="third">
+      <ion-item slot="header" color="light">
+        <ion-label class="accordion-title">Personil Perusahaan yang melakukan Peninjauan</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <personil-perusahaan nama="Bandru Husein">
+        </personil-perusahaan>
+      </div>
+    </ion-accordion>
+    <app-view-data-kbli [tersusKBLI]="tersusKBLIData"></app-view-data-kbli>
+    <app-view-pengawas-upt></app-view-pengawas-upt>
+    <app-view-lokasi-kegiatan></app-view-lokasi-kegiatan>
+    <app-view-data-teknis></app-view-data-teknis>
+    <app-view-lokasi-tersus></app-view-lokasi-tersus>
+    <!-- <app-oss-description [entity]="entity"></app-oss-description> -->
+  </ion-accordion-group>
+
+
+</ion-content>
+<ion-content *ngIf="selectedSegment === 'checklist'">
+  <app-checklist-form [entityId]="permitId" [layananType]="layananType" [getAllFn]="getAllChecklistsAsyncFn"
+  [updateFn]="updateChecklistsAsyncFn" [backFn]="checklistBackFn" [inert]="false">
+</app-checklist-form>
+</ion-content>

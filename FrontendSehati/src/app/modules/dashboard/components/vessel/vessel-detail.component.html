@@ -1,0 +1,237 @@
+<div class="header-detail-container">
+  <div class="header-detail-container-item">
+    <span nz-icon nzType="arrow-left" nzTheme="outline" [style]="'cursor: pointer; margin-right: 4px;'"
+      (click)="back()"></span>
+    <img src="assets/images/flag/{{vesselAises[0]?.flag | lowercase }}.jpg" alt="port-pic" width="24" height="auto">
+    <div class="header-detail-container-item_title">{{(vessel?.name || vesselAises[0]?.vesselName || 'N/A')}}</div>
+    <div class="header-detail-container-item_description">{{(vessel?.type | uppercase) || (vesselAises[0]?.subtypeName | uppercase) || 'N/A'}}</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="custom-card-detail">
+    <div class="content-pic">
+      <div id="map" [style]="'height: 450px'" leaflet [leafletOptions]="leafletOptions">
+      </div>
+    </div>
+
+    <div class="mb-1">
+      <nz-card class="card-content-detail">
+        <div class="content-body_item_between">
+          <div class="text-title">Lintasan Masa Lalu</div>
+        </div>
+        <nz-slider [nzMarks]="marks" [nzStep]="1" [ngModel]="sliderValue" (ngModelChange)="onSliderChange($event)"
+          [nzMax]="24" [nzDefaultValue]="[0, 24]" nzIncluded nzRange nzTooltipVisible="never">
+        </nz-slider>
+      </nz-card>
+    </div>
+
+    <div class="content">
+      <div class="content-body">
+        <nz-tabset nzLinkRouter>
+          <nz-tab>
+            <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{tab: 'data'}" queryParamsHandling="merge">
+              Data Kapal
+            </a>
+            <div nz-row nzGutter="16">
+              <div nz-col nzSpan="12">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data Kapal</h4>
+                  <nz-divider></nz-divider>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Nama Kapal</div>
+                      <div class="text-value">{{(vessel?.name || vesselAises[0]?.vesselName || '-')}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Bendera Kapal</div>
+                      <div class="text-value">{{vessel?.nationalityFlag || vesselAises[0]?.flag || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Pemilik Kapal</div>
+                      <div class="text-value">{{vessel?.ownerName || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Jenis Kapal</div>
+                      <div class="text-value">{{vessel?.type || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Kategori Kapal</div>
+                      <div class="text-value">{{vessel?.category || (vesselAises[0]?.subtypeName | uppercase) ||  '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Kapasitas Penumpang</div>
+                      <div class="text-value">{{vessel?.passengerCapacity || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Dimensi GT</div>
+                      <div class="text-value">{{vessel?.grossTonnage || vesselAises[0]?.grossTonnage || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Dimensi NT</div>
+                      <div class="text-value">{{vessel?.netTonnage || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Dimensi Panjang</div>
+                      <div class="text-value">{{vessel?.length || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Dimensi BEAM</div>
+                      <div class="text-value">{{vessel?.beam || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Propulsi</div>
+                      <div class="text-value">{{vessel?.propulsion || '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="content-body_item">
+                    <div class="list-item">
+                      <div class="text">Material</div>
+                      <div class="text-value">{{vessel?.material || '-'}}</div>
+                    </div>
+                  </div>
+                </nz-card>
+              </div>
+
+              <div nz-col nzSpan="12">
+                <nz-card class="card-content-detail">
+                  <h4 nz-typography>Data Perjalanan</h4>
+
+                  <div class="small-card-container">
+                    <div class="content-body_item_between">
+                      <div class="text-description">Keberangkatan</div>
+                      <div class="text-description">Kedatangan</div>
+                    </div>
+                    <div class="">
+                      <nz-progress [nzPercent]="50" nzStrokeColor="#1890ff" [nzShowInfo]="false">
+                      </nz-progress>
+                    </div>
+                    <div class="content-body_item_between">
+                      <div class="text-title">{{vesselPortOfCalls[0]?.portName || 'N/A'}}</div>
+                      <div class="text-title">{{vesselAises[0]?.destination || 'N/A'}}</div>
+                    </div>
+                    <div class="content-body_item_between">
+                      <div class="text-time">Actual time of departure
+                        <p>{{(vesselPortOfCalls[0]?.departureDate | date: 'dd MMM yyyy HH:mm') || 'N/A'}}</p>
+                      </div>
+                      <div class="text-time" [style]="'text-align: right;'">
+                        Estimated Time of Arrival
+                        <p>{{(vesselAises[0]?.estimatedTimeOfArrival | date: 'dd-MM-yyyy, HH:mm') || 'N/A'}}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <button nz-button nzType="primary" [nzBlock]="true">Lintasan Masa Lalu</button> -->
+                </nz-card>
+
+                <nz-card class="card-content-detail">
+                  <div class="small-card-container">
+                    <h4 nz-typography>Riwayat Berlabuh</h4>
+                    <nz-table #portOfCallTable [nzData]="vesselPortOfCalls" [nzFrontPagination]="true" nzSize="small">
+                      <thead>
+                        <tr>
+                          <th>Pelabuhan</th>
+                          <th>Asal Pelabuhan</th>
+                          <th>Kedatangan</th>
+                          <th>Keberangkatan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for(portOfCall of portOfCallTable.data; track portOfCall.id) {
+                        <tr>
+                          <td>{{portOfCall.portName}}</td>
+                          <td>{{portOfCall.portOfOriginName}}</td>
+                          <td>{{portOfCall.arrivalDate | date: 'dd MMM yyyy HH:mm'}}</td>
+                          <td>{{portOfCall.departureDate | date: 'dd MMM yyyy HH:mm'}}</td>
+                        </tr>
+                        }
+                      </tbody>
+                    </nz-table>
+                    <p>*Data diperbarui: <strong>{{ vesselAises[0]?.dataCollectionDate | date:'dd MMMM yyyy HH:mm':null:'id' }}</strong> jika ada perubahan.</p>
+                  </div>
+                </nz-card>
+              </div>
+            </div>
+          </nz-tab>
+
+          <nz-tab>
+            <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{tab: 'seafarer'}"
+              queryParamsHandling="merge">
+              Data Awak Kapal
+            </a>
+            <nz-card class="card-content-detail">
+              <h4 nz-typography>Awak Kapal</h4>
+              <nz-table #seafarerTable [nzData]="seafarers" [nzFrontPagination]="true" [nzPageSize]="50" nzSize="small"
+                [nzScroll]="{x: 'max-content'}">
+                <thead>
+                  <tr>
+                    <th>Kode Pelaut</th>
+                    <th>Nama</th>
+                    <th>Tempat/Tanggal lahir</th>
+                    <th>NIK</th>
+                    <th>Jabatan Terakhir</th>
+                    <th>Tanggal Terakhir Berlayar</th>
+                    <th>Nomor Perjanjian Kerja Laut</th>
+                    <th>Nama Sertifikat</th>
+                    <th>Nomor Sertifikat</th>
+                    <th>Jenis Sertifikat</th>
+                    <th>Tanggal Terbit Sertifikat</th>
+                    <th>Tanggal Masa Berlaku Sertifikat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for(seafarer of seafarerTable.data; track seafarer.id) {
+                  <tr>
+                    <td>{{seafarer.code}}</td>
+                    <td>{{seafarer.name}}</td>
+                    <td>{{seafarer.birthPlace + ', ' + (seafarer.birthDate | date: 'dd MMM yyyy')}}</td>
+                    <td>{{seafarer.nik}}</td>
+                    <td>{{seafarer.lastPosition}}</td>
+                    <td>{{seafarer.lastSailingDate | date: 'dd MMM yyyy'}}</td>
+                    <td>{{seafarer.lastContractNumber}}</td>
+                    <td>{{seafarer.lastCertificateName}}</td>
+                    <td>{{seafarer.lastCertificateNumber}}</td>
+                    <td>{{seafarer.lastCertificateSubName}}</td>
+                    <td>{{seafarer.lastCertificateDate | date: 'dd MMM yyyy'}}</td>
+                    <td>{{seafarer.lastCertificateEndDate | date: 'dd MMM yyyy'}}</td>
+                  </tr>
+                  }
+                </tbody>
+              </nz-table>
+            </nz-card>
+          </nz-tab>
+
+          <nz-tab>
+              <a *nzTabLink nz-tab-link [routerLink]="['.']" [queryParams]="{tab: 'safetyTools'}"
+                queryParamsHandling="merge">
+                Data Alat Keselamatan
+              </a>
+              <nz-card class="card-content-detail">
+                <app-vessel-tab-safety-tools [vessel]="vessel" [vesselSafetyTools]="vesselSafetyTools"></app-vessel-tab-safety-tools>
+              </nz-card>
+          </nz-tab>
+
+        </nz-tabset>
+      </div>
+    </div>
+  </div>
+</div>

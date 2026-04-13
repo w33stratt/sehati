@@ -1,0 +1,83 @@
+<div class="header-container">
+
+  <div nz-flex nzGap="middle" nzAlign="flex-start" nzWrap="wrap">
+    <h5 nz-typography [style]="'margin-bottom: 0px'">
+      {{ totalEntities }} Data
+    </h5>
+  </div>
+
+  <nz-space *hasRole="[SehatiRole.Company, SehatiRole.Administrator]">
+    <button nzGhost *nzSpaceItem nz-button nzType="primary" nz-dropdown [nzDropdownMenu]="menu"
+      [nzLoading]="isImportting">
+      <i nz-icon nzType="file-excel" nzTheme="outline"></i> Impor File
+      <span nz-icon nzType="down"></span>
+    </button>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu nzSelectable class="button-ini" *ngIf="!isImportting">
+        <li class="button-ini_item" nz-menu-item (click)="downloadExcel()">
+          <span nz-icon nzType="download" nzTheme="outline"></span> Unduh Template Impor File
+        </li>
+        <li class="button-ini_item" nz-menu-item (click)="importFromExcel()">
+          <span nz-icon nzType="upload" nzTheme="outline"></span> Unggah Impor File
+        </li>
+      </ul>
+      <input type="file" #importFileInput [style]="'display: none'" (change)="onImportFileSelected($event)" />
+    </nz-dropdown-menu>
+    <button *nzSpaceItem nz-button nzType="primary" routerLink="create">
+      <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah Baru
+    </button>
+
+  </nz-space>
+
+</div>
+
+<app-passenger-vessel-voyage-list-filter [filter]="query" (filterChange)="onFilterChange($event)" />
+
+<nz-table #table [nzData]="entities" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading" nzSize="small"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '1580px', y: '40vh' }">
+  <thead>
+    <tr>
+      <th nzColumnKey="fkOwnerId" [nzSortFn]="true">Perusahaan</th>
+      <th nzColumnKey="vesselName">Nama Kapal</th>
+      <th nzColumnKey="vesselCallSign">Call Sign</th>
+      <th nzColumnKey="routeNumber">Trayek</th>
+      <th nzColumnKey="depatureDate">Keberangkatan</th>
+      <th nzColumnKey="arrivalDate">Kedatangan</th>
+      <th nzColumnKey="portOfOrigin">Pelabuhan Asal</th>
+      <th nzColumnKey="portOfDestination">Pelabuhan Tujuan</th>
+      <th nzColumnKey="createdAt">Tanggal Dibuat</th>
+      <th nzWidth="260px" nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entity of table.data; let i = index">
+      <td>{{ entity.owner?.name }}</td>
+      <td>{{ entity.vesselName }}</td>
+      <td>{{ entity.vesselCallSign }}</td>
+      <td>{{ entity.routeNumber}}</td>
+      <td>{{ entity.actualDepartureDate ? (entity.actualDepartureDate | date : "dd MMM yyyy HH:mm") :
+        (entity.estimatedDepartureDate | date : "dd MMM yyyy HH:mm") }}</td>
+      <td>{{ entity.actualArrivalDate ? (entity.actualArrivalDate | date : "dd MMM yyyy HH:mm") :
+        (entity.estimatedArrivalDate | date : "dd MMM yyyy HH:mm") }}</td>
+      <td>{{ entity.portOfOrigin?.name }}</td>
+      <td>{{ entity.portOfDestination?.name }}</td>
+      <td>{{ entity.createdAt | date : "dd MMM yyyy HH:mm" : "" : "id" }}</td>
+      <td nzAlign="right">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Lihat" nzTooltipPlacement="top" nzShape="circle"
+            nzType="default" (click)="view(entity)">
+            <i nz-icon nzType="eye" nzTheme="outline"></i>
+          </button>
+
+          <ng-container *hasRole="[SehatiRole.Administrator, SehatiRole.Company]">
+            <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+              nzType="default" routerLink="{{ entity.id }}">
+              <i nz-icon nzType="edit" nzTheme="outline"></i>
+            </button>
+          </ng-container>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

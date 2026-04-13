@@ -1,0 +1,93 @@
+<h4 nz-typography>Dasar Peninjauan</h4>
+<div class="header-view">
+  <span class="header-view-title">No Permohonan</span>
+  <h3 nz-typography>{{beritaAcara?.number || '-'}}</h3>
+  <div class="flex-hero-between">
+    <div class="header-item">
+      <span class="header-item-title">Waktu Permohonan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">{{beritaAcara?.submissionDate ?
+        (beritaAcara.submissionDate | date: 'dd MMMM yyyy HH:mm':'':'id') : '-'}}</h5>
+    </div>
+    <div class="header-item">
+      <span class="header-item-title">Tanggal Peninjauan Lapangan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">{{beritaAcara?.auditDate ? (beritaAcara.auditDate |
+        date: 'dd MMMM yyyy':'':'id') : '-'}}</h5>
+    </div>
+    <div class="header-item">
+      <span class="header-item-title">Tanggal Usulan Peninjauan Lapangan</span>
+      <h5 class="header-item-value" nz-typography nzType="secondary">{{beritaAcara?.auditPlanDate ?
+        (beritaAcara.auditPlanDate | date: 'dd MMMM yyyy':'':'id') : '-'}}</h5>
+    </div>
+  </div>
+</div>
+
+<nz-divider></nz-divider>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Data Perusahaan</h4>
+  <app-company-description [company]="beritaAcara?.company"></app-company-description>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Personil Perusahaan yang Melakukan Peninjauan</h4>
+  <nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    <nz-descriptions-item nzTitle="Nama">
+      <nz-space nzDirection="vertical" nzAlign="center">
+        @for(person of beritaAcara?.companyRepresentatives; track person) {
+        <span *nzSpaceItem><strong>{{person}}</strong></span>
+        }
+      </nz-space>
+    </nz-descriptions-item>
+  </nz-descriptions>
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Hasil Peninjauan</h4>
+  @if (beritaAcara?.portAuthorityConclusions?.length === 0 && beritaAcara?.navigationDistrictConclusions?.length === 0)
+  {
+  <nz-empty></nz-empty>
+  } @else {
+  <nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" [nzSize]="'middle'" nzBordered
+    nzLayout="vertical">
+    @for(conclusion of beritaAcara?.portAuthorityConclusions; track conclusion) {
+    <nz-descriptions-item nzTitle="Deskripsi">
+      <strong>{{conclusion}}</strong>
+    </nz-descriptions-item>
+    }
+    @for(conclusion of beritaAcara?.navigationDistrictConclusions; track conclusion) {
+    <nz-descriptions-item nzTitle="Deskripsi">
+      <strong>{{conclusion}}</strong>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+  }
+</div>
+
+<div class="section-form-margin">
+  <h4 nz-typography>Dokumen Berita Acara</h4>
+  <nz-descriptions [nzColumn]="{xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1}" nzSize="middle" nzBordered
+    nzLayout="vertical">
+    @for(config of documents; track config.title) {
+    <nz-descriptions-item nzTitle="{{config?.title}}">
+      <ng-container *ngIf="config?.data?.upload; else noData">
+        <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+          [nzTooltipTitle]="'Unduh ' + config?.title">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+          Unduh
+        </a>
+        <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+          (click)="showFilePreviewModal(config?.data?.upload)">
+          <span nz-icon nzType="eye" nzTheme="outline"></span>
+          Lihat
+        </a>
+      </ng-container>
+      <ng-template #noData>
+        <strong>Dokumen belum diunggah</strong>
+      </ng-template>
+    </nz-descriptions-item>
+    }
+  </nz-descriptions>
+</div>
+
+<app-tuks-view [tuks]="beritaAcara?.tuks" [documentTypes]="tuksDocumentTypes"></app-tuks-view>

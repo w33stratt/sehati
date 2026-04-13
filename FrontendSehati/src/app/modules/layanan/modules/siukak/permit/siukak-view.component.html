@@ -1,0 +1,145 @@
+<nz-space nzDirection="vertical" [style]="'width: 100%'">
+  <div class="header-view">
+    <span class="header-view-title">No Permohonan</span>
+    <h3 nz-typography>{{ permit?.number || '-' }}</h3>
+    <div class="flex-hero-between">
+      <div class="header-item">
+        <span class="header-item-title">Tanggal Permohonan</span>
+        <h5 class="header-item-value" nz-typography nzType="secondary">
+          {{
+          permit?.submissionDate
+          ? (permit.submissionDate | date: 'dd MMMM yyyy HH:mm' : '' : 'id')
+          : '-'
+          }}
+        </h5>
+      </div>
+    </div>
+  </div>
+
+  <nz-divider></nz-divider>
+
+  <div *ngIf="permit?.formNumber" [style]="'margin-bottom: 10px;'">
+    <span class="header-view-title">No Blanko</span>
+    <h3 nz-typography>{{ permit.formNumber }}</h3>
+  </div>
+
+  <div nzTtile="Data Perusahaan" class="section-form-margin">
+    <h4 nz-typography>Data Perusahaan</h4>
+    <app-company-description [company]="permit?.company"></app-company-description>
+  </div>
+
+  <div nzTtile="Data OSS" class="section-form-margin">
+    <h4 nz-typography>Data OSS</h4>
+    <app-oss-legal-data [entity]="ossData"></app-oss-legal-data>
+  </div>
+
+  <div nzTtile="Data Penanggung Jawab" class="section-form-margin">
+    <h4 nz-typography>Data Penanggung Jawab</h4>
+    <app-oss-person-in-charge-list [personsInCharge]="ossData?.personsInCharge"></app-oss-person-in-charge-list>
+  </div>
+
+  <div nzTtile="Data Pemegang Saham" class="section-form-margin">
+    <h4 nz-typography>Data Pemegang Saham</h4>
+    <app-oss-shareholder-list [shareholders]="ossData?.shareholders"></app-oss-shareholder-list>
+  </div>
+
+  <div nzTtile="Data Pemilik" class="section-form-margin">
+    <h4 nz-typography>Data Pemilik</h4>
+    <nz-descriptions nzSize="middle" nzBordered nzLayout="vertical">
+      <nz-descriptions-item nzTitle="Nama Pemilik">
+        <strong>{{ permit?.companyOwnerName }}</strong>
+      </nz-descriptions-item>
+      <nz-descriptions-item nzTitle="Alamat Pemilik">
+        <strong>{{ permit?.companyOwnerAddress }}</strong>
+      </nz-descriptions-item>
+    </nz-descriptions>
+  </div>
+
+  <div nzTtile="Daftar Tenaga Ahli" class="section-form-margin">
+    <h4 nz-typography>Daftar Tenaga Ahli</h4>
+    <app-siukak-expert-list [showAction]="false" [experts]="permit?.experts"></app-siukak-expert-list>
+  </div>
+
+  <div nzTtile="Dokumen Persyaratan" class="section-form-margin">
+    <h4 nz-typography>Dokumen Persyaratan</h4>
+    @for (config of documentsInfos; track config.title) {
+    <div class="section-form-margin">
+      <h5 nz-typography>{{ config.title }}</h5>
+      <nz-descriptions [nzColumn]="4" nzBordered nzSize="middle" nzLayout="vertical">
+        <nz-descriptions-item [nzTitle]="'Unduh ' + config?.title">
+          <ng-container *ngIf="config?.data?.upload; else noData">
+            <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+              [nzTooltipTitle]="'Unduh ' + config?.title">
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+              Unduh
+            </a>
+            <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+              (click)="showFilePreviewModal(config?.data?.upload)">
+              <span nz-icon nzType="eye" nzTheme="outline"></span>
+              Lihat
+            </a>
+          </ng-container>
+          <ng-template #noData>
+            <strong>Dokumen belum diunggah</strong>
+          </ng-template>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Nomor" [nzSpan]="2">
+          <strong>{{ config.data?.number || '-' }}</strong>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tanggal">
+          <strong>
+            {{ config.data?.date ? (config.data?.date | date: 'dd MMMM yyyy') : '-' }}
+          </strong>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </div>
+    }
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+      nzLayout="vertical">
+      @for (config of documents; track config.title) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        <ng-container *ngIf="config?.data?.upload; else noData">
+          <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        </ng-container>
+        <ng-template #noData>
+          <strong>Dokumen belum diunggah</strong>
+        </ng-template>
+      </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </div>
+  <div nzTtile="Dokumen Audit" class="section-form-margin">
+    <h4 nz-typography>Dokumen Audit</h4>
+    <nz-descriptions [nzColumn]="{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }" [nzSize]="'middle'" nzBordered
+      nzLayout="vertical">
+      @for (config of auditDocuments; track config.title) {
+      <nz-descriptions-item nzTitle="{{ config?.title }}">
+        <ng-container *ngIf="config?.data?.upload; else noData">
+          <a nz-button nzType="link" (click)="downloadFile(config.data?.upload)" nz-tooltip
+            [nzTooltipTitle]="'Unduh ' + config?.title" [hidden]="config.data === null">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Unduh
+          </a>
+          <a nz-button nzType="link" nz-tooltip [nzTooltipTitle]="'Lihat ' + config?.title"
+            (click)="showFilePreviewModal(config?.data?.upload)" [hidden]="config.data === null">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Lihat
+          </a>
+        </ng-container>
+        <ng-template #noData>
+          <strong>Dokumen belum diunggah</strong>
+        </ng-template>
+      </nz-descriptions-item>
+      }
+    </nz-descriptions>
+  </div>
+</nz-space>

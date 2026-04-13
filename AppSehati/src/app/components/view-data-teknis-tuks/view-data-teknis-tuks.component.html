@@ -1,0 +1,240 @@
+<ion-accordion value="view-data-teknis-tuks">
+
+  <!-- Accordion header -->
+  <ion-item slot="header" color="light">
+    <ion-label class="accordion-title">Data Teknis</ion-label>
+  </ion-item>
+
+  <!-- Accordion collapsible content -->
+
+  <ion-card slot="content" class="tersus-card">
+    <ion-list>
+      <div class="spacer">
+        <ion-grid>
+          <!-- Header Row -->
+          <ion-row class="header-row">
+            <ion-col size="6">
+              <ion-label>Pelabuhan</ion-label>
+            </ion-col>
+            <ion-col size="6">
+              <ion-label>Terminal</ion-label>
+            </ion-col>
+          </ion-row>
+
+          <!-- Data Row -->
+          <ion-row class="data-row">
+            <ion-col size="6">
+              <div><strong>{{namaPelabuhan}}</strong></div>
+            </ion-col>
+            <ion-col size="6">
+              <div><strong>{{namaTerminal}}</strong></div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+    </ion-list>
+    <ng-container *ngFor="let tuksDock of tersusDock; trackBy: trackByTuksDockId">
+      <div class="section-form-margin">
+
+        <ion-list>
+          <ion-row>
+            <ion-col size="12" class="header-row">
+              <div>Nama Dermaga</div>
+            </ion-col>
+            <ion-col size="12" class="data-row">
+              <div><strong>{{ tuksDock?.dock?.name }}</strong></div>
+            </ion-col>
+          </ion-row>
+
+          <ion-row>
+            <ion-col size="12" class="header-row">
+              <div>Tipe Dermaga</div>
+            </ion-col>
+            <ion-col size="12" class="data-row">
+              <div><strong>{{ tuksDock?.dock?.type?.name }}</strong></div>
+            </ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let info of tuksDock?.dock?.infos; trackBy: trackByInfoId">
+            <ion-col size="12" class="header-row">
+              <div>{{ dockInfoDict[info.key]?.label }}</div>
+            </ion-col>
+            <ion-col size="12" class="data-row">
+              <strong>{{ info.stringValue || info.numberValue }}</strong>
+            </ion-col>
+          </ion-row>
+          <div class="section-form-margin">
+            <h5 ion-text color="primary"><strong>Titik Koordinat Dermaga</strong></h5>
+            <app-view-coordinate-list [coordinates]="tuksDock?.dock?.dockCoordinates"
+              [showAction]="false"></app-view-coordinate-list>
+          </div>
+        </ion-list>
+      </div>
+    </ng-container>
+
+      
+
+      <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>BreakWater Tuks</strong></h5>
+        <ion-list>
+          <div class="spacer">
+            <ion-grid>
+              <!-- Header Row -->
+              <!-- <ion-row class="header-row">
+                <ion-col size="6">
+                  <ion-label>Ukuran</ion-label>
+                </ion-col>
+                <ion-col size="6">
+                  <ion-label>Konstruksi</ion-label>
+                </ion-col>
+              </ion-row> -->
+    
+              <!-- Data Row -->
+              <!-- <ion-row class="data-row">
+                <ion-col size="6">
+                  <div><strong>{{breakWaterSize}}</strong></div>
+                </ion-col>
+                <ion-col size="6">
+                  <div><strong>{{breakWaterConstruction}}</strong></div>
+                </ion-col>
+              </ion-row> -->
+            </ion-grid>
+          </div>
+    
+        </ion-list>
+        <!-- <app-view-coordinate-list [coordinates]="breakWaterCoordinates"
+          [showAction]="false"></app-view-coordinate-list> -->
+      </div>
+
+      <!-- <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>Titik Koordinat DLKr Daratan Tuks</strong></h5>
+        <app-view-coordinate-list [coordinates]="tuks?.landWorkAreas"
+          [showAction]="false"></app-view-coordinate-list>
+      </div> -->
+
+      <!-- <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>Titik Koordinat DLKr Perairan Tuks</strong></h5>
+        <app-view-coordinate-list [coordinates]="tuks?.waterWorkAreas"
+          [showAction]="false"></app-view-coordinate-list>
+      </div> -->
+
+      <!-- <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>Titik Koordinat DLKp Tuks</strong></h5>
+        <app-view-coordinate-list [coordinates]="tuks?.portInterestAreas"
+          [showAction]="false"></app-view-coordinate-list>
+      </div> -->
+
+      <ion-list>
+        <div class="spacer">
+          <ion-grid>
+            <!-- Header Row -->
+            <ion-row class="header-row">
+              <ion-col size="6">
+                <ion-label>Luas Kolam (m2)</ion-label>
+              </ion-col>
+              <ion-col size="6">
+                <ion-label>Kedalaman Kolam (m LWS)</ion-label>
+              </ion-col>
+            </ion-row>
+  
+            <!-- Data Row -->
+            <ion-row class="data-row">
+              <ion-col size="6">
+                <div><strong>{{tuks?.poolSize}}</strong></div>
+              </ion-col>
+              <ion-col size="6">
+                <div><strong>{{tuks?.poolDepth}}</strong></div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <ion-grid>
+            <!-- Header Row -->
+            <ion-row class="header-row">
+              <ion-col size="6">
+                <ion-label>Panjang Alur (km)</ion-label>
+              </ion-col>
+              <ion-col size="6">
+                <ion-label>Lebar Alur (m)</ion-label>
+              </ion-col>
+            </ion-row>
+  
+            <!-- Data Row -->
+            <ion-row class="data-row">
+              <ion-col size="6">
+                <div><strong>{{tuks?.channelLength}}</strong></div>
+              </ion-col>
+              <ion-col size="6">
+                <div><strong>{{tuks?.channelWidth}}</strong></div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <ion-grid>
+            <!-- Header Row -->
+            <ion-row class="header-row">
+              <ion-col size="6">
+                <ion-label>Kedalaman Alur (m LWS)</ion-label>
+              </ion-col>
+              <ion-col size="6">
+                <ion-label>Jarak dari Lokasi Izin Usaha</ion-label>
+              </ion-col>
+            </ion-row>
+  
+            <!-- Data Row -->
+            <ion-row class="data-row">
+              <ion-col size="6">
+                <div><strong>{{tuks?.channelDepth}}</strong></div>
+              </ion-col>
+              <ion-col size="6">
+                <div><strong>{{tuks?.distanceFromProject}}</strong></div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <ion-grid>
+            <!-- Header Row -->
+            <ion-row class="header-row">
+              <ion-col size="12">
+                <ion-label>Keterangan Data Teknis Lainnya</ion-label>
+              </ion-col>
+            </ion-row>
+  
+            <!-- Data Row -->
+            <ion-row class="data-row">
+              <ion-col size="12">
+                <div><strong>{{tuks?.otherTechnicalData}}</strong></div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+  
+      </ion-list>
+
+      <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>Fasilitas Lainnya</strong></h5>
+        <div class="data-row">
+          <ion-row *ngFor="let facility of tuks?.facilities; let i = index;">
+            <ion-col size="auto">
+              <strong>{{ facility }}</strong>
+            </ion-col>
+          </ion-row>
+        </div>
+      </div>
+
+      <div class="section-form-margin">
+        <h5 ion-text color="primary"><strong>Fasilitas SBNP</strong></h5>
+        <div class="data-row">
+          <ion-row *ngFor="let sbnpFacility of tuks?.sbnpFacilities; let i = index;">
+            <ion-col size="auto">
+              <strong>{{ sbnpFacility }}</strong>
+            </ion-col>
+          </ion-row>
+        </div>
+      </div>
+    
+
+  </ion-card>
+
+</ion-accordion>

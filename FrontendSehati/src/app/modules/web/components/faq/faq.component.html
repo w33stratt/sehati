@@ -1,0 +1,43 @@
+<app-header title="Pertanyaan Umum" img="assets/images/background/BG_faq.webp"></app-header>
+<div class="ornament">
+  <div class="ornament_item">
+    <div class="container">
+      <div class="faq">
+        <div class="title">
+          <!-- <h3>FAQ</h3> -->
+          <p>Selamat datang di halaman Pertanyaan Umum Maritimhub. Di sini, kami menyediakan jawaban atas pertanyaan
+            yang
+            sering diajukan oleh pengguna terkait layanan dan fitur Maritimhub.</p>
+        </div>
+        <div class="filter-wrapper">
+          <app-faq-filter [filter]="query" (filterChange)="onFilterChange($event)"></app-faq-filter>
+        </div>
+        <div class="collapse-wrapper">
+          @if (!isLoading && faqs.length > 0) {
+          <nz-collapse class="style-wrapper" nzExpandIconPosition="right">
+            @for (faq of faqs; track faq; let idx = $index) {
+            <nz-collapse-panel class="style-panel" [nzHeader]="faq.question" nzActive="false" [nzExtra]="extraTpl">
+              <p>{{faq.answer}}</p>
+            </nz-collapse-panel>
+            }
+          </nz-collapse>
+          <ng-template #extraTpl></ng-template>
+          } @else if (!isLoading) {
+          <div class="container-box bg-white">
+            <nz-empty></nz-empty>
+          </div>
+          }
+          @if (isLoading) {
+          <div class="container-box">
+            <nz-skeleton [nzActive]="true"></nz-skeleton>
+          </div>
+          }
+          <h4 [style]="'text-align: center;'">
+            Apabila pertanyaan Anda belum terjawab, jangan ragu untuk menghubungi tim dukungan kami.
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-call-to-action></app-call-to-action>

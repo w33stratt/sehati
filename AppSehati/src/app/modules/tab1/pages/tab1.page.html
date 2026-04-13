@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Tab HEHE
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Tab 12</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-button (click)="goToDetailLayanan()"  expand="block" color="secondary">Detail Layanan</ion-button>
+
+  <pre>{{regions | json }}</pre>
+  <pre>
+    DJPL ACCESS TOKEN
+    {{djplAccessToken}}
+  </pre>
+  <pre>
+    SEHATI ACCESS TOKEN
+    {{sehatiAccessToken$ | async | json }}
+  </pre>
+  
+</ion-content>

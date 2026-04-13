@@ -1,0 +1,146 @@
+<div class="container-form">
+  <form nz-form [formGroup]="rsoForm" nzLayout="vertical">
+    <div class="section-form-margin">
+      <h3 nz-typography>Informasi Umum</h3>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="category">Kategori</nz-form-label>
+            <nz-form-control nzErrorTip="Kategori wajib di isi">
+              <nz-select formControlName="category" nzPlaceHolder="Pilih Kategori">
+                @for (item of categories; track item.value) {
+                <nz-option [nzValue]="item.value" [nzLabel]="item.label"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityValidation">Nomor Pengesahan Badan Hukum</nz-form-label>
+            <nz-form-control nzErrorTip="Nomor Pengesahan Badan Hukum wajib di isi">
+              <input nz-input formControlName="legalEntityValidation" type="text" placeholder="Nomor Pengesahan Badan Hukum"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityApprovalName">Nama Pengesahan Badan Hukum</nz-form-label>
+            <nz-form-control nzErrorTip="Nama Pengesahan Badan Hukum wajib di isi">
+              <input nz-input formControlName="legalEntityApprovalName" type="text" placeholder="Nama Pengesahan Badan Hukum"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="legalEntityApprovalDate">Tanggal Pengesahan Badan Hukum</nz-form-label>
+            <nz-form-control nzErrorTip="Tanggal Pengesahan Badan Hukum wajib di isi">
+              <nz-date-picker [style]="'width: 100%'" formControlName="legalEntityApprovalDate" nzFormat="dd MMMM yyyy" nzPlaceHolder="Tanggal Pengesahan Badan Hukum"></nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Data Perusahaan</h3>
+      <div nz-row nzGutter="16">
+        <div nz-col nzXs="24" nzMd="24" *hasRole="[SehatiRole.Administrator]">
+          <nz-form-item>
+            <nz-form-label nzRequired nzFor="fkCompanyId">Perusahaan</nz-form-label>
+            <nz-form-control nzErrorTip="Perusahaan wajib di isi">
+              <nz-select nzShowSearch nzServerSearch nzAllowClear formControlName="fkCompanyId"
+                nzPlaceHolder="Cari Perusahaan (min 3 huruf)" (nzOnSearch)="onSearchCompany($event)">
+                <nz-option [nzValue]="company.id" [nzLabel]="company.name" *ngFor="let company of companies">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzMd="24">
+          <app-company-description *ngIf="selectedCompany" [company]="selectedCompany"></app-company-description>
+        </div>
+      </div>
+    </div>
+
+    <div nz-row nzGutter="24">
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="companyLeaderName">Nama Pimpinan Perusahaan</nz-form-label>
+          <nz-form-control nzErrorTip="Nama Pimpinan Perusahaan wajib di isi">
+            <input nz-input formControlName="companyLeaderName" type="text" placeholder="Nama Pimpinan Perusahaan"/>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col nzXs="24" nzMd="12">
+        <nz-form-item>
+          <nz-form-label nzRequired nzFor="personInCharge">Nama Penanggung Jawab</nz-form-label>
+          <nz-form-control nzErrorTip="Nama Penanggung Jawab wajib di isi">
+            <input nz-input formControlName="personInCharge" type="text" placeholder="Nama Penanggung Jawab"/>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>KBLI</h3>
+      <div nz-row nzGutter="24">
+        <div nz-col nzXs="24" nzMd="24">
+          @for (kbli of kblis; track $index) {
+          <div>
+            {{ kbli.id }} - {{ kbli.title }}
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="section-form-margin">
+      <h3 nz-typography>Tenaga Ahli</h3>
+      <nz-form-item>
+        <nz-form-control>
+          <app-rso-expert-list nzInput [experts]="f.experts.value" (expertChange)="onExpertChange($event)"
+            title="Tenaga Ahli"></app-rso-expert-list>
+          <nz-alert *ngIf="f.experts.touched && f.experts.errors?.minLength" nzType="error"
+            nzMessage="Tenaga ahli diperlukan" nzShowIcon>
+          </nz-alert>
+          <nz-alert *ngIf="f.experts.touched && f.experts.errors?.documentRequired" nzType="error"
+            nzMessage="Harap lengkapi dokumen tenaga ahli" nzShowIcon>
+          </nz-alert>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <ng-container>
+      <div class="section-form-margin">
+        <h3 nz-typography [hidden]="uploadConfigurations.length < 1">Dokumen</h3>
+        <div nz-row nzGutter="24">
+          @for(config of uploadConfigurations; track config.title) {
+          <div nz-col nzXs="24" [nzMd]="24">
+            <nz-form-item class="flex-item">
+              <nz-form-control>
+                <app-document-upload [model]="config" (documentUpload)="onDocumentUpload($event, config)"
+                  (documentUploadRemove)="onDocumentUploadRemove($event)">
+                </app-document-upload>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          }
+        </div>
+        <nz-alert *ngIf="f.documents.touched && f.documents.errors?.missing" nzType="error"
+          [nzDescription]="descTemplate" nzMessage="Harap lengkapi dokumen" nzShowIcon>
+          <ng-template #descTemplate>
+            <div *ngFor="let type of f.documents.errors.missing.types">{{type | getDocumentTitle:uploadConfigurations}}
+            </div>
+          </ng-template>
+        </nz-alert>
+      </div>
+    </ng-container>
+
+    <app-submit-button [isSubmitting]="isSubmitting" (backClicked)="back()" (submitClicked)="onSubmit()" />
+  </form>
+</div>

@@ -1,0 +1,8 @@
+<nz-steps [nzCurrent]="currentStep" nzSize="small" [nzDirection]="'vertical'">
+  @for(step of steps; let i = $index; track step) {
+    <nz-step    
+      [nzTitle]="step.title"
+      [nzStatus]="getStepStatus(step, i, currentStep)">
+    </nz-step>
+  }  
+</nz-steps>

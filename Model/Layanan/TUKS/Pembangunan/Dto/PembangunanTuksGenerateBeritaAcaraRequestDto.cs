@@ -1,0 +1,31 @@
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System;
+using Model.Report;
+using MicrovacWebCore.Helpers;
+
+namespace Model.Layanan.TUKS.Pembangunan.Dto
+{
+    [NotGenerated]
+    public class PembangunanTuksGenerateBeritaAcaraRequestDto
+    {
+        public long Id { get; set; }
+        public string Number { get; set; }
+        public string PermitNumber { get; set; }
+        public DateTime? PermitDate { get; set; }
+        public int Revision { get; set; }
+        public DateTime SubmissionDate { get; set; }
+        public DateTime AuditDate { get; set; }
+        public List<string> CompanyRepresentatives { get; set; }
+        public List<string> NavigationDistrictConclusions { get; set; }
+        public List<string> PortAuthorityConclusions { get; set; }
+        public ReportCompanyDto Company { get; set; }
+        public string FkCompanyId { get; set; }
+        public ReportCompanyDto Owner { get; set; }
+        public string FkOwnerId { get; set; }
+        public ReportTuksDto Tuks { get; set; }
+        public List<ReportLayananDocumentDto> Documents { get; set; }
+        public List<ReportAuditorDto> Auditors { get; set; }
+        public ReportEmployeeDto Signer { get; set; }
+    }
+}

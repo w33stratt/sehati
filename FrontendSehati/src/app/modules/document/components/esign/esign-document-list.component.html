@@ -1,0 +1,68 @@
+<div class="header-container">
+  <h5 nz-typography>{{documents.length}} Dokumen</h5>
+  <button nz-button nzType="primary" routerLink="create">
+    <i nz-icon nzType="plus" nzTheme="outline"></i> Tambah
+  </button>
+</div>
+
+<nz-table #table [nzData]="documents" [nzFrontPagination]="false" nzShowSizeChanger [nzTotal]="totalEntities"
+  [nzPageSize]="query.perPage" [nzPageIndex]="query.page" [nzLoading]="isLoading"
+  (nzQueryParams)="onQueryParamsChange($event)" [nzScroll]="{ x: '100%' }">
+  <thead>
+    <tr>
+      <th nzColumnKey="name" [nzSortFn]="true">Nama</th>
+      <th nzColumnKey="createdAt" [nzSortFn]="true">Tanggal</th>
+      <th nzColumnKey="signedAt" [nzSortFn]="true">Tanggal TTE</th>
+      <th nzColumnKey="sender.name" [nzSortFn]="true">Nama Pengirim</th>
+      <th nzColumnKey="receiver.name" [nzSortFn]="true">Nama Penerima</th>
+      <th nzAlign="center">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let document of table.data; let i = index">
+      <td>
+        {{ document.name }}
+        <span nz-icon nzType="question-circle" nzTheme="outline" nz-tooltip nzTooltipPlacement="right"
+          [nzTooltipTitle]="descriptionTpl" [nzTooltipTitleContext]="{ $implicit: document.description }"></span>
+      </td>
+      <td>{{ document.createdAt | date:'dd MMMM yyyy HH:mm':null:'id' }}</td>
+      <td>{{ (document.signedAt | date:'dd MMMM yyyy HH:mm':null:'id') || '-' }}</td>
+      <td>{{ document.sender.name }}</td>
+      <td>{{ document.receiver.name }}</td>
+      <td nzAlign="center">
+        <nz-space>
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unduh Dokumen" nzTooltipPlacement="top"
+            nzShape="circle" nzType="default" (click)="downloadFile(document.document)" target="_blank">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+          </button>
+          @if(document.signed) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Unduh Dokumen TTE" nzTooltipPlacement="top"
+            nzType="primary" nzShape="circle" (click)="downloadFile(document.signed)" target="_blank">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+          </button>
+          }
+          @if(document.receiver.nip === user.nip) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Tanda Tangan" nzTooltipPlacement="top"
+            nzShape="circle" (click)="showSignModal(document)">
+            <i nz-icon nzType="highlight" nzTheme="outline"></i>
+          </button>
+          }
+          @if(document.sender.nip === user.nip || isAdmin) {
+          <button *nzSpaceItem nz-button nz-tooltip nzTooltipTitle="Ubah" nzTooltipPlacement="top" nzShape="circle"
+            routerLink="/document/esign/{{document.id}}">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button *nzSpaceItem nz-button nz-tooltip nzType="default" nzDanger nzTooltipTitle="Hapus" nzShape="circle"
+            nzTooltipPlacement="top" (click)="confirmDelete(document)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+          }
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+
+<ng-template #descriptionTpl let-description>
+  <pre [style]="'white-space: pre-wrap'">{{description}}</pre>
+</ng-template>

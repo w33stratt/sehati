@@ -1,0 +1,121 @@
+<div class="container-bg" [ngClass]="{ 'gray-background': isFocused$ | async }">
+  <div class="uni-padding search-container">
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Cari..."
+      [ngModel]="searchTerm"
+      (ngModelChange)="onSearchTermChange($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()" />
+    <button *ngIf="searchTerm" class="clear-btn" (click)="clearSearch()">&#10006;</button>
+  </div>
+
+  <div *ngIf="isFocused$ | async" [ngClass]="{ 'dropdown': isFocused$ | async }">
+    @for (searchResult of searchResults; track searchResult) {
+      <div (click)="onSearchResultSelected(searchResult)" class="font-ctl uni-padding">
+        <ng-container *ngIf="searchResult.type === SearchResultType.Vessel">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="ng-zorro:vesselFilter"></span></div>
+              <div>
+                <div>
+                  <strong>KAPAL {{ $any(searchResult).data.vesselName }}</strong>
+                </div>
+                <div *ngIf="$any(searchResult).data.callSign">
+                  {{ $any(searchResult).data.callSign }}
+                </div>
+              </div>
+            </div>
+            <div class="flag">
+              <span *ngIf="$any(searchResult).data.flag">
+                <img
+                  src="assets/images/flag/{{ $any(searchResult).data.flag | lowercase }}.jpg"
+                  alt="Flag"
+                  width="32px"
+                  height="24px" />
+              </span>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="searchResult.type === SearchResultType.Port">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="ng-zorro:portSearch"></span></div>
+              <div>
+                <div>
+                  <strong>PELABUHAN {{ $any(searchResult).data.name }}</strong>
+                </div>
+                <div>{{ $any(searchResult).data.unlocode }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="searchResult.type === SearchResultType.Tersus">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="ng-zorro:tersusSearch"></span></div>
+              <div>
+                <div>
+                  <strong>TERSUS {{ $any(searchResult).data.companyName }}</strong>
+                </div>
+                <div>{{ $any(searchResult).data.code }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="searchResult.type === SearchResultType.Tuks">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="ng-zorro:tuksSearch"></span></div>
+              <div>
+                <div>
+                  <strong>TUKS {{ $any(searchResult).data.companyName }}</strong>
+                </div>
+                <div>{{ $any(searchResult).data.code }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="searchResult.type === SearchResultType.Upt">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="bank"></span></div>
+              <div>
+                <div>
+                  <strong>{{ $any(searchResult).data.name }}</strong>
+                </div>
+                <div>{{ $any(searchResult).data.code }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="searchResult.type === SearchResultType.Sbnp">
+          <div class="search-item">
+            <div class="information">
+              <div><span nz-icon nzType="alert"></span></div>
+              <div>
+                <div>
+                  <strong>{{ $any(searchResult).data.name }}</strong>
+                </div>
+                <div>{{ $any(searchResult).data.dsiNumber }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <hr class="search" />
+    } @empty {
+      <div class="">
+        <nz-empty></nz-empty>
+      </div>
+    }
+  </div>
+</div>
+<!--
+<nz-select nzShowSearch nzPlaceHolder="Cari..." [ngModel]="searchTerm" (ngModelChange)="onSearchTermChange($event)"
+  [nzShowArrow]="false">
+  @for (searchResult of searchResults; track searchResult) {
+  <nz-option [nzLabel]="$any(searchResult).data.vesselName" [nzValue]="searchResult"></nz-option>
+  }
+</nz-select> -->

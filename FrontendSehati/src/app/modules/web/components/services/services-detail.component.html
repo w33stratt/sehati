@@ -1,0 +1,86 @@
+<div class="service-detail">
+
+  <div class="service-detail_header">
+    <div class="container">
+      <nz-breadcrumb>
+        <nz-breadcrumb-item>
+          <a routerLink="/services">Layanan</a>
+        </nz-breadcrumb-item>
+        <nz-breadcrumb-item>
+          <a>{{ service?.name }}</a>
+        </nz-breadcrumb-item>
+      </nz-breadcrumb>
+
+      <div class="title">
+        <a [href]="service?.url | safe: 'url'">
+          <h2>{{service?.name }}</h2>
+        </a>
+      </div>
+      <div class="sub-title">
+        <h5 nz-typography>{{ service?.satuanKerja?.name }}</h5>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-detail_body">
+    <div class="container">
+      <div nz-row [nzGutter]="[16, 16]">
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="16" nzXl="16">
+          <div class="content">
+            <div class="content_item">
+              <h5 nz-typography>Deskripsi:</h5>
+              <div [innerHTML]="service?.description | safe: 'html'"></div>
+            </div>
+          </div>
+        </div>
+        <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="8" nzXl="8">
+          <div class="content sticky">
+            <div class="content_item">
+              <h5 nz-typography nzType="secondary">Nama Layanan</h5>
+              <h5 nz-typography>{{ service?.name }}</h5>
+              <nz-divider></nz-divider>
+              <h5 nz-typography nzType="secondary">Unit Kerja</h5>
+              <h5 nz-typography>{{ service?.satuanKerja?.name }}</h5>
+              <nz-divider></nz-divider>
+              <h5 nz-typography nzType="secondary">Lampiran</h5>
+              <div>
+                @for (document of serviceDocuments; track $index) {
+                  <a class="btn" nzBlock target="_blank" [href]="serverUrl + '/service-document/download/' + document?.document?.url">{{ document.title }}</a>
+                  
+                <!-- <a nz-button nzType="primary" nzSize="default" nzShape="round" nzBlock target="_blank"
+                  [href]="serverUrl + '/service-document/download/' + document?.document?.url">
+                  {{ document.title }} <span nz-icon nzType="arrow-right" nzTheme="outline"></span></a> -->
+
+                }
+                @empty {
+                <nz-empty></nz-empty>
+                }
+              </div>
+            </div>
+
+            <!-- <div class="content_item">
+              <h5 nz-typography nzType="secondary">Video Panduan</h5>
+
+              <div class="grid-item">
+                <div class="grid-item-wrapper">
+                  <img src="assets/images/bg-kapal-small.webp" alt="this is thumbnail"
+                    class="grid-item-wrapper_img">
+                  <div class="overlay">
+                    <div class="icon">
+                      <i nz-icon nzType="play-circle" nzTheme="outline" class=""></i>
+                    </div>
+                  </div>
+                </div>
+                <h4 class="grid-item_title">title here</h4>
+              </div>
+
+            </div> -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-call-to-action></app-call-to-action>

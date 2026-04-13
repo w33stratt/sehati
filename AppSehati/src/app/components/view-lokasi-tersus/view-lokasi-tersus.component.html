@@ -1,0 +1,41 @@
+<ion-accordion value="view-lokasi-tersus">
+
+  <!-- Accordion header -->
+  <ion-item slot="header" color="light">
+    <ion-label class="accordion-title">Lokasi Terminal Khusus</ion-label>
+  </ion-item>
+
+  <!-- Accordion collapsible content -->
+
+  <ion-list slot="content">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-label>Provinsi</ion-label>
+          <div><strong>{{ provinsiName }}</strong></div>
+        </ion-col>
+        <ion-col size="6">
+          <ion-label>Kabupaten/Kota</ion-label>
+          <div><strong>{{ kotaName }}</strong></div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-label>Kecamatan</ion-label>
+          <div><strong>{{ kecamatanName }}</strong></div>
+        </ion-col>
+        <ion-col size="6">
+          <ion-label>Kelurahan/Desa</ion-label>
+          <div><strong>{{ kelurahanName }}</strong></div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <ion-label>Alamat</ion-label>
+          <div><strong>{{ address }}</strong></div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-list>
+
+</ion-accordion>
